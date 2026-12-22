@@ -1,0 +1,24 @@
+name: Correction or resource
+description: Correct a citation, flag a broken link or add materials from the authors.
+title: "[Catalog] "
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Paper title or citation number
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Include the section and the old and new links when applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public evidence
+      description: Link to a paper, publisher record, author page or official project that supports the change.
+    validations:
+      required: true

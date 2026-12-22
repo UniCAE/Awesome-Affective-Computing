@@ -1,0 +1,42 @@
+name: Paper suggestion
+description: Suggest an original paper or a benchmark for a survey topic.
+title: "[Paper] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Paper title
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Primary paper URL
+      description: Link to the proceedings, journal, DOI or preprint.
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue, year and publication status
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Survey subsection
+      placeholder: "4.6 Listener reactions in conversation"
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Relevance
+      description: Which signals does the study use, what does it predict or generate, and how is the result assessed?
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Optional official resources
+      description: Provide author links and note any access conditions. Please do not attach restricted data.

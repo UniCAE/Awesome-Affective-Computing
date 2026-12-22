@@ -1,0 +1,352 @@
+{
+  "G001": {
+    "data": "https://users.cecs.anu.edu.au/~u4534172/senticap.html",
+    "source": "https://users.cecs.anu.edu.au/~u4534172/senticap.html"
+  },
+  "G003": {
+    "code": "https://github.com/Stry233/Visual-Story-Generation-Based-on-Emotional-and-Keyword-Scheme",
+    "source": "https://github.com/Stry233/Visual-Story-Generation-Based-on-Emotional-and-Keyword-Scheme"
+  },
+  "G004": {
+    "code": "https://github.com/JingyuanYY/EmoStory",
+    "source": "https://github.com/JingyuanYY/EmoStory"
+  },
+  "G005": {
+    "project": "https://vcc.tech/research/2024/EmoGen",
+    "source": "https://openaccess.thecvf.com/content/CVPR2024/papers/Yang_EmoGen_Emotional_Image_Content_Generation_with_Text-to-Image_Diffusion_Models_CVPR_2024_paper.pdf"
+  },
+  "G006": {
+    "code": "https://github.com/idvxlab/EmotiCrafter",
+    "source": "https://github.com/idvxlab/EmotiCrafter"
+  },
+  "G009": {
+    "code": "https://github.com/JingyuanYY/EmoEdit",
+    "source": "https://github.com/JingyuanYY/EmoEdit"
+  },
+  "G013": {
+    "project": "https://zane-zyqiu.github.io/EmoVid/",
+    "source": "https://zane-zyqiu.github.io/EmoVid/"
+  },
+  "G015": {
+    "source": "https://github.com/Tonyheng6/EmoTrace-Bench",
+    "data": "https://github.com/Tonyheng6/EmoTrace-Bench"
+  },
+  "G018": {
+    "code": "https://github.com/annahung31/EMOPIA",
+    "project": "https://annahung31.github.io/EMOPIA/",
+    "data": "https://zenodo.org/record/5090631",
+    "source": "https://github.com/annahung31/EMOPIA"
+  },
+  "G019": {
+    "code": "https://github.com/serkansulun/midi-emotion",
+    "source": "https://github.com/serkansulun/midi-emotion"
+  },
+  "G021": {
+    "code": "https://github.com/AMAAI-Lab/Video2Music",
+    "demo": "https://huggingface.co/spaces/amaai-lab/video2music",
+    "project": "https://amaai-lab.github.io/Video2Music/",
+    "data": "https://zenodo.org/records/10057093",
+    "source": "https://github.com/AMAAI-Lab/Video2Music"
+  },
+  "G022": {
+    "code": "https://github.com/serkansulun/emsync",
+    "source": "https://github.com/serkansulun/emsync"
+  },
+  "G023": {
+    "project": "https://anonymous2232330.github.io/laragen-web/",
+    "model": "https://huggingface.co/LSM571/LARA-Gen",
+    "source": "https://anonymous2232330.github.io/laragen-web/"
+  },
+  "G024": {
+    "data": "https://doi.org/10.5281/zenodo.23219643",
+    "source": "https://github.com/HunRotation/AImoclips",
+    "project": "https://github.com/HunRotation/AImoclips"
+  },
+  "G028": {
+    "demo": "https://cantabile-kwok.github.io/EmoDiff-intensity-ctrl/",
+    "source": "https://cantabile-kwok.github.io/EmoDiff-intensity-ctrl/"
+  },
+  "G029": {
+    "demo": "https://is23emomix.github.io/",
+    "source": "https://is23emomix.github.io/"
+  },
+  "G030": {
+    "code": "https://github.com/Choddeok/EmoSphere-TTS",
+    "demo": "https://emosphere-tts.github.io/",
+    "source": "https://github.com/Choddeok/EmoSphere-TTS"
+  },
+  "G034": {
+    "demo": "https://silyfox.github.io/DiCLETdemo/",
+    "source": "https://silyfox.github.io/DiCLETdemo/"
+  },
+  "G036": {
+    "code": "https://github.com/yanghaha0908/EmoVoice",
+    "project": "https://yanghaha0908.github.io/EmoVoice/",
+    "model": "https://huggingface.co/yhaha/EmoVoice",
+    "data": "https://huggingface.co/datasets/yhaha/EmoVoice-DB",
+    "source": "https://github.com/yanghaha0908/EmoVoice"
+  },
+  "G037": {
+    "demo": "https://xiaoxue1117.github.io/Emo-tts-dpo/",
+    "source": "https://xiaoxue1117.github.io/Emo-tts-dpo/"
+  },
+  "G039": {
+    "code": "https://github.com/Liu-Tianchi/EmoTra-TTS",
+    "demo": "https://liu-tianchi.github.io/EmoTra_DemoPage/",
+    "source": "https://github.com/Liu-Tianchi/EmoTra-TTS"
+  },
+  "G040": {
+    "code": "https://github.com/ictnlp/HybridEmo",
+    "demo": "https://zhouyan19.github.io/HybridEmo-demo/",
+    "model": "https://huggingface.co/ICTNLP/HybridEmo",
+    "source": "https://github.com/ictnlp/HybridEmo"
+  },
+  "G041": {
+    "code": "https://github.com/Choddeok/Affectron",
+    "demo": "https://choddeok.github.io/Affectron/",
+    "source": "https://github.com/Choddeok/Affectron"
+  },
+  "G042": {
+    "model": "https://huggingface.co/luel/emofi-tts",
+    "source": "https://huggingface.co/luel/emofi-tts"
+  },
+  "G043": {
+    "code": "https://github.com/GalaxyCong/EmoDubber",
+    "demo": "https://galaxycong.github.io/EmoDub/",
+    "source": "https://github.com/GalaxyCong/EmoDubber"
+  },
+  "G044": {
+    "demo": "https://zzdoog.github.io/InstructDubber/",
+    "code": "https://github.com/ZZDoog/InstructDubber",
+    "source": "https://zzdoog.github.io/InstructDubber/"
+  },
+  "G045": {
+    "code": "https://github.com/albertpumarola/GANimation",
+    "source": "https://github.com/albertpumarola/GANimation"
+  },
+  "G046": {
+    "code": "https://github.com/orpatashnik/StyleCLIP",
+    "source": "https://github.com/orpatashnik/StyleCLIP"
+  },
+  "G048": {
+    "code": "https://github.com/eeskimez/emotalkingface",
+    "source": "https://github.com/eeskimez/emotalkingface"
+  },
+  "G051": {
+    "code": "https://github.com/laura990501/AUHead_ICLR",
+    "source": "https://github.com/laura990501/AUHead_ICLR"
+  },
+  "G053": {
+    "code": "https://github.com/psyai-net/EmoTalk_release",
+    "project": "https://ziqiaopeng.github.io/emotalk/",
+    "source": "https://github.com/ZiqiaoPeng/EmoTalk"
+  },
+  "G054": {
+    "code": "https://github.com/radekd91/inferno",
+    "project": "https://emote.is.tue.mpg.de/index.html",
+    "source": "https://github.com/radekd91/inferno"
+  },
+  "G058": {
+    "project": "https://pantomatrix.github.io/BEAT/",
+    "source": "https://pantomatrix.github.io/BEAT/"
+  },
+  "G059": {
+    "project": "https://xingqunqi-lab.github.io/Emotion-Gesture-Web/",
+    "code": "https://github.com/XingqunQi-lab/EmotionGestures",
+    "source": "https://xingqunqi-lab.github.io/Emotion-Gesture-Web/"
+  },
+  "G061": {
+    "project": "https://pantomatrix.github.io/EMAGE/",
+    "code": "https://github.com/haiyangliu0/character-policy/blob/main/train_emage_audio.py",
+    "data": "https://huggingface.co/datasets/haiyangliu0/BEAT2",
+    "demo": "https://huggingface.co/spaces/haiyangliu0/EMAGE/",
+    "source": "https://pantomatrix.github.io/EMAGE/"
+  },
+  "G062": {
+    "code": "https://github.com/facebookresearch/audio2photoreal",
+    "project": "https://evonneng.github.io/projects/audio2photoreal/index.html",
+    "source": "https://github.com/facebookresearch/audio2photoreal"
+  },
+  "G063": {
+    "code": "https://github.com/krag-harsh/EMODY-Flow",
+    "source": "https://github.com/krag-harsh/EMODY-Flow"
+  },
+  "G066": {
+    "project": "https://evonneng.github.io/learning2listen/",
+    "code": "https://github.com/evonneng/learning2listen",
+    "source": "https://evonneng.github.io/learning2listen/"
+  },
+  "G067": {
+    "project": "https://realtalk.cs.columbia.edu",
+    "code": "https://github.com/scottgeng00/realtalk",
+    "source": "https://realtalk.cs.columbia.edu"
+  },
+  "G068": {
+    "code": "https://github.com/lingjivoo/ReactFace",
+    "source": "https://github.com/lingjivoo/ReactFace"
+  },
+  "G070": {
+    "code": "https://github.com/reactmultimodalchallenge/baseline_react2025",
+    "project": "https://sites.google.com/view/react2025",
+    "source": "https://github.com/reactmultimodalchallenge/baseline_react2025"
+  },
+  "G075": {
+    "code": "https://github.com/NUSTM/FIRES",
+    "source": "https://github.com/NUSTM/FIRES"
+  },
+  "G077": {
+    "code": "https://github.com/cwang621/blsp-emo",
+    "model": "https://huggingface.co/cwang621/blsp-emo",
+    "demo": "https://cwang621.github.io/blsp-emo.github.io",
+    "source": "https://github.com/cwang621/blsp-emo"
+  },
+  "G078": {
+    "code": "https://github.com/CASIA-LM/OpenS2S",
+    "model": "https://huggingface.co/CASIA-LM/OpenS2S",
+    "data": "https://huggingface.co/datasets/CASIA-LM/OpenS2S_Datasets",
+    "project": "https://casia-lm.github.io/OpenS2S",
+    "source": "https://github.com/CASIA-LM/OpenS2S"
+  },
+  "G079": {
+    "code": "https://github.com/Bean0901/ES4R",
+    "source": "https://github.com/Bean0901/ES4R"
+  },
+  "G080": {
+    "code": "https://github.com/Bxzfrm/PRISM",
+    "source": "https://github.com/Bxzfrm/PRISM"
+  },
+  "G081": {
+    "code": "https://huggingface.co/AstonJin0619/ER-EDF-code",
+    "source": "https://huggingface.co/AstonJin0619/ER-EDF-code"
+  },
+  "G082": {
+    "project": "https://sixingdeguo.github.io/EmoQ-page/",
+    "code": "https://github.com/sixingdeguo/self-Emo",
+    "source": "https://sixingdeguo.github.io/EmoQ-page/"
+  },
+  "G083": {
+    "code": "https://github.com/susameddin/sympatheia",
+    "demo": "https://susameddin.github.io/sympatheia/",
+    "data": "https://huggingface.co/datasets/susameddin/Sympatheia-18k",
+    "model": "https://huggingface.co/susameddin/Sympatheia",
+    "source": "https://github.com/susameddin/sympatheia"
+  },
+  "G084": {
+    "code": "https://github.com/AI-S2-Lab/Chain-Talker",
+    "source": "https://github.com/AI-S2-Lab/Chain-Talker"
+  },
+  "G091": {
+    "code": "https://github.com/1114531938/EmpaAva_System",
+    "source": "https://github.com/1114531938/EmpaAva_System"
+  },
+  "NG02": {
+    "code": "https://github.com/computationalmedia/semstyle",
+    "demo": "https://almath123.github.io/semstyle_examples/",
+    "source": "https://github.com/computationalmedia/semstyle"
+  },
+  "NG04": {
+    "code": "https://github.com/joeyz0z/ConZIC",
+    "demo": "https://huggingface.co/spaces/jiaqingj/ConZIC",
+    "source": "https://github.com/joeyz0z/ConZIC"
+  },
+  "NG05": {
+    "code": "https://github.com/DingyiYang/StyleVSG",
+    "source": "https://github.com/DingyiYang/StyleVSG"
+  },
+  "NG07": {
+    "code": "https://github.com/zpx0922/Affective_Image_Filter",
+    "source": "https://github.com/zpx0922/Affective_Image_Filter"
+  },
+  "NG08": {
+    "project": "https://vcc.tech/research/2026/EmoStyle",
+    "source": "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_EmoStyle_Emotion-Driven_Image_Stylization_CVPR_2026_paper.html"
+  },
+  "NG09": {
+    "code": "https://github.com/zhuole1025/SymMV",
+    "source": "https://github.com/zhuole1025/SymMV"
+  },
+  "NG10": {
+    "project": "https://apple-jun.github.io/FilmComposer.github.io/",
+    "code": "https://github.com/Apple-jun/FilmComposer",
+    "data": "https://huggingface.co/datasets/apple-jun/MusicPro-7k",
+    "source": "https://apple-jun.github.io/FilmComposer.github.io/"
+  },
+  "NG11": {
+    "demo": "https://emtts.github.io/tts-demo/",
+    "source": "https://emtts.github.io/tts-demo/"
+  },
+  "NG12": {
+    "code": "https://github.com/tonychenxyz/emoknob",
+    "project": "https://emoknob.cs.columbia.edu/",
+    "demo": "https://huggingface.co/spaces/tonychenxyz/emo-knob",
+    "source": "https://github.com/tonychenxyz/emoknob"
+  },
+  "NG13": {
+    "code": "https://github.com/GalaxyCong/HPMDubbing",
+    "source": "https://github.com/GalaxyCong/HPMDubbing"
+  },
+  "NG14": {
+    "project": "https://voicecraft-dub.github.io/",
+    "code": "https://github.com/kaist-ami/voicecraft-dub",
+    "source": "https://voicecraft-dub.github.io/"
+  },
+  "NG16": {
+    "code": "https://github.com/ShenhanQian/SpeechDrivesTemplates",
+    "project": "https://shenhanqian.github.io/sdt",
+    "source": "https://github.com/ShenhanQian/SpeechDrivesTemplates"
+  },
+  "NG18": {
+    "project": "https://customlistener.github.io/",
+    "source": "https://customlistener.github.io/"
+  },
+  "NG19": {
+    "project": "https://nuo1wang.github.io/DiffListener/",
+    "source": "https://nuo1wang.github.io/DiffListener/"
+  },
+  "NG22": {
+    "code": "https://github.com/AMAAI-Lab/mustango",
+    "demo": "https://huggingface.co/spaces/declare-lab/mustango",
+    "model": "https://huggingface.co/declare-lab/mustango",
+    "project": "https://amaai-lab.github.io/mustango/",
+    "data": "https://huggingface.co/datasets/amaai-lab/MusicBench",
+    "source": "https://github.com/AMAAI-Lab/mustango"
+  },
+  "NG23": {
+    "code": "https://github.com/microsoft/muzic/tree/main/telemelody",
+    "demo": "https://speechresearch.github.io/telemelody/",
+    "source": "https://github.com/microsoft/muzic/tree/main/telemelody"
+  },
+  "NS05": {
+    "code": "https://github.com/ZhangYiqun018/StickerConv",
+    "project": "https://neu-datamining.github.io/StickerConv/",
+    "data": "https://huggingface.co/datasets/NEUDM/StickerConv",
+    "source": "https://github.com/ZhangYiqun018/StickerConv"
+  },
+  "S033": {
+    "code": "https://github.com/RH-Lin/E3RG",
+    "source": "https://github.com/RH-Lin/E3RG"
+  },
+  "X32": {
+    "data": "https://huggingface.co/datasets/gracehuggingface/AEQ-Bench",
+    "source": "https://huggingface.co/datasets/gracehuggingface/AEQ-Bench"
+  },
+  "X37": {
+    "code": "https://github.com/workerred/E3moBench",
+    "data": "https://huggingface.co/datasets/Workerred/E3mo-Bench",
+    "source": "https://github.com/workerred/E3moBench"
+  },
+  "X39": {
+    "code": "https://github.com/reactmultimodalchallenge/baseline_react2026",
+    "project": "https://sites.google.com/view/react2026/home",
+    "source": "https://github.com/reactmultimodalchallenge/baseline_react2026"
+  },
+  "X45": {
+    "code": "https://github.com/chuyq/MESC",
+    "source": "https://github.com/chuyq/MESC"
+  },
+  "X48": {
+    "code": "https://github.com/facebookresearch/EmpatheticDialogues",
+    "data": "https://dl.fbaipublicfiles.com/parlai/empatheticdialogues/empatheticdialogues.tar.gz",
+    "source": "https://github.com/facebookresearch/EmpatheticDialogues"
+  }
+}

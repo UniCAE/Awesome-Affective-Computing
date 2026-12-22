@@ -1,0 +1,654 @@
+{
+  "Expression and temporal change": {
+    "items": [
+      {
+        "name": "eNTERFACE'05",
+        "papers": [
+          "X66"
+        ],
+        "unit": "Elicited audiovisual display",
+        "reference": "Emotion specified by the eliciting situation",
+        "compare": "Test transfer to a new performer."
+      },
+      {
+        "name": "IEMOCAP",
+        "papers": [
+          "X11"
+        ],
+        "unit": "Turn in an acted exchange",
+        "reference": "Categorical and dimensional judgments",
+        "compare": "Separate scripted from improvised turns."
+      },
+      {
+        "name": "CREMA-D",
+        "papers": [
+          "X13"
+        ],
+        "unit": "One performance of a sentence",
+        "reference": "Observers given voice, face or both",
+        "compare": "Pair the conditions within each performance."
+      },
+      {
+        "name": "MAFW",
+        "papers": [
+          "NU02"
+        ],
+        "unit": "Audiovisual clip",
+        "reference": "Single or compound labels and descriptions",
+        "compare": "Score recognition of each component of a blend."
+      },
+      {
+        "name": "Aff-Wild2",
+        "papers": [
+          "NU04"
+        ],
+        "unit": "Labeled frames of video",
+        "reference": "Facial actions, expressions or continuous affect",
+        "compare": "Report coverage for each annotation track."
+      },
+      {
+        "name": "RECOLA",
+        "papers": [
+          "X12"
+        ],
+        "unit": "Interval of a remote collaboration",
+        "reference": "Observers' continuous ratings of the partners",
+        "compare": "Estimate annotation delay on training sessions."
+      }
+    ]
+  },
+  "Sentiment and attributed opinion": {
+    "items": [
+      {
+        "name": "CMU-MOSI",
+        "papers": [
+          "U002"
+        ],
+        "unit": "Opinion segment in a video",
+        "reference": "Intensity of the expressed sentiment",
+        "compare": "Group segments by speaker before splitting."
+      },
+      {
+        "name": "CMU-MOSEI",
+        "papers": [
+          "X18"
+        ],
+        "unit": "Segment of an online monologue",
+        "reference": "Sentiment and emotions for the same segment",
+        "compare": "Compare targets on shared speakers and clips."
+      },
+      {
+        "name": "CH-SIMS",
+        "papers": [
+          "X19"
+        ],
+        "unit": "Chinese video segment",
+        "reference": "Separate text, audio, visual and joint ratings",
+        "compare": "Stratify by disagreement among the single channels."
+      },
+      {
+        "name": "DiaASQ",
+        "papers": [
+          "X21"
+        ],
+        "unit": "Linked mentions in text dialogue",
+        "reference": "Target, aspect, opinion expression and polarity",
+        "compare": "Score links within and across turns separately."
+      },
+      {
+        "name": "PanoSent",
+        "papers": [
+          "X22"
+        ],
+        "unit": "Opinion in multimodal conversation",
+        "reference": "Holder, rationale and other opinion elements",
+        "compare": "Track revisions by the same holder and target."
+      }
+    ]
+  },
+  "Conversation and attributed causes": {
+    "items": [
+      {
+        "name": "MELD",
+        "papers": [
+          "X16"
+        ],
+        "unit": "Turn in multiparty television dialogue",
+        "reference": "Speaker, emotion and sentiment",
+        "compare": "Keep all turns of a conversation together."
+      },
+      {
+        "name": "M³ED",
+        "papers": [
+          "X17"
+        ],
+        "unit": "Turn in a dyadic exchange",
+        "reference": "Emotion labels including blends",
+        "compare": "Compare single and multiple assignments."
+      },
+      {
+        "name": "EmotionTalk",
+        "papers": [
+          "X20"
+        ],
+        "unit": "Spoken contribution to an exchange",
+        "reference": "Emotion ratings and descriptions of delivery",
+        "compare": "Test style descriptions within an emotion class."
+      },
+      {
+        "name": "AkaCE",
+        "papers": [
+          "X61"
+        ],
+        "unit": "Akan film utterance and its words",
+        "reference": "Emotion and word prominence",
+        "compare": "Align emphasis to words before pooling a turn."
+      },
+      {
+        "name": "ECF",
+        "papers": [
+          "U051"
+        ],
+        "unit": "Emotion and cause utterances",
+        "reference": "Link between two positions in dialogue",
+        "compare": "Compare complete and prefix-only access."
+      },
+      {
+        "name": "SemEval 2024 Task 3",
+        "papers": [
+          "X23"
+        ],
+        "unit": "Emotion linked to an event",
+        "reference": "Cause span in text or utterance in audiovisual input",
+        "compare": "Report each localization rule separately."
+      },
+      {
+        "name": "EmoSign",
+        "papers": [
+          "NX14"
+        ],
+        "unit": "Signed video",
+        "reference": "Signers' emotion judgments and descriptions of the cues",
+        "compare": "Compare explanations with signers' accounts."
+      },
+      {
+        "name": "eJSL Dialog",
+        "papers": [
+          "NX15"
+        ],
+        "unit": "Exchange in sign language",
+        "reference": "Emotion in the current signed utterance",
+        "compare": "Preserve dialogue boundaries when splitting."
+      }
+    ]
+  },
+  "Responses to images and music": {
+    "items": [
+      {
+        "name": "ArtEmis",
+        "papers": [
+          "X54"
+        ],
+        "unit": "Viewer and artwork",
+        "reference": "Evoked emotion and viewer's explanation",
+        "compare": "Retain differing accounts of the same artwork."
+      },
+      {
+        "name": "Affection",
+        "papers": [
+          "U077"
+        ],
+        "unit": "Viewer and photograph",
+        "reference": "Affective explanation of an everyday scene",
+        "compare": "Check transfer between photographs and art."
+      },
+      {
+        "name": "Music and lyrics",
+        "papers": [
+          "NU13"
+        ],
+        "unit": "Lyric line aligned to music",
+        "reference": "Emotion annotation at the level of a line",
+        "compare": "Keep adjacent lines of a song together."
+      },
+      {
+        "name": "DEAM",
+        "papers": [
+          "NU14"
+        ],
+        "unit": "Time interval in a musical excerpt",
+        "reference": "Valence and arousal trajectories",
+        "compare": "Compare change over time and mean affect per track."
+      },
+      {
+        "name": "MuVi",
+        "papers": [
+          "U079"
+        ],
+        "unit": "Presentation of a music video",
+        "reference": "Responses to sound, silent video or both",
+        "compare": "Match source videos across conditions."
+      }
+    ]
+  },
+  "Physiological observations and personal reports": {
+    "items": [
+      {
+        "name": "DEAP",
+        "papers": [
+          "X15"
+        ],
+        "unit": "Person viewing a music video",
+        "reference": "Brain and peripheral signals with viewer ratings",
+        "compare": "Hold out people and videos in separate tests."
+      },
+      {
+        "name": "DREAMER",
+        "papers": [
+          "NU15"
+        ],
+        "unit": "Person viewing a stimulus",
+        "reference": "Brain and cardiac signals with subsequent ratings",
+        "compare": "Keep windows from each trial in one partition."
+      },
+      {
+        "name": "AMIGOS",
+        "papers": [
+          "X14"
+        ],
+        "unit": "Individual or group viewing session",
+        "reference": "Participant and observer assessments",
+        "compare": "Compare reports within the same viewing condition."
+      },
+      {
+        "name": "PhysioToM",
+        "papers": [
+          "NX17"
+        ],
+        "unit": "Person viewing one stimulus",
+        "reference": "Self-report for the person, elicitation condition for the trial",
+        "compare": "Compare different viewers of the same material."
+      }
+    ]
+  },
+  "Conflicting evidence and open descriptions": {
+    "items": [
+      {
+        "name": "MissMAC-Bench",
+        "papers": [
+          "X30"
+        ],
+        "unit": "Sample with missing channels",
+        "reference": "Fixed or random removal of available inputs",
+        "compare": "Pair each masked sample with its complete version."
+      },
+      {
+        "name": "LISTEN",
+        "papers": [
+          "X63"
+        ],
+        "unit": "Utterance with divergent cues",
+        "reference": "Words and vocal delivery suggest different readings",
+        "compare": "Track which channel each answer follows."
+      },
+      {
+        "name": "MUStARD",
+        "papers": [
+          "X69"
+        ],
+        "unit": "Remark in dialogue",
+        "reference": "Sarcasm judgment with access to prior turns",
+        "compare": "Compare the same remark with and without history."
+      },
+      {
+        "name": "MER-Caption",
+        "papers": [
+          "X29"
+        ],
+        "unit": "Audiovisual clip",
+        "reference": "Model-assisted descriptions and a filtered collection",
+        "compare": "Compare the retained and discarded cases."
+      },
+      {
+        "name": "MER 2026",
+        "papers": [
+          "X38"
+        ],
+        "unit": "Challenge item",
+        "reference": "Fine-grained labels or human preferences over descriptions",
+        "compare": "Separate label accuracy from preferred phrasing."
+      }
+    ]
+  },
+  "Stories, visual content and musical expression": {
+    "items": [
+      {
+        "name": "SentiCap",
+        "papers": [
+          "G001",
+          "NG01"
+        ],
+        "unit": "Image and captions",
+        "reference": "Positive or negative descriptions",
+        "compare": "Average over images within each polarity."
+      },
+      {
+        "name": "Image Narrative",
+        "papers": [
+          "G002"
+        ],
+        "unit": "Story and visual sequence",
+        "reference": "Ordered emotions used to guide a story",
+        "compare": "Score the order of changes as well as the ending."
+      },
+      {
+        "name": "EmoVid",
+        "papers": [
+          "G013"
+        ],
+        "unit": "Clip or animation",
+        "reference": "Captions, emotion labels and visual attributes",
+        "compare": "Test transfer across types of visual material."
+      },
+      {
+        "name": "EMOPIA",
+        "papers": [
+          "G018"
+        ],
+        "unit": "Piano clip and transcription",
+        "reference": "Quadrant of perceived valence and arousal",
+        "compare": "Rate musical quality independently of quadrant."
+      },
+      {
+        "name": "AImoclips",
+        "papers": [
+          "G024"
+        ],
+        "unit": "Generated music excerpt",
+        "reference": "Listener ratings and norms for prompt words",
+        "compare": "Compare generators on matched emotion words."
+      },
+      {
+        "name": "SymMV",
+        "papers": [
+          "NG09"
+        ],
+        "unit": "Video and symbolic music",
+        "reference": "Musical structure accompanying the scene",
+        "compare": "Measure timing and harmonic fit separately."
+      },
+      {
+        "name": "MuVi-Sync",
+        "papers": [
+          "G021"
+        ],
+        "unit": "Scene and accompaniment",
+        "reference": "Video features aligned to musical material",
+        "compare": "Compare changes in note density at scene changes."
+      }
+    ]
+  },
+  "Speech, motion and listener behavior": {
+    "items": [
+      {
+        "name": "ESD",
+        "papers": [
+          "X26"
+        ],
+        "unit": "Renditions of a sentence",
+        "reference": "Different emotional readings within a language",
+        "compare": "Fix speaker and words when varying delivery."
+      },
+      {
+        "name": "ESD-plus",
+        "papers": [
+          "G038"
+        ],
+        "unit": "Graded speech example",
+        "reference": "Intensity within an emotion category",
+        "compare": "Test ordering within each category."
+      },
+      {
+        "name": "MEAD",
+        "papers": [
+          "X25"
+        ],
+        "unit": "Views of one performance",
+        "reference": "Actor, emotion, intensity and camera view",
+        "compare": "Group views of the same take before splitting."
+      },
+      {
+        "name": "EmoAva",
+        "papers": [
+          "X57"
+        ],
+        "unit": "Text and facial motion",
+        "reference": "Three-dimensional expression sequence",
+        "compare": "Compare several samples for the same text."
+      },
+      {
+        "name": "BEAT",
+        "papers": [
+          "G058"
+        ],
+        "unit": "Synchronized speech and movement",
+        "reference": "Body and facial motion accompanying words",
+        "compare": "Separate speaker transfer from language transfer."
+      },
+      {
+        "name": "ListenerX",
+        "papers": [
+          "G069"
+        ],
+        "unit": "Listener in a multi-turn exchange",
+        "reference": "Descriptions and intensity of the reaction",
+        "compare": "Examine continuity at turn boundaries."
+      },
+      {
+        "name": "MARS",
+        "papers": [
+          "G070"
+        ],
+        "unit": "Prompted interaction",
+        "reference": "Recorded listener behavior under REACT protocols",
+        "compare": "Vary access to future speaker behavior."
+      }
+    ]
+  },
+  "Support and coordinated replies": {
+    "items": [
+      {
+        "name": "EmpatheticDialogues",
+        "papers": [
+          "X48"
+        ],
+        "unit": "Narrated situation and exchange",
+        "reference": "Written reply to another person's experience",
+        "compare": "Hold out complete situations."
+      },
+      {
+        "name": "ESConv",
+        "papers": [
+          "X49"
+        ],
+        "unit": "Supporter's turn",
+        "reference": "Strategy associated with the written response",
+        "compare": "Track successive choices by one supporter."
+      },
+      {
+        "name": "MESC",
+        "papers": [
+          "X45"
+        ],
+        "unit": "Exchange from a drama",
+        "reference": "Audiovisual context, strategy and reply",
+        "compare": "Score strategy selection and wording separately."
+      },
+      {
+        "name": "MESC-FT",
+        "papers": [
+          "S029"
+        ],
+        "unit": "Support example drawn from MESC",
+        "reference": "Additional reasoning examples",
+        "compare": "Track overlap with the underlying scenes."
+      },
+      {
+        "name": "AvaMERG",
+        "papers": [
+          "X44"
+        ],
+        "unit": "Performed dialogue",
+        "reference": "Content, voice and facial delivery of the response",
+        "compare": "Change delivery while holding reply text fixed."
+      }
+    ]
+  },
+  "Spoken empathy and behavior": {
+    "items": [
+      {
+        "name": "Behavior-SD",
+        "papers": [
+          "NS11"
+        ],
+        "unit": "Synthesized conversation",
+        "reference": "Annotations of interruptions and fillers",
+        "compare": "Test transfer to human recordings."
+      },
+      {
+        "name": "AEQ-Bench",
+        "papers": [
+          "X32"
+        ],
+        "unit": "Prompt or recorded response",
+        "reference": "Tasks for producing and judging empathy",
+        "compare": "Evaluate both roles on matched topics."
+      },
+      {
+        "name": "BAEmpEval",
+        "papers": [
+          "X33"
+        ],
+        "unit": "Pair of spoken contributions",
+        "reference": "Separate dimensions of wording and vocal delivery",
+        "compare": "Report results by speech source and dimension."
+      },
+      {
+        "name": "HumDial-EIBench",
+        "papers": [
+          "X40"
+        ],
+        "unit": "Recorded human dialogue",
+        "reference": "Model judgments of text and listener ratings of voice",
+        "compare": "Distinguish the judges when comparing outputs."
+      }
+    ]
+  },
+  "Turn management and participation": {
+    "items": [
+      {
+        "name": "Duplex Cue",
+        "papers": [
+          "S051"
+        ],
+        "unit": "Overlap within a turn",
+        "reference": "Continue, adapt or yield",
+        "compare": "Report each response by type of overlap."
+      },
+      {
+        "name": "Addressee recognition",
+        "papers": [
+          "NS21"
+        ],
+        "unit": "Turn in a three-person discussion",
+        "reference": "Specific addressee or no designated recipient",
+        "compare": "Check accuracy on directed turns alone."
+      },
+      {
+        "name": "Duplex-MPE",
+        "papers": [
+          "S017"
+        ],
+        "unit": "Group request",
+        "reference": "Explicit and implicit versions of a scenario",
+        "compare": "Pair versions before aggregating decisions."
+      },
+      {
+        "name": "RESCUE-Bench",
+        "papers": [
+          "X35"
+        ],
+        "unit": "Couple or family exchange",
+        "reference": "Emotions and directed viewpoints",
+        "compare": "Score directed relations separately from states."
+      }
+    ]
+  },
+  "Interaction studies and feedback": {
+    "items": [
+      {
+        "name": "AffectLoop",
+        "papers": [
+          "S021"
+        ],
+        "unit": "Person interacting with a robot",
+        "reference": "Participant ratings and subsequent behavior",
+        "compare": "Group repeated turns by participant."
+      },
+      {
+        "name": "MindMelody",
+        "papers": [
+          "S067"
+        ],
+        "unit": "Listening episode",
+        "reference": "Brain activity used to update musical output",
+        "compare": "Collect an independent rating from the listener."
+      },
+      {
+        "name": "ARIA",
+        "papers": [
+          "X36"
+        ],
+        "unit": "Human reply and later reaction",
+        "reference": "Preference inferred from vocal and facial changes",
+        "compare": "Quantify exclusions due to cue disagreement."
+      },
+      {
+        "name": "EmoHarbor",
+        "papers": [
+          "X34"
+        ],
+        "unit": "Simulated exchange",
+        "reference": "User profile and ratings of personalized support",
+        "compare": "Hold out profiles across simulated sessions."
+      },
+      {
+        "name": "PAIR",
+        "papers": [
+          "X46"
+        ],
+        "unit": "Repeated conversation",
+        "reference": "Participant's report of perceived understanding",
+        "compare": "Estimate change within each participant."
+      },
+      {
+        "name": "Voice repair",
+        "papers": [
+          "NX19"
+        ],
+        "unit": "Task with a voice assistant",
+        "reference": "Mistake and attempted correction varied independently",
+        "compare": "Include unnecessary corrections."
+      },
+      {
+        "name": "MemCtrl",
+        "papers": [
+          "NX22"
+        ],
+        "unit": "Instruction about a memory",
+        "reference": "Retention, removal or temporary restriction",
+        "compare": "Check behavior after the restriction expires."
+      }
+    ]
+  }
+}
