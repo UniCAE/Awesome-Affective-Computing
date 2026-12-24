@@ -1,54 +1,48 @@
-# Contributing to Awesome Cross-Modal Affective Computing
+# Contributing
 
-A useful suggestion connects a research question to a paper and an identifiable resource. We welcome new papers, corrected publication records, official code or data releases and reports of broken links.
+Suggestions of papers, corrections, and links to official resources are welcome.
 
-## Suggest a paper
+## Suggest a paper or a correction
 
-Open a **Paper suggestion** issue or a pull request. Include the title, publication status, a stable link and the most relevant [survey subsection](README.md#index). In one sentence, describe which signals are observed, generated or used as feedback. For a dataset, tell us what one example contains and who provides the judgment.
+The easiest way is an [issue](https://github.com/UniCAE/Awesome-Affective-Computing/issues/new/choose). Please give the title, a link to the paper, the venue and year, and the section of the survey in which the paper belongs.
 
-A paper can belong to more than one subsection. Explain the distinct role it plays in each. A single-channel work can clarify a component used in a cross-modal system. State that relationship explicitly.
+The list favors works that are directly about affect, that represent a task or a line of methods, and that appeared at an established venue or are widely used. A new paper needs a sentence on what it adds to its section.
 
-## Correct a link
+## Open a pull request
 
-Use **Correction or resource** and include the section, paper title and proposed replacement. Prefer the publisher, an author-maintained repository, a project website or a dataset page with access terms. For a code release, include a page connecting the repository to the paper. Please keep access tokens, private messages, participant data and restricted files out of issues and pull requests.
+1. Edit the data, not the generated files:
+   - `data/papers.json` holds one record per paper, in the order of the sections.
+   - `data/datasets.json` holds the rows of the dataset table.
+   - `references.bib` holds one entry per paper. Its key is the `id` of the record.
+2. Run `python3 scripts/build.py`. It writes `README.md`, `DATASETS.md`, and `docs/assets/data.js`, and it needs only the standard library of Python 3.9 or later.
+3. Run `python3 scripts/build.py --check` before you commit.
 
-## Edit the catalog
+A record looks like this:
 
-The site and reading lists are generated from small, versioned files.
-
-| File | What to edit |
-| :-- | :-- |
-| [data/papers.json](data/papers.json) | One record per work. Keep the BibTeX key as `id`, use the final publication when available and retain the draft reference number in `number`. The `pages` array lists the draft pages where the work is cited. |
-| [data/references.bib](data/references.bib) | Full bibliography with the same keys, years and primary URLs. Use one entry per work with fields in the existing format. |
-| [data/topics.json](data/topics.json) | Exact subsection numbers and headings, in survey order. |
-| [data/guide.json](data/guide.json) | Chapter summaries, questions, reading routes and editorial links from background papers. |
-| [data/benchmarks.json](data/benchmarks.json) | Sampling units, observations and proposed comparisons. The first key in each study’s `papers` list identifies its main source. Include related papers only when they contribute to that study. The section links come from the cited papers. |
-| [Understanding](data/links-understanding.json), [generation](data/links-generation.json) and [interaction](data/links-interaction.json) | Official supplementary links keyed by paper ID. Use the first numbered subsection to choose a file. Chapters 2–3 use understanding, 4 uses generation and 5–7 use interaction. |
-
-Every resource record has a `source` and at least one of `code`, `data`, `project`, `model` or `demo`. An official resource that identifies its paper can itself be the source. A data link may describe an application process. Never mirror gated content. Record an author manuscript separately as `preprint` only when it matches the same work.
-
-The numbered catalog tracks a specific manuscript edition. Suggestions for papers outside that bibliography can be submitted as issues. When incorporating a revised edition, update the citation numbers, edition date, section memberships and resource records together. The empty list of sections is reserved for background works discussed outside the numbered subsections. Their editorial cross-links go in `guide.json`.
-
-## Build and test
-
-Python 3.10 or newer is sufficient. There are no Python package dependencies. From the repository root, run
-
-```sh
-python3 scripts/build.py
-python3 scripts/build.py --check
-python3 scripts/test.py
+```json
+{
+ "id": "zhao2023prompting",
+ "name": "DFER-CLIP",
+ "title": "Prompting Visual-Language Models for Dynamic Facial Expression Recognition",
+ "authors": ["Zengqun Zhao", "Ioannis Patras"],
+ "venue": "Proceedings of the British Machine Vision Conference",
+ "label": "BMVC",
+ "year": 2023,
+ "section": "5.1.1",
+ "modalities": ["V"],
+ "paper": "https://arxiv.org/abs/2308.13382",
+ "code": "https://github.com/zengqunzhao/DFER-CLIP"
+}
 ```
 
-The generator writes the three reading guides, the [section bibliography](BIBLIOGRAPHY.md), the BibTeX files in `data/by-section/`, `index.html`, the [flat catalog](data/catalog.tsv) and the navigation artwork. Edit the source files in `data/` or `scripts/`, then include the regenerated files in the same change. For bibliography corrections, edit `data/references.bib` and the matching record in `data/papers.json`. Every section export is rebuilt from those files.
+- `name` is the short name of the method or dataset. Give it only if the title does not contain it.
+- `modalities` lists what the work reads or produces: `T` text, `A` audio, `V` vision, `P` physiology and touch, `M` music. It is used in Sections 5 to 8.
+- `code`, `project`, `data`, `model`, and `demo` are optional and point to resources of the authors.
 
-The tests check local links, anchors, two-way links between studies and sections, the exact citation keys in each export, SVGs and the data inside the offline explorer. They perform no external requests.
+## Preview the website
 
-For interface changes, open `index.html` directly. Check the section menu at a narrow width, a search by citation number and one saved paper. In **Study guide**, search for **SentiCap** and verify that both sources appear. Then search by the second paper’s number. Saving, copying and exporting should now use that paper alone. A static web server can serve the same file without a build step or API.
+```bash
+python3 -m http.server 8000 --directory docs
+```
 
-## Review checklist
-
-- Check that a preprint and its published version represent one record.
-- Verify the proposed link and confirm that the destination identifies the work.
-- Keep summaries descriptive and comparisons faithful to the experiment.
-- Distinguish an available dataset, a request form and an experimental design.
-- Keep personal data, credentials, private drafts and third-party PDFs out of the repository.
+Then open <http://localhost:8000>.

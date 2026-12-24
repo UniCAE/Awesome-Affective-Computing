@@ -1,10 +1,9 @@
 ## Change
 
-Give the affected survey sections, paper titles and primary sources.
+Which papers, datasets, or sections are affected?
 
-## Checks
+## Checklist
 
-- [ ] I checked for an existing entry under another title or version.
-- [ ] The links identify the original work and respect the authors’ access terms.
-- [ ] I regenerated the reading lists and ran the checks in CONTRIBUTING.md.
-- [ ] The change contains no restricted data, credentials or manuscript drafts.
+- [ ] The paper is not listed yet under another title or version.
+- [ ] Links point to the original paper and to resources of its authors.
+- [ ] I edited `data/` and `references.bib`, ran `python3 scripts/build.py`, and `python3 scripts/build.py --check` passes.

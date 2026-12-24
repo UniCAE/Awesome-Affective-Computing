@@ -1,0 +1,1804 @@
+{
+ "chapters": [
+  {
+   "no": "1",
+   "group": "background",
+   "title": "Introduction and Related Surveys",
+   "text": "Earlier surveys on affective computing and the general works that introduce the topic.",
+   "sections": []
+  },
+  {
+   "no": "2",
+   "group": "background",
+   "title": "Background",
+   "text": "Concepts of affect, the signals that carry it, and the stages of the field.",
+   "sections": [
+    {
+     "no": "2.1",
+     "title": "Affect: Concepts and Computational Models",
+     "text": "How emotion, sentiment, mood, and empathy are defined, represented, and observed.",
+     "tasks": []
+    },
+    {
+     "no": "2.2",
+     "title": "Modalities and Affective Signals",
+     "text": "How affect appears in language, voice, face, body, physiological signals, and media.",
+     "tasks": []
+    },
+    {
+     "no": "2.3",
+     "title": "Evolution of the Field",
+     "text": "Works that mark the stages of the field from 1995 to 2026.",
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "no": "4",
+   "group": "foundations",
+   "title": "Foundation Techniques",
+   "text": "Techniques that all task chapters share: representation learning, fusion and alignment, conditional generation, and paradigms built on large language models.",
+   "sections": [
+    {
+     "no": "4.1",
+     "title": "Affective Representation Learning",
+     "text": "Encoders that turn a signal into features that carry emotion, and their multimodal pretraining.",
+     "tasks": []
+    },
+    {
+     "no": "4.2",
+     "title": "Cross-Modal Fusion and Alignment",
+     "text": "Operators that combine modalities and align their representations.",
+     "tasks": []
+    },
+    {
+     "no": "4.3",
+     "title": "Affect-Conditioned Generative Modeling",
+     "text": "Generative backbones, the interfaces through which they receive an emotion, and the separation of content, identity, and emotion.",
+     "tasks": []
+    },
+    {
+     "no": "4.4",
+     "title": "LLM-Centric Paradigms",
+     "text": "Language models as affective reasoners, with perception encoders, with expressive decoders, and as native omni models or agents.",
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "no": "5",
+   "group": "understanding",
+   "title": "Cross-Modal Affective Understanding",
+   "text": "A system estimates an affect state, either from the signals that a person produces or from content that affects people. The sections proceed by how much is asked about this state.",
+   "sections": [
+    {
+     "no": "5.1",
+     "title": "Affect Recognition",
+     "text": "A signal receives an emotion label or a point on continuous dimensions.",
+     "tasks": [
+      {
+       "no": "5.1.1",
+       "title": "Visual Expression Recognition",
+       "short": "Visual expression recognition",
+       "examples": [
+        {
+         "id": "mollahosseini2019affectnet",
+         "name": "AffectNet"
+        },
+        {
+         "id": "kosti2017emotion",
+         "name": "EMOTIC"
+        },
+        {
+         "id": "zhao2021former",
+         "name": "Former-DFER"
+        },
+        {
+         "id": "zhao2023prompting",
+         "name": "DFER-CLIP"
+        }
+       ]
+      },
+      {
+       "no": "5.1.2",
+       "title": "Speech Emotion Recognition",
+       "short": "Speech emotion recognition",
+       "examples": [
+        {
+         "id": "busso2008iemocap",
+         "name": "IEMOCAP"
+        },
+        {
+         "id": "eyben2016geneva",
+         "name": "GeMAPS"
+        },
+        {
+         "id": "wagner2023dawn",
+         "name": "Wagner et al."
+        },
+        {
+         "id": "ma2024emobox",
+         "name": "EmoBox"
+        }
+       ]
+      },
+      {
+       "no": "5.1.3",
+       "title": "Multimodal Emotion Recognition and Sentiment Analysis",
+       "short": "Multimodal emotion and sentiment",
+       "examples": [
+        {
+         "id": "zadeh2018multimodal",
+         "name": "CMU-MOSEI"
+        },
+        {
+         "id": "yu2020ch",
+         "name": "CH-SIMS"
+        },
+        {
+         "id": "hu2022unimse",
+         "name": "UniMSE"
+        },
+        {
+         "id": "lian2026merbench",
+         "name": "MERBench"
+        }
+       ]
+      },
+      {
+       "no": "5.1.4",
+       "title": "Physiological and Biosignal-Based Recognition",
+       "short": "Physiological signals",
+       "examples": [
+        {
+         "id": "koelstra2012deap",
+         "name": "DEAP"
+        },
+        {
+         "id": "zheng2015investigating",
+         "name": "SEED"
+        },
+        {
+         "id": "song2020eeg",
+         "name": "DGCNN"
+        },
+        {
+         "id": "shen2023contrastive",
+         "name": "CLISA"
+        }
+       ]
+      },
+      {
+       "no": "5.1.5",
+       "title": "Affective Content Analysis of Images, Videos, and Music",
+       "short": "Images, videos, and music",
+       "examples": [
+        {
+         "id": "zhao2020end",
+         "name": "VAANet"
+        },
+        {
+         "id": "yang2023emoset",
+         "name": "EmoSet"
+        },
+        {
+         "id": "achlioptas2021artemis",
+         "name": "ArtEmis"
+        },
+        {
+         "id": "li2024mert",
+         "name": "MERT"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "5.2",
+     "title": "Contextual and Fine-Grained Affect Analysis",
+     "text": "Who holds the emotion, toward what, and for which reason.",
+     "tasks": [
+      {
+       "no": "5.2.1",
+       "title": "Multimodal Emotion Recognition in Conversation",
+       "short": "Emotion recognition in conversation",
+       "examples": [
+        {
+         "id": "majumder2019dialoguernn",
+         "name": "DialogueRNN"
+        },
+        {
+         "id": "poria2019meld",
+         "name": "MELD"
+        },
+        {
+         "id": "hu2021mmgcn",
+         "name": "MMGCN"
+        },
+        {
+         "id": "lei2023instructerc",
+         "name": "InstructERC"
+        }
+       ]
+      },
+      {
+       "no": "5.2.2",
+       "title": "Multimodal Aspect-Based Sentiment Analysis",
+       "short": "Aspect-based sentiment analysis",
+       "examples": [
+        {
+         "id": "yu2019adapting",
+         "name": "TomBERT"
+        },
+        {
+         "id": "ling2022vision",
+         "name": "VLP-MABSA"
+        },
+        {
+         "id": "li2023diaasq",
+         "name": "DiaASQ"
+        },
+        {
+         "id": "luo2024panosent",
+         "name": "PanoSent"
+        }
+       ]
+      },
+      {
+       "no": "5.2.3",
+       "title": "Emotion Cause Analysis",
+       "short": "Emotion cause analysis",
+       "examples": [
+        {
+         "id": "xia2019emotion",
+         "name": "ECPE"
+        },
+        {
+         "id": "wang2023multimodal",
+         "name": "MECPE"
+        },
+        {
+         "id": "wang2024observe",
+         "name": "ObG"
+        },
+        {
+         "id": "wan2026locate",
+         "name": "MECES"
+        }
+       ]
+      },
+      {
+       "no": "5.2.4",
+       "title": "Implicit and Figurative Affect",
+       "short": "Implicit and figurative affect",
+       "examples": [
+        {
+         "id": "cai2019multi",
+         "name": "HFM"
+        },
+        {
+         "id": "castro2019multimodal",
+         "name": "MUStARD"
+        },
+        {
+         "id": "qin2023mmsd2",
+         "name": "MMSD2.0"
+        },
+        {
+         "id": "wang2025s",
+         "name": "S³ Agent"
+        }
+       ]
+      },
+      {
+       "no": "5.2.5",
+       "title": "Mental Health, Personality, and Intent",
+       "short": "Mental health, personality, intent",
+       "examples": [
+        {
+         "id": "gratch2014distress",
+         "name": "DAIC"
+        },
+        {
+         "id": "zhang2022mintrec",
+         "name": "MIntRec"
+        },
+        {
+         "id": "zhang2026mllm",
+         "name": "MLlm-DR"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "5.3",
+     "title": "Affective Reasoning and Explanation",
+     "text": "The supporting evidence and the unspoken mental states are given in free text.",
+     "tasks": [
+      {
+       "no": "5.3.1",
+       "title": "Explainable and Open-Vocabulary Emotion Understanding",
+       "short": "Explanation, open vocabulary",
+       "examples": [
+        {
+         "id": "lian2023explainable",
+         "name": "EMER"
+        },
+        {
+         "id": "cheng2024emotion",
+         "name": "Emotion-LLaMA"
+        },
+        {
+         "id": "lian2025affectgptnew",
+         "name": "AffectGPT"
+        },
+        {
+         "id": "zhao2025r1",
+         "name": "R1-Omni"
+        }
+       ]
+      },
+      {
+       "no": "5.3.2",
+       "title": "Cognition-Oriented Affective Reasoning",
+       "short": "Cognition-oriented reasoning",
+       "examples": [
+        {
+         "id": "shen2020memor",
+         "name": "MEmoR"
+        },
+        {
+         "id": "fei2023reasoning",
+         "name": "THOR"
+        },
+        {
+         "id": "jin2024mmtom",
+         "name": "MMToM-QA"
+        }
+       ]
+      },
+      {
+       "no": "5.3.3",
+       "title": "Benchmarking the Emotional Intelligence of MLLMs",
+       "short": "Emotional intelligence of MLLMs",
+       "examples": [
+        {
+         "id": "hu2026emobench",
+         "name": "EmoBench-M"
+        },
+        {
+         "id": "zhang2026mme",
+         "name": "MME-Emotion"
+        },
+        {
+         "id": "xing2026emotionhallucer",
+         "name": "EmotionHallucer"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "5.4",
+     "title": "Understanding under Realistic Conditions",
+     "text": "A modality is missing or noisy, modalities or annotators disagree, or the culture changes.",
+     "tasks": [
+      {
+       "no": "5.4.1",
+       "title": "Missing and Noisy Modalities",
+       "short": "Missing and noisy modalities",
+       "examples": [
+        {
+         "id": "zhao2021missing",
+         "name": "MMIN"
+        },
+        {
+         "id": "lian2023gcnet",
+         "name": "GCNet"
+        },
+        {
+         "id": "wang2023incomplete",
+         "name": "IMDer"
+        },
+        {
+         "id": "li2024correlation",
+         "name": "CorrKD"
+        }
+       ]
+      },
+      {
+       "no": "5.4.2",
+       "title": "Modality Conflict and Imbalance",
+       "short": "Modality conflict and imbalance",
+       "examples": [
+        {
+         "id": "peng2022balanced",
+         "name": "OGM-GE"
+        },
+        {
+         "id": "han2025benchmarking",
+         "name": "MoSEAR"
+        },
+        {
+         "id": "sun2026emomm",
+         "name": "EmoMM"
+        }
+       ]
+      },
+      {
+       "no": "5.4.3",
+       "title": "Subjectivity and Label Ambiguity",
+       "short": "Subjectivity and label ambiguity",
+       "examples": [
+        {
+         "id": "barsoum2016training",
+         "name": "FER+"
+        },
+        {
+         "id": "davani2022dealing",
+         "name": "Davani et al."
+        },
+        {
+         "id": "wu2026amber",
+         "name": "AmbER²"
+        }
+       ]
+      },
+      {
+       "no": "5.4.4",
+       "title": "Cross-Lingual, Cross-Cultural, and Sign-Language Settings",
+       "short": "Languages, cultures, sign language",
+       "examples": [
+        {
+         "id": "ringeval2018avec",
+         "name": "AVEC 2018"
+        },
+        {
+         "id": "bagherzadeh2020cmu",
+         "name": "CMU-MOSEAS"
+        },
+        {
+         "id": "chua2025emosign",
+         "name": "EmoSign"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": "6",
+   "group": "generation",
+   "title": "Cross-Modal Affective Generation",
+   "text": "A system produces a signal that expresses or evokes a given affect state while it preserves a content. The sections follow the output channel.",
+   "sections": [
+    {
+     "no": "6.1",
+     "title": "Affective Language Generation from Visual Content",
+     "text": "Text about an image or a video that carries a given emotion or explains an evoked one.",
+     "tasks": [
+      {
+       "no": "6.1.1",
+       "title": "Stylized and Sentimental Captioning",
+       "short": "Stylized and sentimental captioning",
+       "examples": [
+        {
+         "id": "mathews2016senticap",
+         "name": "SentiCap"
+        },
+        {
+         "id": "gan2017stylenet",
+         "name": "StyleNet"
+        },
+        {
+         "id": "guo2019mscap",
+         "name": "MSCap"
+        },
+        {
+         "id": "zeng2023conzic",
+         "name": "ConZIC"
+        }
+       ]
+      },
+      {
+       "no": "6.1.2",
+       "title": "Affective Explanation and Commentary",
+       "short": "Affective explanation, commentary",
+       "examples": [
+        {
+         "id": "achlioptas2023affection",
+         "name": "Affection"
+        },
+        {
+         "id": "haydarov2024affective",
+         "name": "AffectVisDial"
+        }
+       ]
+      },
+      {
+       "no": "6.1.3",
+       "title": "Emotional Video Captioning and Visual Storytelling",
+       "short": "Emotional video captioning, stories",
+       "examples": [
+        {
+         "id": "wang2022emotion",
+         "name": "FT"
+        },
+        {
+         "id": "song2024emotional",
+         "name": "VEIN"
+        },
+        {
+         "id": "ye2024dual",
+         "name": "DCGN"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "6.2",
+     "title": "Expressive Speech Generation",
+     "text": "Speech that delivers given words with a given emotion.",
+     "tasks": [
+      {
+       "no": "6.2.1",
+       "title": "Emotional Text-to-Speech",
+       "short": "Emotional text-to-speech",
+       "examples": [
+        {
+         "id": "guo2023emodiff",
+         "name": "EmoDiff"
+        },
+        {
+         "id": "yang2024instructtts",
+         "name": "InstructTTS"
+        },
+        {
+         "id": "du2024cosyvoicescalable",
+         "name": "CosyVoice"
+        },
+        {
+         "id": "zhou2026indextts2",
+         "name": "IndexTTS2"
+        }
+       ]
+      },
+      {
+       "no": "6.2.2",
+       "title": "Emotional Voice Conversion",
+       "short": "Emotional voice conversion",
+       "examples": [
+        {
+         "id": "zhou2022emotional",
+         "name": "ESD"
+        },
+        {
+         "id": "zhou2023emotion",
+         "name": "Zhou et al."
+        },
+        {
+         "id": "zhang2025vevo",
+         "name": "Vevo"
+        }
+       ]
+      },
+      {
+       "no": "6.2.3",
+       "title": "Conversational and Nonverbal Expressiveness",
+       "short": "Conversational, nonverbal speech",
+       "examples": [
+        {
+         "id": "lee2023dailytalk",
+         "name": "DailyTalk"
+        },
+        {
+         "id": "liu2024emotionrendering",
+         "name": "ECSS"
+        },
+        {
+         "id": "liu2024generative",
+         "name": "GPT-Talker"
+        },
+        {
+         "id": "cho2026affectron",
+         "name": "Affectron"
+        }
+       ]
+      },
+      {
+       "no": "6.2.4",
+       "title": "Visually Conditioned Speech and Dubbing",
+       "short": "Dubbing and visual conditions",
+       "examples": [
+        {
+         "id": "hu2021neural",
+         "name": "Neural Dubber"
+        },
+        {
+         "id": "chen2022v2c",
+         "name": "V2C"
+        },
+        {
+         "id": "cong2025emodubber",
+         "name": "EmoDubber"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "6.3",
+     "title": "Emotional Face, Body, and Avatar Synthesis",
+     "text": "Faces, bodies, and avatars that express a given emotion, often driven by speech.",
+     "tasks": [
+      {
+       "no": "6.3.1",
+       "title": "Facial Expression Editing",
+       "short": "Facial expression editing",
+       "examples": [
+        {
+         "id": "choi2018stargan",
+         "name": "StarGAN"
+        },
+        {
+         "id": "pumarola2018ganimation",
+         "name": "GANimation"
+        },
+        {
+         "id": "papantoniou2022neural",
+         "name": "NED"
+        }
+       ]
+      },
+      {
+       "no": "6.3.2",
+       "title": "Emotional Talking-Head Generation",
+       "short": "Emotional talking heads",
+       "examples": [
+        {
+         "id": "wang2020mead",
+         "name": "MEAD"
+        },
+        {
+         "id": "ji2022eamm",
+         "name": "EAMM"
+        },
+        {
+         "id": "tian2024emo",
+         "name": "EMO"
+        },
+        {
+         "id": "xu2024vasa",
+         "name": "VASA-1"
+        }
+       ]
+      },
+      {
+       "no": "6.3.3",
+       "title": "Emotional 3D Facial Animation and Head Avatars",
+       "short": "3D facial animation, head avatars",
+       "examples": [
+        {
+         "id": "peng2023emotalk",
+         "name": "EmoTalk"
+        },
+        {
+         "id": "danecek2023emotional",
+         "name": "EMOTE"
+        },
+        {
+         "id": "he2024emotalk3d",
+         "name": "EmoTalk3D"
+        },
+        {
+         "id": "zhao2024media2face",
+         "name": "Media2Face"
+        }
+       ]
+      },
+      {
+       "no": "6.3.4",
+       "title": "Co-Speech Gesture and Emotional Body Motion",
+       "short": "Co-speech gesture, body motion",
+       "examples": [
+        {
+         "id": "liu2022beat",
+         "name": "BEAT"
+        },
+        {
+         "id": "ghorbani2023zeroeggs",
+         "name": "ZeroEGGS"
+        },
+        {
+         "id": "chhatre2024emotional",
+         "name": "AMUSE"
+        }
+       ]
+      },
+      {
+       "no": "6.3.5",
+       "title": "Holistic Expressive Avatars",
+       "short": "Holistic expressive avatars",
+       "examples": [
+        {
+         "id": "ng2024audio",
+         "name": "Ng et al."
+        },
+        {
+         "id": "wang2025omnitalker",
+         "name": "OmniTalker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "6.4",
+     "title": "Affective Visual Content Generation",
+     "text": "Images, videos, stickers, and memes that evoke a given emotion in the viewer.",
+     "tasks": [
+      {
+       "no": "6.4.1",
+       "title": "Emotional Image Generation",
+       "short": "Emotional image generation",
+       "examples": [
+        {
+         "id": "yang2024emogen",
+         "name": "EmoGen"
+        },
+        {
+         "id": "dang2025emoticrafter",
+         "name": "EmotiCrafter"
+        },
+        {
+         "id": "yuan2026coemogen",
+         "name": "CoEmoGen"
+        },
+        {
+         "id": "yang2026emoctrl",
+         "name": "EmoCtrl"
+        }
+       ]
+      },
+      {
+       "no": "6.4.2",
+       "title": "Affective Image Editing",
+       "short": "Affective image editing",
+       "examples": [
+        {
+         "id": "peng2015mixed",
+         "name": "Emotion6"
+        },
+        {
+         "id": "yang2025emoedit",
+         "name": "EmoEdit"
+        },
+        {
+         "id": "mannering2026barycentric",
+         "name": "Barycentric Guidance"
+        }
+       ]
+      },
+      {
+       "no": "6.4.3",
+       "title": "Emotional Video, Sticker, and Meme Generation",
+       "short": "Emotional video, stickers, memes",
+       "examples": [
+        {
+         "id": "wang2024memecraft",
+         "name": "MemeCraft"
+        },
+        {
+         "id": "sinha2024text",
+         "name": "Text-to-Sticker"
+        },
+        {
+         "id": "qiu2026emovid",
+         "name": "EmoVid"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "6.5",
+     "title": "Affective Music Generation",
+     "text": "Music that follows a given emotion or the mood of an image or a video.",
+     "tasks": [
+      {
+       "no": "6.5.1",
+       "title": "Emotion-Conditioned Music Generation",
+       "short": "Emotion-conditioned music",
+       "examples": [
+        {
+         "id": "tan2020music",
+         "name": "Music FaderNets"
+        },
+        {
+         "id": "hung2021emopia",
+         "name": "EMOPIA"
+        },
+        {
+         "id": "copet2023simple",
+         "name": "MusicGen"
+        },
+        {
+         "id": "ji2024muser",
+         "name": "MusER"
+        }
+       ]
+      },
+      {
+       "no": "6.5.2",
+       "title": "Visual-to-Music Generation",
+       "short": "Visual-to-music generation",
+       "examples": [
+        {
+         "id": "di2021video",
+         "name": "CMT"
+        },
+        {
+         "id": "kang2024video2music",
+         "name": "Video2Music"
+        },
+        {
+         "id": "sulun2026video",
+         "name": "EMSYNC"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "6.6",
+     "title": "Evaluating Affective Generation",
+     "text": "Classifiers, multimodal language models, and people as judges of emotional fidelity.",
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "no": "7",
+   "group": "unified",
+   "title": "Unified Affective Understanding and Generation",
+   "text": "A system infers the affect of a user and expresses a response to it. The sections cover the tasks, the architectures, joint training, and evaluation.",
+   "sections": [
+    {
+     "no": "7.1",
+     "title": "Affective Response Generation",
+     "text": "A system infers the affect of a user and replies in text, in speech, or as an avatar.",
+     "tasks": [
+      {
+       "no": "7.1.1",
+       "title": "Empathetic Response Generation and Emotional Support",
+       "short": "Empathetic responses, support",
+       "examples": [
+        {
+         "id": "rashkin2019empathetic",
+         "name": "EmpatheticDialogues"
+        },
+        {
+         "id": "lin2019moel",
+         "name": "MoEL"
+        },
+        {
+         "id": "liu2021emotional",
+         "name": "ESConv"
+        },
+        {
+         "id": "sabour2022cem",
+         "name": "CEM"
+        }
+       ]
+      },
+      {
+       "no": "7.1.2",
+       "title": "Multimodal Empathetic Dialogue",
+       "short": "Multimodal empathetic dialogue",
+       "examples": [
+        {
+         "id": "zhu2023medic",
+         "name": "MEDIC"
+        },
+        {
+         "id": "zhang2024stickerconv",
+         "name": "StickerConv"
+        },
+        {
+         "id": "chu2025multimodal",
+         "name": "MESC"
+        }
+       ]
+      },
+      {
+       "no": "7.1.3",
+       "title": "Empathetic Spoken Dialogue",
+       "short": "Empathetic spoken dialogue",
+       "examples": [
+        {
+         "id": "wang2024blsp",
+         "name": "BLSP-Emo"
+        },
+        {
+         "id": "ao2024sd",
+         "name": "SD-Eval"
+        },
+        {
+         "id": "zhou2026echomind",
+         "name": "EchoMind"
+        }
+       ]
+      },
+      {
+       "no": "7.1.4",
+       "title": "Avatar-Based Multimodal Empathetic Response",
+       "short": "Avatar-based empathetic response",
+       "examples": [
+        {
+         "id": "fei2024empathyear",
+         "name": "EmpathyEar"
+        },
+        {
+         "id": "zhang2025multimodal",
+         "name": "AvaMERG"
+        },
+        {
+         "id": "lin2025e3rg",
+         "name": "E3RG"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "7.2",
+     "title": "Unified Architectures",
+     "text": "Where the inferred state sits: between separate modules, in a language model with decoders, inside an end-to-end model, or among agents.",
+     "tasks": [
+      {
+       "no": "7.2.1",
+       "title": "Cascaded Pipelines",
+       "short": "Cascaded pipelines",
+       "examples": [
+        {
+         "id": "fung2016zara",
+         "name": "Zara"
+        },
+        {
+         "id": "yan2024talk",
+         "name": "PerceptiveAgent"
+        }
+       ]
+      },
+      {
+       "no": "7.2.2",
+       "title": "LLM-Centric Models with Expressive Decoders",
+       "short": "LLMs with expressive decoders",
+       "examples": [
+        {
+         "id": "chen2025emova",
+         "name": "EMOVA"
+        },
+        {
+         "id": "luo2025openomni",
+         "name": "OpenOmni"
+        }
+       ]
+      },
+      {
+       "no": "7.2.3",
+       "title": "End-to-End Speech and Omni Language Models",
+       "short": "End-to-end speech, omni models",
+       "examples": [
+        {
+         "id": "kim2024paralinguistics",
+         "name": "USDM"
+        },
+        {
+         "id": "wang2025opens2s",
+         "name": "OpenS2S"
+        },
+        {
+         "id": "wang2026echochat",
+         "name": "EchoChat"
+        }
+       ]
+      },
+      {
+       "no": "7.2.4",
+       "title": "Agentic Systems",
+       "short": "Agentic systems",
+       "examples": [
+        {
+         "id": "xu2025multiagentesc",
+         "name": "MultiAgentESC"
+        },
+        {
+         "id": "zhang2026prism",
+         "name": "PRISM"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "7.3",
+     "title": "Learning Paradigms and Mutual Enhancement",
+     "text": "How understanding and generation are trained in relation to each other, and what evidence shows that one supports the other.",
+     "tasks": [
+      {
+       "no": "7.3.1",
+       "title": "Joint Instruction Tuning across Tasks",
+       "short": "Joint instruction tuning",
+       "examples": [
+        {
+         "id": "zhu2026uniemo",
+         "name": "UniEmo"
+        },
+        {
+         "id": "huang2026nano",
+         "name": "Nano-EmoX"
+        }
+       ]
+      },
+      {
+       "no": "7.3.2",
+       "title": "Understanding-Guided Generation",
+       "short": "Understanding-guided generation",
+       "examples": [
+        {
+         "id": "gao2021improving",
+         "name": "Gao et al."
+        },
+        {
+         "id": "zhang2024escot",
+         "name": "ESCoT"
+        }
+       ]
+      },
+      {
+       "no": "7.3.3",
+       "title": "Generation-Enhanced Understanding",
+       "short": "Generation-enhanced understanding",
+       "examples": [
+        {
+         "id": "kollias2020deep",
+         "name": "Kollias et al."
+        },
+        {
+         "id": "he2025synfer",
+         "name": "SynFER"
+        }
+       ]
+      },
+      {
+       "no": "7.3.4",
+       "title": "Reward and Preference Optimization",
+       "short": "Reward, preference optimization",
+       "examples": [
+        {
+         "id": "sharma2021facilitating",
+         "name": "PARTNER"
+        },
+        {
+         "id": "wang2025flexible",
+         "name": "FIRES"
+        },
+        {
+         "id": "wang2026rlver",
+         "name": "RLVER"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "7.4",
+     "title": "Evaluation of Unified Systems",
+     "text": "Evaluation of the content, the affect, and the consistency of responses.",
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "no": "8",
+   "group": "interaction",
+   "title": "Affective Interaction",
+   "text": "The output of a system influences its next input, which turns understanding and generation into a loop over time. The sections follow the time scale and the participants of this loop.",
+   "sections": [
+    {
+     "no": "8.1",
+     "title": "Real-Time Conversational Dynamics",
+     "text": "Reactions within fractions of a second: turn-taking, backchannels, listener behavior, and full-duplex speech.",
+     "tasks": [
+      {
+       "no": "8.1.1",
+       "title": "Turn-Taking and Backchannel Prediction",
+       "short": "Turn-taking and backchannels",
+       "examples": [
+        {
+         "id": "ekstedt2022voice",
+         "name": "VAP"
+        },
+        {
+         "id": "jang2021bpm",
+         "name": "BPM-MT"
+        },
+        {
+         "id": "lin2025predicting",
+         "name": "Lin et al."
+        }
+       ]
+      },
+      {
+       "no": "8.1.2",
+       "title": "Listener Reaction Generation",
+       "short": "Listener reaction generation",
+       "examples": [
+        {
+         "id": "zhou2022responsive",
+         "name": "ViCo"
+        },
+        {
+         "id": "ng2022learning",
+         "name": "L2L"
+        },
+        {
+         "id": "liu2024customlistener",
+         "name": "CustomListener"
+        },
+        {
+         "id": "zhu2025infp",
+         "name": "INFP"
+        }
+       ]
+      },
+      {
+       "no": "8.1.3",
+       "title": "Full-Duplex Spoken Interaction",
+       "short": "Full-duplex spoken interaction",
+       "examples": [
+        {
+         "id": "nguyen2023generative",
+         "name": "dGSLM"
+        },
+        {
+         "id": "lin2025full",
+         "name": "Full-Duplex-Bench"
+        },
+        {
+         "id": "zhao2026icassp",
+         "name": "HumDial"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "8.2",
+     "title": "Multi-Party and Social Interaction",
+     "text": "Exchanges among several people: who is addressed, who speaks next, and how the group feels.",
+     "tasks": [
+      {
+       "no": "8.2.1",
+       "title": "Addressee, Turn Allocation, and Participation",
+       "short": "Addressee, turn allocation",
+       "examples": [
+        {
+         "id": "bohus2011multiparty",
+         "name": "Bohus et al."
+        },
+        {
+         "id": "lee2024modeling",
+         "name": "Lee et al."
+        }
+       ]
+      },
+      {
+       "no": "8.2.2",
+       "title": "Group Affect and Social Reasoning",
+       "short": "Group affect, social reasoning",
+       "examples": [
+        {
+         "id": "zadeh2019social",
+         "name": "Social-IQ"
+        },
+        {
+         "id": "zhou2024sotopia",
+         "name": "SOTOPIA"
+        },
+        {
+         "id": "shi2025muma",
+         "name": "MuMA-ToM"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "8.3",
+     "title": "Embodied Affective Agents",
+     "text": "Virtual humans, social robots, and agents that sense touch or physiology.",
+     "tasks": [
+      {
+       "no": "8.3.1",
+       "title": "Virtual Humans and Conversational Characters",
+       "short": "Virtual humans and characters",
+       "examples": [
+        {
+         "id": "gratch2007creating",
+         "name": "Gratch et al."
+        },
+        {
+         "id": "devault2014simsensei",
+         "name": "SimSensei"
+        },
+        {
+         "id": "cai2024digital",
+         "name": "Digital Life Project"
+        }
+       ]
+      },
+      {
+       "no": "8.3.2",
+       "title": "Social Robots",
+       "short": "Social robots",
+       "examples": [
+        {
+         "id": "breazeal2003emotion",
+         "name": "Breazeal"
+        },
+        {
+         "id": "mahadevan2024generative",
+         "name": "Mahadevan et al."
+        },
+        {
+         "id": "hu2024human",
+         "name": "Hu et al."
+        }
+       ]
+      },
+      {
+       "no": "8.3.3",
+       "title": "Touch, Physiology, and Closed-Loop Adaptation",
+       "short": "Touch, physiology, closed loops",
+       "examples": [
+        {
+         "id": "yohanan2011role",
+         "name": "Haptic Creature"
+        },
+        {
+         "id": "daly2016affective",
+         "name": "Daly et al."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "8.4",
+     "title": "Long-Term and Personalized Interaction",
+     "text": "Memory, learning from the user, and companionship over weeks or months.",
+     "tasks": [
+      {
+       "no": "8.4.1",
+       "title": "Memory and User Modeling",
+       "short": "Memory and user modeling",
+       "examples": [
+        {
+         "id": "rudovic2018personalized",
+         "name": "Rudovic et al."
+        },
+        {
+         "id": "zhong2024memorybank",
+         "name": "MemoryBank"
+        },
+        {
+         "id": "chen2026es",
+         "name": "ES-MemEval"
+        }
+       ]
+      },
+      {
+       "no": "8.4.2",
+       "title": "Learning from User Feedback",
+       "short": "Learning from user feedback",
+       "examples": [
+        {
+         "id": "shi2018sentiment",
+         "name": "Shi et al."
+        },
+        {
+         "id": "hancock2019learning",
+         "name": "Hancock et al."
+        },
+        {
+         "id": "lee2024improving",
+         "name": "GELI"
+        }
+       ]
+      },
+      {
+       "no": "8.4.3",
+       "title": "Companionship and Sustained Use",
+       "short": "Companionship, sustained use",
+       "examples": [
+        {
+         "id": "bickmore2005establishing",
+         "name": "Bickmore et al."
+        },
+        {
+         "id": "zhou2020design",
+         "name": "XiaoIce"
+        },
+        {
+         "id": "fang2025ai",
+         "name": "Fang et al."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "no": "8.5",
+     "title": "Evaluating Interaction",
+     "text": "Evaluation of a whole interaction through replay, simulation, and studies with people.",
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "no": "9",
+   "group": "outlook",
+   "title": "Applications",
+   "text": "Six applications of affective systems and the evidence that supports each of them.",
+   "sections": [
+    {
+     "no": "9.1",
+     "title": "Mental Health and Well-Being",
+     "text": "Screening, support, and therapy.",
+     "tasks": []
+    },
+    {
+     "no": "9.2",
+     "title": "Education",
+     "text": "Tutoring and engagement in learning.",
+     "tasks": []
+    },
+    {
+     "no": "9.3",
+     "title": "Healthcare, Elder Care, and Accessibility",
+     "text": "Assistance in care, pain assessment, and support for autistic children.",
+     "tasks": []
+    },
+    {
+     "no": "9.4",
+     "title": "Customer Service and Commerce",
+     "text": "Contact centers and responses to advertising.",
+     "tasks": []
+    },
+    {
+     "no": "9.5",
+     "title": "Digital Humans, Games, and Creative Media",
+     "text": "Characters, games, and film.",
+     "tasks": []
+    },
+    {
+     "no": "9.6",
+     "title": "Automotive and In-Cabin Sensing",
+     "text": "The state of drivers and passengers.",
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "no": "10",
+   "group": "outlook",
+   "title": "Challenges and Future Directions",
+   "text": "Eight directions in the order of the affective loop. Each starts from results reported in the survey and ends with a proposal that can be tested.",
+   "sections": [
+    {
+     "no": "10.1",
+     "title": "From Labels to Mental-State Modeling",
+     "text": "From naming an emotion to predicting how a person would react to a response.",
+     "tasks": []
+    },
+    {
+     "no": "10.2",
+     "title": "Subjectivity, Personalization, and Culture",
+     "text": "Whose affect a label describes, and how culture and the individual change it.",
+     "tasks": []
+    },
+    {
+     "no": "10.3",
+     "title": "Toward Native Unified Affective Foundation Models",
+     "text": "Whether learning to respond also improves perception.",
+     "tasks": []
+    },
+    {
+     "no": "10.4",
+     "title": "Fine-Grained, Dynamic, and Consistent Expression across Modalities",
+     "text": "Voice, face, and body that express one state with the same strength and timing.",
+     "tasks": []
+    },
+    {
+     "no": "10.5",
+     "title": "Real-Time, Full-Duplex, Embodied Interaction",
+     "text": "Whether the emotion of a reaction fits at the moment it is shown.",
+     "tasks": []
+    },
+    {
+     "no": "10.6",
+     "title": "Long-Term Companionship and Outcome-Oriented Evaluation",
+     "text": "Whether a system that perceives affect helps a person over months of use.",
+     "tasks": []
+    },
+    {
+     "no": "10.7",
+     "title": "Data and Evaluation beyond Accuracy",
+     "text": "Tests, annotations, and judges on which results can be compared.",
+     "tasks": []
+    },
+    {
+     "no": "10.8",
+     "title": "Safety, Privacy, and Responsible Affective AI",
+     "text": "Sycophancy, privacy, bias, and the regulation of emotion recognition.",
+     "tasks": []
+    }
+   ]
+  }
+ ],
+ "pillars": [
+  {
+   "id": "understanding",
+   "ch": "5",
+   "name": "Understanding",
+   "given": "signals, context",
+   "produces": "affect state",
+   "form": "x, h → z",
+   "text": "A recognizer infers the affect state from words, voice, face, body, or physiology. The answer grows from a label to a structure with holder, target, and cause, and then to an explanation in free text."
+  },
+  {
+   "id": "generation",
+   "ch": "6",
+   "name": "Generation",
+   "given": "affect state, content",
+   "produces": "signals",
+   "form": "z, c → x",
+   "text": "A generator expresses a given affect state in text, speech, faces, gestures, images, or music. The words, the identity, or the scene must stay the same while the emotion changes."
+  },
+  {
+   "id": "unified",
+   "ch": "7",
+   "name": "Unified systems",
+   "given": "signals, context",
+   "produces": "affect state and response",
+   "form": "x, h → z → y",
+   "text": "A unified system is given neither the emotion nor the words of its response. It infers the state of the user and decides on a reply in text, speech, or as an avatar."
+  },
+  {
+   "id": "interaction",
+   "ch": "8",
+   "name": "Interaction",
+   "given": "the course of the exchange",
+   "produces": "responses over time",
+   "form": "y at t changes x at t+1",
+   "text": "In interaction, each response changes the next signal. The loop runs from reactions within a second to groups, embodied agents, and relationships over months."
+  }
+ ],
+ "challenges": [
+  {
+   "no": "10.1",
+   "title": "From labels to mental-state modeling",
+   "question": "Does the inferred state predict what a reply will change?",
+   "evidence": "On three benchmarks that ask for beliefs, desires, and intentions, the best general-purpose model stays far below people.",
+   "test": "Participants in the same situation receive one of two responses at random, and a model predicts which response raises valence more.",
+   "see": [
+    "5.3.2",
+    "8.4.2"
+   ]
+  },
+  {
+   "no": "10.2",
+   "title": "Subjectivity, personalization, and culture",
+   "question": "Whose affect does a label describe?",
+   "evidence": "Of ten physiological datasets compared in the survey, only two have both self-reports and labels from observers.",
+   "test": "Speakers from several countries respond to the same prompts, and each recording is labeled by the speaker, by raters of the same culture, and by raters of another.",
+   "see": [
+    "5.4.3",
+    "5.4.4",
+    "8.4.1"
+   ]
+  },
+  {
+   "no": "10.3",
+   "title": "Native unified affective models",
+   "question": "Does learning to respond also improve perception?",
+   "evidence": "In one ablation, joint training gains on some test sets and loses on others; in another, it gains less than a point. In both, the joint model also receives more supervision.",
+   "test": "One backbone is trained for recognition, for response, and for a mixture of both, always with the same number of updates.",
+   "see": [
+    "4.4",
+    "7.2.3",
+    "7.3.1"
+   ]
+  },
+  {
+   "no": "10.4",
+   "title": "Consistent expression across modalities",
+   "question": "Do voice, face, and body express the same state?",
+   "evidence": "One published measure compares the emotion of voice and face. It leaves out strength, timing, and the body.",
+   "test": "A measure of agreement is validated on clips with a known conflict of graded size, such as a smile that comes half a second late.",
+   "see": [
+    "4.3",
+    "6.3.4",
+    "6.6"
+   ]
+  },
+  {
+   "no": "10.5",
+   "title": "Real-time, embodied interaction",
+   "question": "Does the emotion of a reaction fit when it is shown?",
+   "evidence": "Benchmarks for full-duplex speech score timing and content and leave out the emotion.",
+   "test": "A live experiment keeps the voice, the body, and the time of every reaction fixed and varies only its emotion: inferred, neutral, or random.",
+   "see": [
+    "8.1.3",
+    "8.3"
+   ]
+  },
+  {
+   "no": "10.6",
+   "title": "Long-term companionship",
+   "question": "Does a system that perceives affect help the person?",
+   "evidence": "No controlled study compared in the survey lasts longer than about two months.",
+   "test": "Three groups are followed for six months: a system that recognizes affect, the same system with random labels, and no system.",
+   "see": [
+    "8.4.1",
+    "8.4.3"
+   ]
+  },
+  {
+   "no": "10.7",
+   "title": "Data and evaluation beyond accuracy",
+   "question": "On what can results be compared?",
+   "evidence": "A shared test set with a shared score of affect exists for 6 of 17 understanding tasks and for 3 of the 36 tasks of generation, unified systems, and interaction.",
+   "test": "A shared set of generated outputs in each modality, rated by people, on which every new automatic judge is tested.",
+   "see": [
+    "6.6",
+    "7.4",
+    "8.5"
+   ]
+  },
+  {
+   "no": "10.8",
+   "title": "Safety, privacy, and responsibility",
+   "question": "Does approval by the user equal benefit?",
+   "evidence": "Sycophancy of seven language models is strongest toward users who express loneliness or distress.",
+   "test": "The same question is asked in a calm and in a distressed voice: the tone of the answer may change, its judgment should not.",
+   "see": [
+    "10.8",
+    "9.4"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "group": "understanding",
+   "name": "Affective Computing",
+   "year": 1995,
+   "id": "picard1995affective"
+  },
+  {
+   "group": "understanding",
+   "name": "Cowie et al.",
+   "year": 2001,
+   "id": "cowie2001emotion"
+  },
+  {
+   "group": "understanding",
+   "name": "IEMOCAP",
+   "year": 2008,
+   "id": "busso2008iemocap"
+  },
+  {
+   "group": "understanding",
+   "name": "AVEC",
+   "year": 2011,
+   "id": "schuller2011avec"
+  },
+  {
+   "group": "understanding",
+   "name": "EmoNets",
+   "year": 2015,
+   "id": "kahou2015emonets"
+  },
+  {
+   "group": "understanding",
+   "name": "CMU-MOSI",
+   "year": 2016,
+   "id": "zadeh2016multimodal"
+  },
+  {
+   "group": "understanding",
+   "name": "TFN",
+   "year": 2017,
+   "id": "zadeh2017tensor"
+  },
+  {
+   "group": "understanding",
+   "name": "MulT",
+   "year": 2019,
+   "id": "tsai2019multimodal"
+  },
+  {
+   "group": "understanding",
+   "name": "UniMSE",
+   "year": 2022,
+   "id": "hu2022unimse"
+  },
+  {
+   "group": "understanding",
+   "name": "Emotion-LLaMA",
+   "year": 2024,
+   "id": "cheng2024emotion"
+  },
+  {
+   "group": "understanding",
+   "name": "OV-MER",
+   "year": 2025,
+   "id": "lian2025ov"
+  },
+  {
+   "group": "understanding",
+   "name": "MER 2026",
+   "year": 2026,
+   "id": "lian2026mer"
+  },
+  {
+   "group": "generation",
+   "name": "SentiCap",
+   "year": 2016,
+   "id": "mathews2016senticap"
+  },
+  {
+   "group": "generation",
+   "name": "StarGAN",
+   "year": 2018,
+   "id": "choi2018stargan"
+  },
+  {
+   "group": "generation",
+   "name": "MEAD",
+   "year": 2020,
+   "id": "wang2020mead"
+  },
+  {
+   "group": "generation",
+   "name": "EMOPIA",
+   "year": 2021,
+   "id": "hung2021emopia"
+  },
+  {
+   "group": "generation",
+   "name": "ESD",
+   "year": 2022,
+   "id": "zhou2022emotional"
+  },
+  {
+   "group": "generation",
+   "name": "PromptTTS",
+   "year": 2023,
+   "id": "guo2023prompttts"
+  },
+  {
+   "group": "generation",
+   "name": "EMO",
+   "year": 2024,
+   "id": "tian2024emo"
+  },
+  {
+   "group": "generation",
+   "name": "EmoGen",
+   "year": 2024,
+   "id": "yang2024emogen"
+  },
+  {
+   "group": "generation",
+   "name": "OmniTalker",
+   "year": 2025,
+   "id": "wang2025omnitalker"
+  },
+  {
+   "group": "unified",
+   "name": "Zara",
+   "year": 2016,
+   "id": "fung2016zara"
+  },
+  {
+   "group": "unified",
+   "name": "ECM",
+   "year": 2018,
+   "id": "zhou2018emotional"
+  },
+  {
+   "group": "unified",
+   "name": "EmpatheticDialogues",
+   "year": 2019,
+   "id": "rashkin2019empathetic"
+  },
+  {
+   "group": "unified",
+   "name": "ESConv",
+   "year": 2021,
+   "id": "liu2021emotional"
+  },
+  {
+   "group": "unified",
+   "name": "EmpathyEar",
+   "year": 2024,
+   "id": "fei2024empathyear"
+  },
+  {
+   "group": "unified",
+   "name": "AvaMERG",
+   "year": 2025,
+   "id": "zhang2025multimodal"
+  },
+  {
+   "group": "unified",
+   "name": "Nano-EmoX",
+   "year": 2026,
+   "id": "huang2026nano"
+  },
+  {
+   "group": "interaction",
+   "name": "relational agents",
+   "year": 2005,
+   "id": "bickmore2005establishing"
+  },
+  {
+   "group": "interaction",
+   "name": "affective loop",
+   "year": 2009,
+   "id": "hook2009affective"
+  },
+  {
+   "group": "interaction",
+   "name": "SAL",
+   "year": 2012,
+   "id": "schroder2012building"
+  },
+  {
+   "group": "interaction",
+   "name": "SimSensei",
+   "year": 2014,
+   "id": "devault2014simsensei"
+  },
+  {
+   "group": "interaction",
+   "name": "XiaoIce",
+   "year": 2020,
+   "id": "zhou2020design"
+  },
+  {
+   "group": "interaction",
+   "name": "ViCo",
+   "year": 2022,
+   "id": "zhou2022responsive"
+  },
+  {
+   "group": "interaction",
+   "name": "Full-Duplex-Bench",
+   "year": 2025,
+   "id": "lin2025full"
+  },
+  {
+   "group": "interaction",
+   "name": "ES-MemEval",
+   "year": 2026,
+   "id": "chen2026es"
+  }
+ ]
+}

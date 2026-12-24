@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Modal Affective Computing: A Panoramic Survey</title>
+<meta name="description" content="Interactive companion of the survey: 726 works and 213 datasets on understanding, generating, and interacting with human affect across text, audio, vision, physiology, and music.">
+<meta property="og:title" content="Cross-Modal Affective Computing: A Panoramic Survey">
+<meta property="og:description" content="Explore 726 works and 213 datasets along the affective loop of understanding, generation, unified systems, and interaction.">
+<meta property="og:image" content="https://unicae.github.io/Awesome-Affective-Computing/assets/img/social.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#library">Skip to the library</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-face"><circle cx="8" cy="8" r="6.4"/><path d="M5.2 9.6c1.4 1.9 4.2 1.9 5.6 0M5.8 6.2v.6M10.2 6.2v.6"/></g>
+    <g id="i-mic"><rect x="5.8" y="1.6" width="4.4" height="7.8" rx="2.2"/><path d="M3.4 7.6c0 5.6 9.2 5.6 9.2 0M8 12v2.6"/></g>
+    <g id="i-hand"><path d="M4 9V5.2M6.6 8V2.8M9.2 8V3.2M11.8 8.6V5M4 9c-2-1.6-2.6-.2-1.8 1l2 3.4c1.8 2 6.6 1.8 7.6-1.6V8"/></g>
+    <g id="i-heart"><path d="M1.4 8h3l1.4-3.4 2.4 7 1.8-4.8.8 1.2h3.8"/></g>
+    <g id="i-speaker"><path d="M2 6.2h2.6L8 3.2v9.6L4.600 9.800H2zM10.400 5.800c1.300 1.200 1.300 3.200 0 4.400M12.200 3.800c2.500 2.400 2.500 6 0 8.400"/></g>
+    <g id="i-mask"><path d="M2.400 3.200c3.700 1.300 7.500 1.300 11.200 0v4.600c0 4-3 6-5.600 6.400-2.600-.4-5.600-2.400-5.600-6.400zM5 7.200h1.600M9.400 7.200H11M5.800 10.200c1.300 1.100 3.100 1.100 4.400 0"/></g>
+    <g id="i-image"><rect x="1.800" y="2.800" width="12.400" height="10.400" rx="1.600"/><path d="M2.400 11.600l3.400-3.800 2.600 2.800 2-1.800 3.200 2.800M10.600 5.800h.4"/></g>
+    <g id="i-music"><path d="M5.800 12V3.200l7-1.400v8.800"/><circle cx="4.200" cy="12" r="1.700"/><circle cx="11.200" cy="10.600" r="1.700"/></g>
+    <g id="i-body"><circle cx="8" cy="3" r="1.700"/><path d="M2.600 5.400L8 6.800l5.400-3M8 6.800v3.400l-3 4.200M8 10.200l3.600 3.600"/></g>
+    <g id="i-group"><circle cx="5.200" cy="5.400" r="2.100"/><circle cx="11.200" cy="5.800" r="1.700"/><path d="M1.400 13c0-4.600 7.600-4.600 7.600 0M10.400 9.400c2.400-.6 4.200.8 4.200 3.200"/></g>
+    <g id="i-clock"><circle cx="8" cy="8" r="6.300"/><path d="M8 4.200V8l2.700 1.700"/></g>
+    <g id="i-robot"><rect x="3" y="5" width="10" height="8" rx="2"/><path d="M8 5V2.400M6 8.600v.6M10 8.600v.6M6.400 11.200h3.200"/></g>
+    <g id="i-quote"><path d="M2 3h12v8H7.600L4.600 13.800V11H2z"/></g>
+    <g id="i-search"><circle cx="7" cy="7" r="4.600"/><path d="M10.400 10.400L14 14"/></g>
+    <g id="i-eye"><path d="M1.400 8c3-5.200 10.200-5.200 13.200 0-3 5.200-10.200 5.200-13.200 0z"/><circle cx="8" cy="8" r="1.900"/></g>
+    <g id="i-play"><path d="M5 3.200v9.600l7.600-4.800z" fill="currentColor"/></g>
+  </defs>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top">Cross-Modal Affective Computing</a>
+  <nav aria-label="Sections">
+    <a href="#loop">Loop</a><a href="#plane">Emotion plane</a><a href="#taxonomy">Taxonomy</a><a href="#timeline">Timeline</a><a href="#library">Library</a><a href="#datasets">Datasets</a><a href="#problems">Open problems</a><a href="#cite">Cite</a>
+  </nav>
+  <a class="gh" href="https://github.com/UniCAE/Awesome-Affective-Computing">GitHub</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1>Cross-Modal Affective Computing <span>A Panoramic Survey</span></h1>
+    <p class="authors"><a href="mailto:libobo@nus.edu.sg">Bobo Li</a><sup>1</sup><a href="https://haofei.vip/">Hao Fei</a><sup>2</sup></p>
+    <p class="affil"><span><sup>1</sup> National University of Singapore</span> <span><sup>2</sup> University of Oxford</span></p>
+    <p class="lead">Affect passes between people and machines in a loop: a system infers it from signals, expresses it in signals, and changes it with every response. This page lets you explore the survey along that loop.</p>
+    <p class="cta">
+      <a class="btn primary" href="#library">Browse <b data-n="papers"></b> works</a>
+      <a class="btn" href="#datasets"><b data-n="datasets"></b> datasets</a>
+      <a class="btn" href="https://github.com/UniCAE/Awesome-Affective-Computing">Reading list on GitHub</a>
+      <a class="btn" href="#cite">Cite</a>
+    </p>
+    <p class="hint">Point at a label in the picture to see the research behind it, and click it to list the works.</p>
+  </div>
+  <div class="scene" id="scene">
+    <img src="assets/img/scene.webp" width="1584" height="1225" alt="A woman with a worried face speaks to a humanoid robot in a garden. Her voice, gesture, and pulse flow into a sphere between them, and the robot answers. Behind them, people talk in a group, paint, play music, and dance, and robots sit with a child and an old man.">
+    <svg class="orb" viewBox="-60 -60 120 120" aria-hidden="true"><circle class="ring" r="52"/><circle class="face" r="41"/><path d="M-41 0H41M0-41V41"/><g id="orbwords"></g><circle id="orbdot" r="3.600" cx="-14" cy="-8"/></svg>
+  </div>
+  <div class="scene-list" id="sceneList" aria-hidden="true"></div>
+</section>
+
+<section id="loop" class="wrap">
+  <h2>The affective loop</h2>
+  <p class="sub">One notation connects all tasks. <i>x</i> is a signal, <i>h</i> its context, <i>z</i> the affect state, <i>c</i> a content to preserve, and <i>y</i> a response. Choose a pillar to see the part of the loop that it covers.</p>
+  <div class="tabs" id="pillarTabs" role="tablist"></div>
+  <div class="loop-grid">
+    <div><svg id="loopSvg" viewBox="0 0 620 392" role="img" aria-label="Diagram of the affective loop between a person and a system"></svg><div id="loopFig"></div></div>
+    <div id="pillarPanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="plane" class="band">
+  <div class="wrap">
+    <h2>One state, four channels</h2>
+    <p class="sub">Many works describe an affect state by two numbers: valence, from unpleasant to pleasant, and arousal, from calm to excited. The same point can be expressed in every channel.</p>
+    <div class="seg" id="planeMode" role="group" aria-label="Mode"><button data-m="gen" class="on">Generation: move the point</button><button data-m="und">Understanding: guess the point</button></div>
+    <div class="plane-grid">
+      <div>
+        <svg id="planeSvg" viewBox="-130 -130 260 260" tabindex="0" role="application" aria-label="Valence-arousal plane. Use the arrow keys to move the point."></svg>
+        <p id="planeRead" class="read" aria-live="polite"></p>
+        <div id="planeCtl" class="plane-ctl"></div>
+      </div>
+      <div class="channels" id="channels"></div>
+    </div>
+    <p class="note">Illustration. The pictures are synthetic, the voice and the music are simple tones, and the positions of the emotions are approximate.</p>
+  </div>
+</section>
+
+<section id="taxonomy" class="wrap">
+  <h2>Taxonomy</h2>
+  <p class="sub">The chapters of the survey, their tasks, and the works behind them. A bar shows the number of works.</p>
+  <div class="tax" id="tax"></div>
+  <h3 class="sp">Which modalities does each task use?</h3>
+  <p class="sub">Works by section and modality. A work counts once in every modality that it reads or produces. Click a cell to list its works.</p>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+</section>
+
+<section id="timeline" class="band">
+  <div class="wrap">
+    <h2>Three decades of research</h2>
+    <p class="sub">Cited works per year in the four pillars. Choose a stage to read about it, or click a bar to list its works.</p>
+    <div class="seg stages" id="stages" role="group" aria-label="Stages"></div>
+    <div class="legend" id="yearLegend"></div>
+    <div class="scroll"><svg id="years" role="img" aria-label="Stacked bar chart of cited works per year by pillar"></svg></div>
+    <div id="stageInfo"></div>
+    <details class="tbl"><summary>Show the numbers as a table</summary><div class="scroll" id="yearTable"></div></details>
+  </div>
+</section>
+
+<section id="library" class="wrap">
+  <h2>Library</h2>
+  <p class="sub">All works cited in the survey, each listed in the section that discusses it. The address of this page keeps your filters, so a selection can be shared as a link.</p>
+  <div class="lib-search"><svg viewBox="0 0 16 16"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Title, author, venue, task, or short name" aria-label="Search the library"><kbd>/</kbd></div>
+  <div class="pills" id="chapterPills" role="group" aria-label="Chapter"></div>
+  <div class="filters">
+    <label>Section <select id="fSec"></select></label>
+    <label>Venue <select id="fVenue"></select></label>
+    <label>From <select id="fFrom"></select></label>
+    <label>to <select id="fTo"></select></label>
+    <span class="group" id="fMod" role="group" aria-label="Modalities"></span>
+    <button class="chk" id="fCode" aria-pressed="false">Code</button>
+    <button class="chk" id="fProj" aria-pressed="false">Project page or demo</button>
+    <button class="chk" id="fMine" aria-pressed="false">My list <b id="mineN">0</b></button>
+  </div>
+  <div class="lib-bar">
+    <p id="count" aria-live="polite"></p>
+    <label>Sort <select id="fSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="sec">Order of the survey</option><option value="title">Title</option></select></label>
+    <button class="btn s" id="expBib">Download BibTeX</button>
+    <button class="btn s" id="share">Copy link</button>
+    <button class="btn s" id="lucky">Random work</button>
+    <button class="btn s" id="reset">Reset</button>
+  </div>
+  <ol id="list"></ol>
+  <p class="center"><button class="btn" id="more">Show more</button></p>
+</section>
+
+<section id="datasets" class="band">
+  <div class="wrap">
+    <h2>Datasets and benchmarks</h2>
+    <p class="sub">Year, modality, task, size, and affect annotation of the datasets in the survey. Click a column to sort. A dagger (†) marks values taken from a later work instead of the original paper.</p>
+    <div class="filters">
+      <label class="grow"><span class="vh">Search</span><input id="dq" type="search" placeholder="Search names, tasks, annotations"></label>
+      <label>Group <select id="dGroup"></select></label>
+      <span class="group" id="dMod" role="group" aria-label="Modalities"></span>
+      <span id="dCount" class="muted" aria-live="polite"></span>
+    </div>
+    <div class="scroll tall"><table class="data" id="dTable"></table></div>
+  </div>
+</section>
+
+<section id="problems" class="wrap">
+  <h2>Eight open problems</h2>
+  <p class="sub">Each direction starts from evidence reported in the survey and ends with a proposal that can be tested.</p>
+  <div class="prob" id="prob"></div>
+</section>
+
+<section id="figures" class="band">
+  <div class="wrap">
+    <h2>Figures of the survey</h2>
+    <p class="sub">Click a figure to enlarge it.</p>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="cite" class="wrap narrow">
+  <h2>Citation</h2>
+  <p class="sub">If the survey or the library helps your research, please cite:</p>
+  <div class="code"><pre id="citeBib"></pre><button class="btn s" id="copyCite">Copy</button></div>
+  <p>Suggestions of papers, corrections, and links to official code are welcome as an <a href="https://github.com/UniCAE/Awesome-Affective-Computing/issues/new/choose">issue</a> or a pull request on GitHub. For questions about the survey, contact <a href="mailto:libobo@nus.edu.sg">Bobo Li</a> or <a href="mailto:haofei7419@gmail.com">Hao Fei</a>.</p>
+</section>
+</main>
+
+<footer>Cross-Modal Affective Computing: A Panoramic Survey · Bobo Li and Hao Fei · updated <span id="date"></span></footer>
+
+<div id="pop" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="box" aria-label="Figure"><button class="x" aria-label="Close">×</button><button class="prev" aria-label="Previous figure">‹</button><button class="next" aria-label="Next figure">›</button><div class="view"><img alt=""></div><p></p></dialog>
+<noscript><p class="wrap">This page needs JavaScript. The complete reading list is on <a href="https://github.com/UniCAE/Awesome-Affective-Computing">GitHub</a>.</p></noscript>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
