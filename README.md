@@ -33,7 +33,7 @@ People express affect through language, voice, face, body, and physiology. Affec
 | [**Unified systems**](#7-unified-affective-understanding-and-generation) | signals, context | affect state and response | 75 |
 | [**Interaction**](#8-affective-interaction) | the course of the exchange | responses over time | 75 |
 
-The list below contains the 726 works that the survey cites. Each work appears once, in the section that discusses it, and 310 works come with a link to code. The headings and their numbers are those of the survey. The [website](https://unicae.github.io/Awesome-Affective-Computing/) presents the same material with search, filters, an explorer of the taxonomy, and BibTeX export.
+The list below contains the 726 works that the survey cites. Each work appears once, in the section that discusses it, and 335 works come with a link to code. The headings and their numbers are those of the survey. The [website](https://unicae.github.io/Awesome-Affective-Computing/) presents the same material with search, filters, an explorer of the taxonomy, and BibTeX export.
 
 ## Updates
 
@@ -213,33 +213,33 @@ Techniques that all task chapters share: representation learning, fusion and ali
 
 *Encoders that turn a signal into features that carry emotion, and their multimodal pretraining.*
 
-- **`ACL Findings 2024`** [emotion2vec: Self-Supervised Pre-Training for Speech Emotion Representation](https://aclanthology.org/2024.findings-acl.931/)
+- **`ACL Findings 2024`** [emotion2vec: Self-Supervised Pre-Training for Speech Emotion Representation](https://aclanthology.org/2024.findings-acl.931/) [[code](https://github.com/ddlBoJack/emotion2vec)] ![](https://img.shields.io/github/stars/ddlBoJack/emotion2vec?style=social&label=)
 - **`Information Fusion 2024`** [HiCMAE: Hierarchical Contrastive Masked Autoencoder for self-supervised Audio-Visual Emotion Recognition](https://doi.org/10.1016/j.inffus.2024.102382) [[code](https://github.com/sunlicai/hicmae)] ![](https://img.shields.io/github/stars/sunlicai/hicmae?style=social&label=)
 - **`ICLR 2024`** [Large Brain Model for Learning Generic Representations with Tremendous EEG Data in BCI](https://arxiv.org/abs/2405.18765) [[code](https://github.com/935963004/LaBraM)] ![](https://img.shields.io/github/stars/935963004/LaBraM?style=social&label=)
 - **`ICASSP 2023`** [CLAP Learning Audio Concepts from Natural Language Supervision](https://doi.org/10.1109/icassp49357.2023.10095889) [[code](https://github.com/microsoft/CLAP)] ![](https://img.shields.io/github/stars/microsoft/CLAP?style=social&label=)
 - **`CVPR 2023`** [Learning Emotion Representations from Verbal and Nonverbal Communication](https://openaccess.thecvf.com/content/CVPR2023/papers/Zhang_Learning_Emotion_Representations_From_Verbal_and_Nonverbal_Communication_CVPR_2023_paper.pdf) [[code](https://github.com/Xeaver/EmotionCLIP)] ![](https://img.shields.io/github/stars/Xeaver/EmotionCLIP?style=social&label=)
 - **`ACM MM 2023`** [MAE-DFER: Efficient Masked Autoencoder for Self-supervised Dynamic Facial Expression Recognition](https://doi.org/10.1145/3581783.3612365) [[code](https://github.com/sunlicai/MAE-DFER)] ![](https://img.shields.io/github/stars/sunlicai/MAE-DFER?style=social&label=)
-- **`ICML 2023`** [Robust Speech Recognition via Large-Scale Weak Supervision](https://arxiv.org/abs/2212.04356)
-- **`TASLP 2021`** [HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units](https://doi.org/10.1109/taslp.2021.3122291)
+- **`ICML 2023`** [Robust Speech Recognition via Large-Scale Weak Supervision](https://arxiv.org/abs/2212.04356) [[code](https://github.com/openai/whisper)] ![](https://img.shields.io/github/stars/openai/whisper?style=social&label=)
+- **`TASLP 2021`** [HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units](https://doi.org/10.1109/taslp.2021.3122291) [[code](https://github.com/facebookresearch/fairseq)] ![](https://img.shields.io/github/stars/facebookresearch/fairseq?style=social&label=)
 - **`ICML 2021`** [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) [[code](https://github.com/OpenAI/CLIP)] ![](https://img.shields.io/github/stars/OpenAI/CLIP?style=social&label=)
-- **`NeurIPS 2020`** [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477)
-- **`NAACL 2019`** [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://aclanthology.org/n19-1423/)
+- **`NeurIPS 2020`** [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477) [[code](https://github.com/facebookresearch/fairseq)] ![](https://img.shields.io/github/stars/facebookresearch/fairseq?style=social&label=)
+- **`NAACL 2019`** [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://aclanthology.org/n19-1423/) [[code](https://github.com/google-research/bert)] ![](https://img.shields.io/github/stars/google-research/bert?style=social&label=)
 
 ### 4.2 Cross-Modal Fusion and Alignment
 
 *Operators that combine modalities and align their representations.*
 
-- **`AAAI 2025`** [DLF: Disentangled-Language-Focused Multimodal Sentiment Analysis](https://doi.org/10.1609/aaai.v39i20.35416)
+- **`AAAI 2025`** [DLF: Disentangled-Language-Focused Multimodal Sentiment Analysis](https://doi.org/10.1609/aaai.v39i20.35416) [[code](https://github.com/pwang322/DLF)] ![](https://img.shields.io/github/stars/pwang322/DLF?style=social&label=)
 - **`ACL 2023`** [ConFEDE: Contrastive Feature Decomposition for Multimodal Sentiment Analysis](https://aclanthology.org/2023.acl-long.421/)
 - **`CVPR 2023`** [Decoupled Multimodal Distilling for Emotion Recognition](https://doi.org/10.1109/cvpr52729.2023.00641) [[code](https://github.com/mdswyz/DMD)] ![](https://img.shields.io/github/stars/mdswyz/DMD?style=social&label=)
-- **`EMNLP 2023`** [Learning Language-guided Adaptive Hyper-modality Representation for Multimodal Sentiment Analysis](https://aclanthology.org/2023.emnlp-main.49/)
+- **`EMNLP 2023`** [Learning Language-guided Adaptive Hyper-modality Representation for Multimodal Sentiment Analysis](https://aclanthology.org/2023.emnlp-main.49/) [[code](https://github.com/Haoyu-ha/ALMT)] ![](https://img.shields.io/github/stars/Haoyu-ha/ALMT?style=social&label=)
 - **`EMNLP 2021`** [Improving Multimodal Fusion with Hierarchical Mutual Information Maximization for Multimodal Sentiment Analysis](https://aclanthology.org/2021.emnlp-main.723/) [[code](https://github.com/declare-lab/Multimodal-Infomax)] ![](https://img.shields.io/github/stars/declare-lab/Multimodal-Infomax?style=social&label=)
 - **`AAAI 2021`** [Learning Modality-Specific Representations with Self-Supervised Multi-Task Learning for Multimodal Sentiment Analysis](https://doi.org/10.1609/aaai.v35i12.17289) [[code](https://github.com/thuiar/Self-MM)] ![](https://img.shields.io/github/stars/thuiar/Self-MM?style=social&label=)
 - **`NAACL 2021`** [MTAG: Modal-Temporal Attention Graph for Unaligned Human Multimodal Language Sequences](https://aclanthology.org/2021.naacl-main.79/) [[code](https://github.com/jedyang97/MTAG)] ![](https://img.shields.io/github/stars/jedyang97/MTAG?style=social&label=)
 - **`CVPR 2021`** [Progressive Modality Reinforcement for Human Multimodal Emotion Recognition from Unaligned Multimodal Sequences](https://doi.org/10.1109/cvpr46437.2021.00258)
 - **`ACL 2020`** [Integrating Multimodal Information in Large Pretrained Transformers](https://aclanthology.org/2020.acl-main.214/) [[code](https://github.com/WasifurRahman/BERT_multimodal_transformer)] ![](https://img.shields.io/github/stars/WasifurRahman/BERT_multimodal_transformer?style=social&label=)
 - **`ACM MM 2020`** [MISA: Modality-Invariant and -Specific Representations for Multimodal Sentiment Analysis](https://doi.org/10.1145/3394171.3413678) [[code](https://github.com/declare-lab/MISA)] ![](https://img.shields.io/github/stars/declare-lab/MISA?style=social&label=)
-- **`AAAI 2020`** [Modality to Modality Translation: An Adversarial Representation Learning and Graph Fusion Network for Multimodal Fusion](https://doi.org/10.1609/aaai.v34i01.5347)
+- **`AAAI 2020`** [Modality to Modality Translation: An Adversarial Representation Learning and Graph Fusion Network for Multimodal Fusion](https://doi.org/10.1609/aaai.v34i01.5347) [[code](https://github.com/TmacMai/ARGF_multimodal_fusion)] ![](https://img.shields.io/github/stars/TmacMai/ARGF_multimodal_fusion?style=social&label=)
 - **`AAAI 2019`** [Found in Translation: Learning Robust Joint Representations by Cyclic Translations between Modalities](https://doi.org/10.1609/aaai.v33i01.33016892) [[code](https://github.com/hainow/MCTN)] ![](https://img.shields.io/github/stars/hainow/MCTN?style=social&label=)
 - **`TPAMI 2019`** [Multimodal Machine Learning: A Survey and Taxonomy](https://doi.org/10.1109/tpami.2018.2798607)
 - **`ACL 2019`** [Multimodal Transformer for Unaligned Multimodal Language Sequences](https://aclanthology.org/P19-1656/) [[code](https://github.com/yaohungt/Multimodal-Transformer)] ![](https://img.shields.io/github/stars/yaohungt/Multimodal-Transformer?style=social&label=)
@@ -266,7 +266,7 @@ Techniques that all task chapters share: representation learning, fusion and ali
 - **`CVPR 2022`** [High-Resolution Image Synthesis with Latent Diffusion Models](https://doi.org/10.1109/cvpr52688.2022.01042) [[code](https://github.com/CompVis/latent-diffusion)] ![](https://img.shields.io/github/stars/CompVis/latent-diffusion?style=social&label=)
 - **`NeurIPS 2020`** [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) [[code](https://github.com/hojonathanho/diffusion)] ![](https://img.shields.io/github/stars/hojonathanho/diffusion?style=social&label=)
 - **`ECCV 2020`** [NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis](https://doi.org/10.1007/978-3-030-58452-8_24) [[project](http://tancik.com/nerf)]
-- **`ICML 2019`** [AUTOVC: Zero-Shot Voice Style Transfer with Only Autoencoder Loss](https://arxiv.org/abs/1905.05879)
+- **`ICML 2019`** [AUTOVC: Zero-Shot Voice Style Transfer with Only Autoencoder Loss](https://arxiv.org/abs/1905.05879) [[code](https://github.com/auspicious3000/autovc)] ![](https://img.shields.io/github/stars/auspicious3000/autovc?style=social&label=)
 - **`ICML 2018`** [Style Tokens: Unsupervised Style Modeling, Control and Transfer in End-to-End Speech Synthesis](https://proceedings.mlr.press/v80/wang18h) [[demo](https://google.github.io/tacotron/publications/global_style_tokens/index.html)]
 - **`TOG 2017`** [Learning a model of facial shape and expression from 4D scans](https://doi.org/10.1145/3130800.3130813)
 - **`NeurIPS 2017`** [Neural Discrete Representation Learning](https://arxiv.org/abs/1711.00937)
@@ -290,16 +290,16 @@ Techniques that all task chapters share: representation learning, fusion and ali
 - **`ICLR 2024`** [SALMONN: Towards Generic Hearing Abilities for Large Language Models](https://arxiv.org/abs/2310.13289) [[code](https://github.com/bytedance/salmonn)] ![](https://img.shields.io/github/stars/bytedance/salmonn?style=social&label=)
 - **`NAACL Findings 2024`** [Sentiment Analysis in the Era of Large Language Models: A Reality Check](https://aclanthology.org/2024.findings-naacl.246/) [[code](https://github.com/DAMO-NLP-SG/LLM-Sentiment)] ![](https://img.shields.io/github/stars/DAMO-NLP-SG/LLM-Sentiment?style=social&label=)
 - **`EMNLP 2024`** [Video-LLaVA: Learning United Visual Representation by Alignment Before Projection](https://aclanthology.org/2024.emnlp-main.342/) [[code](https://github.com/PKU-YuanGroup/Video-LLaVA)] ![](https://img.shields.io/github/stars/PKU-YuanGroup/Video-LLaVA?style=social&label=)
-- **`ICML 2023`** [BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models](https://arxiv.org/abs/2301.12597)
+- **`ICML 2023`** [BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models](https://arxiv.org/abs/2301.12597) [[code](https://github.com/salesforce/LAVIS)] ![](https://img.shields.io/github/stars/salesforce/LAVIS?style=social&label=)
 - **`arXiv 2023`** [Gemini: A Family of Highly Capable Multimodal Models](https://arxiv.org/abs/2312.11805)
 - **`NeurIPS 2023`** [HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face](https://doi.org/10.52202/075280-1657)
 - **`NeurIPS 2023`** [InstructBLIP: Towards General-purpose Vision-Language Models with Instruction Tuning](https://doi.org/10.52202/075280-2142) [[code](https://github.com/salesforce/LAVIS/tree/main/projects/instructblip)]
 - **`EMNLP Findings 2023`** [SpeechGPT: Empowering Large Language Models with Intrinsic Cross-Modal Conversational Abilities](https://aclanthology.org/2023.findings-emnlp.1055/) [[code](https://github.com/0nutation/speechgpt)] [[project](https://0nutation.github.io/SpeechGPT.github.io/)] ![](https://img.shields.io/github/stars/0nutation/speechgpt?style=social&label=)
-- **`EMNLP Demo 2023`** [Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding](https://aclanthology.org/2023.emnlp-demo.49/)
-- **`NeurIPS 2023`** [Visual Instruction Tuning](https://doi.org/10.52202/075280-1516)
+- **`EMNLP Demo 2023`** [Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding](https://aclanthology.org/2023.emnlp-demo.49/) [[code](https://github.com/DAMO-NLP-SG/Video-LLaMA)] ![](https://img.shields.io/github/stars/DAMO-NLP-SG/Video-LLaMA?style=social&label=)
+- **`NeurIPS 2023`** [Visual Instruction Tuning](https://doi.org/10.52202/075280-1516) [[code](https://github.com/haotian-liu/LLaVA)] ![](https://img.shields.io/github/stars/haotian-liu/LLaVA?style=social&label=)
 - **`NeurIPS 2022`** [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)
 - **`ICLR 2022`** [Finetuned Language Models Are Zero-Shot Learners](https://arxiv.org/abs/2109.01652)
-- **`NeurIPS 2020`** [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
+- **`NeurIPS 2020`** [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) [[code](https://github.com/openai/gpt-3)] ![](https://img.shields.io/github/stars/openai/gpt-3?style=social&label=)
 
 <p align="right"><a href="#contents">back to contents ↑</a></p>
 
@@ -344,7 +344,7 @@ A system estimates an affect state, either from the signals that a person produc
 - **`TPAMI 2023`** [Dawn of the Transformer Era in Speech Emotion Recognition: Closing the Valence Gap](https://doi.org/10.1109/tpami.2023.3263585) [[code](https://github.com/audeering/w2v2-how-to)] ![](https://img.shields.io/github/stars/audeering/w2v2-how-to?style=social&label=) <sub>A</sub>
 - **`Interspeech 2021`** [Emotion Recognition from Speech Using wav2vec 2.0 Embeddings](https://doi.org/10.21437/interspeech.2021-703) [[code](https://github.com/habla-liaa/ser-with-w2v2)] ![](https://img.shields.io/github/stars/habla-liaa/ser-with-w2v2?style=social&label=) <sub>A</sub>
 - **`TAFFC 2019`** [Building Naturalistic Emotionally Balanced Speech Corpus by Retrieving Emotional Speech from Existing Podcast Recordings](https://doi.org/10.1109/taffc.2017.2736999) (MSP-Podcast) <sub>A</sub>
-- **`SLT 2018`** [Multimodal Speech Emotion Recognition Using Audio and Text](https://doi.org/10.1109/slt.2018.8639583) <sub>T · A</sub>
+- **`SLT 2018`** [Multimodal Speech Emotion Recognition Using Audio and Text](https://doi.org/10.1109/slt.2018.8639583) [[code](https://github.com/david-yoon/multimodal-speech-emotion)] ![](https://img.shields.io/github/stars/david-yoon/multimodal-speech-emotion?style=social&label=) <sub>T · A</sub>
 - **`PLOS ONE 2018`** [The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS): A dynamic, multimodal set of facial and vocal expressions in North American English](https://doi.org/10.1371/journal.pone.0196391) <sub>A · V</sub>
 - **`ICASSP 2017`** [Automatic speech emotion recognition using recurrent neural networks with local attention](https://doi.org/10.1109/icassp.2017.7952552) <sub>A</sub>
 - **`TAFFC 2017`** [MSP-IMPROV: An Acted Corpus of Dyadic Interactions to Study Emotion Perception](https://doi.org/10.1109/taffc.2016.2515617) <sub>A · V</sub>
@@ -371,7 +371,7 @@ A system estimates an affect state, either from the signals that a person produc
 - **`TPAMI 2021`** [SEWA DB: A Rich Database for Audio-Visual Emotion and Sentiment Research in the Wild](https://doi.org/10.1109/tpami.2019.2944808) <sub>A · V</sub>
 - **`ACL 2020`** [CH-SIMS: A Chinese Multimodal Sentiment Analysis Dataset with Fine-grained Annotation of Modality](https://aclanthology.org/2020.acl-main.343/) [[code](https://github.com/thuiar/MMSA)] [[project](https://thuiar.github.io/publication/chsims/)] ![](https://img.shields.io/github/stars/thuiar/MMSA?style=social&label=) <sub>T · A · V</sub>
 - **`ACL 2018`** [Multimodal Language Analysis in the Wild: CMU-MOSEI Dataset and Interpretable Dynamic Fusion Graph](https://aclanthology.org/P18-1208/) [[code](https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK)] [[data](https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK/tree/main/mmsdk/mmdatasdk/dataset/standard_datasets/CMU_MOSEI)] ![](https://img.shields.io/github/stars/CMU-MultiComp-Lab/CMU-MultimodalSDK?style=social&label=) <sub>T · A · V</sub>
-- **`JSTSP 2017`** [End-to-End Multimodal Emotion Recognition Using Deep Neural Networks](https://doi.org/10.1109/jstsp.2017.2764438) <sub>A · V</sub>
+- **`JSTSP 2017`** [End-to-End Multimodal Emotion Recognition Using Deep Neural Networks](https://doi.org/10.1109/jstsp.2017.2764438) [[code](https://github.com/tzirakis/Multimodal-Emotion-Recognition)] ![](https://img.shields.io/github/stars/tzirakis/Multimodal-Emotion-Recognition?style=social&label=) <sub>A · V</sub>
 - **`AVEC 2016`** [AVEC 2016: Depression, Mood, and Emotion Recognition Workshop and Challenge](https://doi.org/10.1145/2988257.2988258) <sub>A · V · P</sub>
 - **`IEEE Intelligent Systems 2016`** [Multimodal Sentiment Intensity Analysis in Videos: Facial Gestures and Verbal Messages](https://doi.org/10.1109/mis.2016.94) (CMU-MOSI) [[code](https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK)] [[data](https://github.com/CMU-MultiComp-Lab/CMU-MultimodalSDK/tree/main/mmsdk/mmdatasdk/dataset/standard_datasets/CMU_MOSI)] ![](https://img.shields.io/github/stars/CMU-MultiComp-Lab/CMU-MultimodalSDK?style=social&label=) <sub>T · A · V</sub>
 - **`FG 2013`** [Introducing the RECOLA multimodal corpus of remote collaborative and affective interactions](https://doi.org/10.1109/fg.2013.6553805) [[data](https://recola.human-ist.ch/download.html)] <sub>A · V · P</sub>
@@ -464,8 +464,8 @@ A system estimates an affect state, either from the signals that a person produc
 - **`TASLP 2020`** [Entity-Sensitive Attention and Fusion Network for Entity-Level Multimodal Sentiment Classification](https://doi.org/10.1109/taslp.2019.2957872) [[code](https://github.com/jefferyYu/ESAFN)] ![](https://img.shields.io/github/stars/jefferyYu/ESAFN?style=social&label=) <sub>T · V</sub>
 - **`AAAI 2020`** [Knowing What, How and Why: A Near Complete Solution for Aspect-Based Sentiment Analysis](https://doi.org/10.1609/aaai.v34i05.6383) [[code](https://github.com/xuuuluuu/SemEval-Triplet-data)] ![](https://img.shields.io/github/stars/xuuuluuu/SemEval-Triplet-data?style=social&label=) <sub>T</sub>
 - **`ACL 2020`** [SpanMlt: A Span-based Multi-Task Learning Framework for Pair-wise Aspect and Opinion Terms Extraction](https://aclanthology.org/2020.acl-main.296/) <sub>T</sub>
-- **`IJCAI 2019`** [Adapting BERT for Target-Oriented Multimodal Sentiment Classification](https://doi.org/10.24963/ijcai.2019/751) (TomBERT) <sub>T · V</sub>
-- **`AAAI 2019`** [Multi-Interactive Memory Network for Aspect Based Multimodal Sentiment Analysis](https://doi.org/10.1609/aaai.v33i01.3301371) (Multi-ZOL) <sub>T · V</sub>
+- **`IJCAI 2019`** [Adapting BERT for Target-Oriented Multimodal Sentiment Classification](https://doi.org/10.24963/ijcai.2019/751) (TomBERT) [[code](https://github.com/jefferyYu/TomBERT)] ![](https://img.shields.io/github/stars/jefferyYu/TomBERT?style=social&label=) <sub>T · V</sub>
+- **`AAAI 2019`** [Multi-Interactive Memory Network for Aspect Based Multimodal Sentiment Analysis](https://doi.org/10.1609/aaai.v33i01.3301371) (Multi-ZOL) [[code](https://github.com/xunan0812/MIMN)] ![](https://img.shields.io/github/stars/xunan0812/MIMN?style=social&label=) <sub>T · V</sub>
 - **`SemEval 2014`** [SemEval-2014 Task 4: Aspect Based Sentiment Analysis](https://aclanthology.org/S14-2004/) <sub>T</sub>
 
 #### 5.2.3 Emotion Cause Analysis
@@ -508,7 +508,7 @@ A system estimates an affect state, either from the signals that a person produc
 - **`ACM MM 2022`** [MIntRec: A New Dataset for Multimodal Intent Recognition](https://doi.org/10.1145/3503161.3547906) [[code](https://github.com/thuiar/MIntRec)] ![](https://img.shields.io/github/stars/thuiar/MIntRec?style=social&label=) <sub>T · A · V</sub>
 - **`LREC 2020`** [MuSE: a Multimodal Dataset of Stressed Emotion](https://aclanthology.org/2020.lrec-1.187/) <sub>T · A · V · P</sub>
 - **`AVEC 2019`** [AVEC 2019 Workshop and Challenge: State-of-Mind, Detecting Depression with AI, and Cross-Cultural Affect Recognition](https://doi.org/10.1145/3347320.3357688) <sub>T · A · V</sub>
-- **`Interspeech 2018`** [Detecting Depression with Audio/Text Sequence Modeling of Interviews](https://doi.org/10.21437/interspeech.2018-2522) <sub>T · A</sub>
+- **`Interspeech 2018`** [Detecting Depression with Audio/Text Sequence Modeling of Interviews](https://doi.org/10.21437/interspeech.2018-2522) [[code](https://github.com/talhanai/redbud-tree-depression)] ![](https://img.shields.io/github/stars/talhanai/redbud-tree-depression?style=social&label=) <sub>T · A</sub>
 - **`AVEC 2017`** [AVEC 2017: Real-life Depression, and Affect Recognition Workshop and Challenge](https://doi.org/10.1145/3133944.3133953) <sub>A · V</sub>
 - **`ECCVW 2016`** [ChaLearn LAP 2016: First Round Challenge on First Impressions - Dataset and Results](https://doi.org/10.1007/978-3-319-49409-8_32) <sub>T · A · V</sub>
 - **`AVEC 2016`** [DepAudioNet: An Efficient Deep Model for Audio based Depression Classification](https://doi.org/10.1145/2988257.2988267) <sub>A</sub>
@@ -594,7 +594,7 @@ A system estimates an affect state, either from the signals that a person produc
 - **`ICASSP 2019`** [Every Rating Matters: Joint Learning of Subjective Labels and Individual Annotators for Speech Emotion Classification](https://doi.org/10.1109/icassp.2019.8682170) <sub>A</sub>
 - **`ACM MM 2017`** [From Hard to Soft: Towards more Human-like Emotion Recognition by Modelling the Perception Uncertainty](https://doi.org/10.1145/3123266.3123383) <sub>A · V</sub>
 - **`ACM MM 2016`** [Predicting Personalized Emotion Perceptions of Social Images](https://doi.org/10.1145/2964284.2964289) (IESN) <sub>V</sub>
-- **`ICMI 2016`** [Training deep networks for facial expression recognition with crowd-sourced label distribution](https://doi.org/10.1145/2993148.2993165) (FER+) <sub>V</sub>
+- **`ICMI 2016`** [Training deep networks for facial expression recognition with crowd-sourced label distribution](https://doi.org/10.1145/2993148.2993165) (FER+) [[code](https://github.com/microsoft/FERPlus)] ![](https://img.shields.io/github/stars/microsoft/FERPlus?style=social&label=) <sub>V</sub>
 
 #### 5.4.4 Cross-Lingual, Cross-Cultural, and Sign-Language Settings
 
@@ -723,9 +723,9 @@ A system produces a signal that expresses or evokes a given affect state while i
 - **`WACV 2024`** [EmoStyle: One-Shot Facial Expression Editing Using Continuous Emotion Parameters](https://doi.org/10.1109/wacv57701.2024.00626) [[code](https://github.com/bihamta/emostyle)] ![](https://img.shields.io/github/stars/bihamta/emostyle?style=social&label=) <sub>V</sub>
 - **`CVPR 2022`** [Neural Emotion Director: Speech-preserving semantic control of facial expressions in “in-the-wild” videos](https://doi.org/10.1109/cvpr52688.2022.01822) (NED) [[project](https://foivospar.github.io/NED/)] <sub>V</sub>
 - **`ICCV 2021`** [StyleCLIP: Text-Driven Manipulation of StyleGAN Imagery](https://openaccess.thecvf.com/content/ICCV2021/papers/Patashnik_StyleCLIP_Text-Driven_Manipulation_of_StyleGAN_Imagery_ICCV_2021_paper.pdf) [[code](https://github.com/orpatashnik/StyleCLIP)] ![](https://img.shields.io/github/stars/orpatashnik/StyleCLIP?style=social&label=) <sub>T · V</sub>
-- **`AAAI 2018`** [ExprGAN: Facial Expression Editing With Controllable Expression Intensity](https://doi.org/10.1609/aaai.v32i1.12277) <sub>V</sub>
+- **`AAAI 2018`** [ExprGAN: Facial Expression Editing With Controllable Expression Intensity](https://doi.org/10.1609/aaai.v32i1.12277) [[code](https://github.com/HuiDingUMD/ExprGAN)] ![](https://img.shields.io/github/stars/HuiDingUMD/ExprGAN?style=social&label=) <sub>V</sub>
 - **`ECCV 2018`** [GANimation: Anatomically-aware Facial Animation from a Single Image](https://openaccess.thecvf.com/content_ECCV_2018/papers/Albert_Pumarola_Anatomically_Coherent_Facial_ECCV_2018_paper.pdf) [[code](https://github.com/albertpumarola/GANimation)] ![](https://img.shields.io/github/stars/albertpumarola/GANimation?style=social&label=) <sub>V</sub>
-- **`CVPR 2018`** [StarGAN: Unified Generative Adversarial Networks for Multi-domain Image-to-Image Translation](https://doi.org/10.1109/cvpr.2018.00916) <sub>V</sub>
+- **`CVPR 2018`** [StarGAN: Unified Generative Adversarial Networks for Multi-domain Image-to-Image Translation](https://doi.org/10.1109/cvpr.2018.00916) [[code](https://github.com/yunjey/stargan)] ![](https://img.shields.io/github/stars/yunjey/stargan?style=social&label=) <sub>V</sub>
 - **`Cognition and Emotion 2010`** [Presentation and validation of the Radboud Faces Database](https://doi.org/10.1080/02699930903485076) (RaFD) <sub>V</sub>
 
 #### 6.3.2 Emotional Talking-Head Generation
@@ -860,7 +860,7 @@ A system produces a signal that expresses or evokes a given affect state while i
 - **`Nature Machine Intelligence 2021`** [Estimation of continuous valence and arousal levels from faces in naturalistic conditions](https://doi.org/10.1038/s42256-020-00280-0) (EmoNet) [[code](https://github.com/face-analysis/emonet)] ![](https://img.shields.io/github/stars/face-analysis/emonet?style=social&label=) <sub>V</sub>
 - **`Interspeech 2019`** [Fréchet Audio Distance: A Reference-Free Metric for Evaluating Music Enhancement Algorithms](https://doi.org/10.21437/interspeech.2019-2219) <sub>A · M</sub>
 - **`NeurIPS 2017`** [GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](https://arxiv.org/abs/1706.08500) [[code](https://github.com/bioinf-jku/TTUR)] ![](https://img.shields.io/github/stars/bioinf-jku/TTUR?style=social&label=) <sub>V</sub>
-- **`ACCVW 2017`** [Out of Time: Automated Lip Sync in the Wild](https://doi.org/10.1007/978-3-319-54427-4_19) <sub>A · V</sub>
+- **`ACCVW 2017`** [Out of Time: Automated Lip Sync in the Wild](https://doi.org/10.1007/978-3-319-54427-4_19) [[code](https://github.com/joonson/syncnet_python)] ![](https://img.shields.io/github/stars/joonson/syncnet_python?style=social&label=) <sub>A · V</sub>
 
 <p align="right"><a href="#contents">back to contents ↑</a></p>
 
@@ -886,7 +886,7 @@ A system infers the affect of a user and expresses a response to it. The section
 - **`EMNLP 2020`** [MIME: MIMicking Emotions for Empathetic Response Generation](https://aclanthology.org/2020.emnlp-main.721/) [[code](https://github.com/declare-lab/MIME)] ![](https://img.shields.io/github/stars/declare-lab/MIME?style=social&label=) <sub>T</sub>
 - **`EMNLP 2019`** [MoEL: Mixture of Empathetic Listeners](https://aclanthology.org/D19-1012/) [[code](https://github.com/HLTCHKUST/MoEL)] ![](https://img.shields.io/github/stars/HLTCHKUST/MoEL?style=social&label=) <sub>T</sub>
 - **`ACL 2019`** [Towards Empathetic Open-domain Conversation Models: A New Benchmark and Dataset](https://aclanthology.org/P19-1534/) (EmpatheticDialogues) [[code](https://github.com/facebookresearch/EmpatheticDialogues)] [[data](https://dl.fbaipublicfiles.com/parlai/empatheticdialogues/empatheticdialogues.tar.gz)] ![](https://img.shields.io/github/stars/facebookresearch/EmpatheticDialogues?style=social&label=) <sub>T</sub>
-- **`AAAI 2018`** [Emotional Chatting Machine: Emotional Conversation Generation with Internal and External Memory](https://doi.org/10.1609/aaai.v32i1.11325) <sub>T</sub>
+- **`AAAI 2018`** [Emotional Chatting Machine: Emotional Conversation Generation with Internal and External Memory](https://doi.org/10.1609/aaai.v32i1.11325) [[code](https://github.com/thu-coai/ecm)] ![](https://img.shields.io/github/stars/thu-coai/ecm?style=social&label=) <sub>T</sub>
 
 #### 7.1.2 Multimodal Empathetic Dialogue
 
@@ -1049,7 +1049,7 @@ The output of a system influences its next input, which turns understanding and 
 
 - **`Interspeech 2026`** [MuVAP: Multimodal Multiparty Voice Activity Projection for Turn-taking Prediction in the wild](https://doi.org/10.21437/interspeech.2026-1381) [[code](https://github.com/Haotian-Qi/MuVAP)] [[model](https://huggingface.co/Haotian-Qi/MuVAP)] [[demo](https://interspeech2026anonymous-eng.github.io/demo/)] ![](https://img.shields.io/github/stars/Haotian-Qi/MuVAP?style=social&label=) <sub>A · V</sub>
 - **`CVPR 2024`** [Modeling Multimodal Social Interactions: New Challenges and Baselines with Densely Aligned Representations](https://doi.org/10.1109/cvpr52733.2024.01382) <sub>T · A · V</sub>
-- **`EMNLP 2016`** [Addressee and Response Selection for Multi-Party Conversation](https://aclanthology.org/D16-1231/) <sub>T</sub>
+- **`EMNLP 2016`** [Addressee and Response Selection for Multi-Party Conversation](https://aclanthology.org/D16-1231/) [[code](https://github.com/hiroki13/response-ranking)] ![](https://img.shields.io/github/stars/hiroki13/response-ranking?style=social&label=) <sub>T</sub>
 - **`SIGDIAL 2011`** [Multiparty Turn Taking in Situated Dialog: Study, Lessons, and Directions](https://aclanthology.org/W11-2013/) <sub>A · V</sub>
 
 #### 8.2.2 Group Affect and Social Reasoning
@@ -1216,7 +1216,7 @@ Eight directions in the order of the affective loop. Each starts from results re
 
 *Whose affect a label describes, and how culture and the individual change it.*
 
-- **`ACL 2025`** [CULEMO: Cultural Lenses on Emotion - Benchmarking LLMs for Cross-Cultural Emotion Understanding](https://aclanthology.org/2025.acl-long.925/)
+- **`ACL 2025`** [CULEMO: Cultural Lenses on Emotion - Benchmarking LLMs for Cross-Cultural Emotion Understanding](https://aclanthology.org/2025.acl-long.925/) [[code](https://github.com/llm-for-emotion/culemo)] ![](https://img.shields.io/github/stars/llm-for-emotion/culemo?style=social&label=)
 - **`Nature 2020`** [Sixteen facial expressions occur in similar contexts worldwide](https://doi.org/10.1038/s41586-020-3037-7)
 - **`Science 2019`** [Emotion semantics show both cultural variation and universal structure](https://doi.org/10.1126/science.aaw8160)
 - **`Emotion 2014`** [Perceptions of emotion from facial expressions are not culturally universal: Evidence from a remote culture.](https://doi.org/10.1037/a0036052)

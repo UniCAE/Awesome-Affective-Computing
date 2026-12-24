@@ -23,7 +23,7 @@ Modalities: **T** text, **A** audio, **V** vision, **P** physiology and touch, *
 
 | Dataset | Year | Modality | Task | Size | Affect annotation | Section |
 |:--|:--|:--|:--|:--|:--|:--|
-| [**FER+**](https://doi.org/10.1145/2993148.2993165) | 2016 | V | expression, images | about 35K training images | votes over 8 classes | 5.4.3 |
+| [**FER+**](https://doi.org/10.1145/2993148.2993165) [[code](https://github.com/microsoft/FERPlus)] | 2016 | V | expression, images | about 35K training images | votes over 8 classes | 5.4.3 |
 | [**FABO**](https://doi.org/10.1109/icpr.2006.39) | 2006 | V | face and gesture | 23 people, 206 videos† | 10 emotions | 5.1.1 |
 | [**RAF-DB**](https://doi.org/10.1109/cvpr.2017.277) | 2017 | V | expression, images | about 30,000 images | 7 classes; 11 compound | 5.1.1 |
 | [**AffectNet**](https://doi.org/10.1109/taffc.2017.2740923) | 2019 | V | expression, images | 450,000 labeled images | 8 classes; VA | 5.1.1 |
@@ -97,8 +97,8 @@ Modalities: **T** text, **A** audio, **V** vision, **P** physiology and touch, *
 |:--|:--|:--|:--|:--|:--|:--|
 | [**MELD**](https://aclanthology.org/P19-1050/) [[data](https://huggingface.co/datasets/declare-lab/MELD)] [[code](https://github.com/declare-lab/MELD)] [[project](https://affective-meld.github.io/)] | 2019 | T A V | emotion in dialogue | 13k utterances, 1,433 dialogues | emotion and sentiment per utterance | 5.2.1 |
 | [**M3ED**](https://aclanthology.org/2022.acl-long.391/) [[data](https://github.com/AIM3-RUC/RUCM3ED)] | 2022 | T A V | emotion in dialogue | 24,449 utterances, 990 dialogues | 7 emotions, several per utterance | 5.2.1 |
-| [**Twitter-2015/2017**](https://doi.org/10.24963/ijcai.2019/751) | 2019 | T V | aspect sentiment | 5,338 / 5,972 targets | aspect term and polarity | 5.2.2 |
-| [**Multi-ZOL**](https://doi.org/10.1609/aaai.v33i01.3301371) | 2019 | T V | aspect sentiment | 5,288 reviews† | aspect-level sentiment | 5.2.2 |
+| [**Twitter-2015/2017**](https://doi.org/10.24963/ijcai.2019/751) [[code](https://github.com/jefferyYu/TomBERT)] | 2019 | T V | aspect sentiment | 5,338 / 5,972 targets | aspect term and polarity | 5.2.2 |
+| [**Multi-ZOL**](https://doi.org/10.1609/aaai.v33i01.3301371) [[code](https://github.com/xunan0812/MIMN)] | 2019 | T V | aspect sentiment | 5,288 reviews† | aspect-level sentiment | 5.2.2 |
 | [**DiaASQ**](https://aclanthology.org/2023.findings-acl.849/) [[data](https://github.com/unikcc/DiaASQ#diaasq-data)] [[code](https://github.com/unikcc/DiaASQ)] [[project](https://diaasq-page.pages.dev/)] | 2023 | T | aspect sentiment | 1,000 dialogues, 7,452 utterances | quadruples | 5.2.2 |
 | [**PanoSent**](https://doi.org/10.1145/3664647.3680705) [[code](https://github.com/PanoSent/PanoSent)] [[project](https://panosent.github.io/)] | 2024 | T A V | aspect sentiment | 10,000 dialogues, 47,100 sextuples | sextuples and sentiment flips | 5.2.2 |
 | [**SemEval-2014 Task 4**](https://aclanthology.org/S14-2004/) | 2014 | T | aspect sentiment | over 6,000 training sentences† | aspects and their sentiment | 5.2.2 |
@@ -177,7 +177,7 @@ Modalities: **T** text, **A** audio, **V** vision, **P** physiology and touch, *
 | [**CMU-MOSEAS**](https://aclanthology.org/2020.emnlp-main.141/) | 2020 | T A V | multilingual sentiment | 40,000 sentences, 10,000 per language | 20 labels: sentiment, emotions, attributes | 5.4.4 |
 | [**EmoSign**](https://arxiv.org/abs/2505.17090) [[data](https://huggingface.co/datasets/catfang/emosign)] [[project](https://cathy-fang.com/emosign-website/)] | 2025 | V | sign language | 200 utterances | sentiment, 10 emotions | 5.4.4 |
 | [**CEDAR**](https://aclanthology.org/2026.acl-long.1769/) [[data](https://github.com/MindIntLab-HFUT/CEDAR/tree/main/data)] [[code](https://github.com/MindIntLab-HFUT/CEDAR)] | 2026 | T V | emotion and culture | 10,962 instances, 7 languages | 14 emotions | 5.4.4 |
-| [**CuLEmo**](https://aclanthology.org/2025.acl-long.925/) | 2025 | T | emotion and culture | 400 questions in each of 6 languages | emotion, sentiment | 10.2 |
+| [**CuLEmo**](https://aclanthology.org/2025.acl-long.925/) [[code](https://github.com/llm-for-emotion/culemo)] | 2025 | T | emotion and culture | 400 questions in each of 6 languages | emotion, sentiment | 10.2 |
 
 ## Affective language from visual content
 
