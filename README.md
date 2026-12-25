@@ -4,8 +4,8 @@
 <h1 align="center">Cross-Modal Affective Computing<br><b>A Panoramic Survey</b></h1>
 
 <p align="center">
-  <a href="mailto:libobo@nus.edu.sg"><b>Bobo Li</b></a><sup>1</sup> &nbsp;·&nbsp; <a href="https://haofei.vip/"><b>Hao Fei</b></a><sup>2</sup><br>
-  <sup>1</sup> National University of Singapore &nbsp;&nbsp; <sup>2</sup> University of Oxford
+  <a href="https://haofei.vip/"><b>Hao Fei</b></a><sup>1</sup> &nbsp;·&nbsp; <a href="mailto:libobo@nus.edu.sg"><b>Bobo Li</b></a><sup>2</sup><br>
+  <sup>1</sup> University of Oxford &nbsp;&nbsp; <sup>2</sup> National University of Singapore
 </p>
 
 <p align="center">
@@ -37,6 +37,7 @@ The list below contains the 726 works that the survey cites. Each work appears o
 
 ## Updates
 
+- **2026-12-25** &nbsp; A new [timeline of the field](#overview) from 1995 to 2026, and revised figures.
 - **2026-12-24** &nbsp; The list follows the new version of the survey: 726 works, 213 datasets, and an [interactive website](https://unicae.github.io/Awesome-Affective-Computing/).
 
 ## Overview
@@ -50,7 +51,7 @@ The list below contains the 726 works that the survey cites. Each work appears o
   <a href="#9-applications"><img src="assets/nav/outlook.webp" width="32%" alt="Applications and outlook"></a>
 </p>
 
-<p align="center"><img src="docs/assets/fig/timeline.webp" width="92%" alt="Timeline of the four pillars from 1995 to 2026"><br><sub><b>Development of the field.</b> The width of a band shows the number of cited works per year.</sub></p>
+<p align="center"><img src="assets/fig/timeline.webp" width="100%" alt="Timeline of the four pillars from 1995 to 2026, with the modalities, emotion labels, data, models, evaluation, and applications of each stage"><br><sub><b>Development of the field.</b> Time runs upward through four stages. Each axis shows representative works of one pillar, and its width follows the number of cited works per year. A filled dot marks a work on two or more modalities. The numbers in brackets are those of the reference list of the survey.</sub></p>
 
 ## Contents
 
@@ -194,11 +195,11 @@ Concepts of affect, the signals that carry it, and the stages of the field.
 
 What is given and what is produced separates the four pillars. A work is placed by the research question that it asks about the affect state, whatever the form of its input and output.
 
-<p align="center"><img src="docs/assets/fig/taxonomy.webp" width="86%" alt="Taxonomy of the survey with four pillars, their tasks, and representative works"><br><sub>Taxonomy of the tasks with representative works. The numbers in brackets are those of the reference list of the survey.</sub></p>
+<p align="center"><img src="assets/fig/taxonomy.webp" width="86%" alt="Taxonomy of the survey with four pillars, their tasks, and representative works"><br><sub>Taxonomy of the tasks with representative works. The numbers in brackets are those of the reference list of the survey.</sub></p>
 
 <details>
 <summary><b>Twenty of the tasks in pictures</b></summary>
-<p align="center"><img src="docs/assets/fig/tasks.webp" width="92%" alt="Illustrations of 20 tasks of understanding, generation, unified systems, and interaction"></p>
+<p align="center"><img src="assets/fig/tasks.webp" width="92%" alt="Illustrations of 20 tasks of understanding, generation, unified systems, and interaction"></p>
 </details>
 
 <p align="right"><a href="#contents">back to contents ↑</a></p>
@@ -207,7 +208,7 @@ What is given and what is produced separates the four pillars. A work is placed 
 
 Techniques that all task chapters share: representation learning, fusion and alignment, conditional generation, and paradigms built on large language models.
 
-<p align="center"><img src="docs/assets/fig/foundations.webp" width="86%" alt="Fusion and alignment operators: feature and decision level, tensors, attention, representation alignment, and graphs."><br><sub>Fusion and alignment operators: feature and decision level, tensors, attention, representation alignment, and graphs.</sub></p>
+<p align="center"><img src="assets/fig/foundations.webp" width="86%" alt="Fusion and alignment operators: feature and decision level, tensors, attention, representation alignment, and graphs."><br><sub>Fusion and alignment operators: feature and decision level, tensors, attention, representation alignment, and graphs.</sub></p>
 
 ### 4.1 Affective Representation Learning
 
@@ -307,7 +308,7 @@ Techniques that all task chapters share: representation learning, fusion and ali
 
 A system estimates an affect state, either from the signals that a person produces or from content that affects people. The sections proceed by how much is asked about this state.
 
-<p align="center"><img src="docs/assets/fig/understanding.webp" width="86%" alt="One moment at three depths: recognition, fine-grained analysis, and reasoning."><br><sub>One moment at three depths: recognition, fine-grained analysis, and reasoning.</sub></p>
+<p align="center"><img src="assets/fig/understanding.webp" width="86%" alt="One moment at three depths: recognition, fine-grained analysis, and reasoning."><br><sub>One moment at three depths: recognition, fine-grained analysis, and reasoning.</sub></p>
 
 ### 5.1 Affect Recognition
 
@@ -612,7 +613,7 @@ A system estimates an affect state, either from the signals that a person produc
 
 A system produces a signal that expresses or evokes a given affect state while it preserves a content. The sections follow the output channel.
 
-<p align="center"><img src="docs/assets/fig/generation.webp" width="86%" alt="What each output channel has to preserve, who judges the emotion, and on which data works are compared."><br><sub>What each output channel has to preserve, who judges the emotion, and on which data works are compared.</sub></p>
+<p align="center"><img src="assets/fig/generation.webp" width="86%" alt="What each output channel has to preserve, who judges the emotion, and on which data works are compared."><br><sub>What each output channel has to preserve, who judges the emotion, and on which data works are compared.</sub></p>
 
 ### 6.1 Affective Language Generation from Visual Content
 
@@ -868,7 +869,7 @@ A system produces a signal that expresses or evokes a given affect state while i
 
 A system infers the affect of a user and expresses a response to it. The sections cover the tasks, the architectures, joint training, and evaluation.
 
-<p align="center"><img src="docs/assets/fig/unified.webp" width="86%" alt="Four architectures, and where the inferred affect state is written out."><br><sub>Four architectures, and where the inferred affect state is written out.</sub></p>
+<p align="center"><img src="assets/fig/unified.webp" width="86%" alt="Four architectures, and where the inferred affect state is written out."><br><sub>Four architectures, and where the inferred affect state is written out.</sub></p>
 
 ### 7.1 Affective Response Generation
 
@@ -1004,7 +1005,7 @@ A system infers the affect of a user and expresses a response to it. The section
 
 The output of a system influences its next input, which turns understanding and generation into a loop over time. The sections follow the time scale and the participants of this loop.
 
-<p align="center"><img src="docs/assets/fig/interaction.webp" width="86%" alt="Interaction on a time scale from fractions of a second to months."><br><sub>Interaction on a time scale from fractions of a second to months.</sub></p>
+<p align="center"><img src="assets/fig/interaction.webp" width="86%" alt="Interaction on a time scale from fractions of a second to months."><br><sub>Interaction on a time scale from fractions of a second to months.</sub></p>
 
 ### 8.1 Real-Time Conversational Dynamics
 
@@ -1141,7 +1142,7 @@ The output of a system influences its next input, which turns understanding and 
 
 Six applications of affective systems and the evidence that supports each of them.
 
-<p align="center"><img src="docs/assets/fig/applications.webp" width="86%" alt="Six applications: what a system reads, what it returns, and the evidence for it."><br><sub>Six applications: what a system reads, what it returns, and the evidence for it.</sub></p>
+<p align="center"><img src="assets/fig/applications.webp" width="86%" alt="Six applications: what a system reads, what it returns, and the evidence for it."><br><sub>Six applications: what a system reads, what it returns, and the evidence for it.</sub></p>
 
 ### 9.1 Mental Health and Well-Being
 
@@ -1204,7 +1205,7 @@ Six applications of affective systems and the evidence that supports each of the
 
 Eight directions in the order of the affective loop. Each starts from results reported in the survey and ends with a proposal that can be tested.
 
-<p align="center"><img src="docs/assets/fig/challenges.webp" width="86%" alt="Six directions in the order of the affective loop, each with its evidence and a proposed test."><br><sub>Six directions in the order of the affective loop, each with its evidence and a proposed test.</sub></p>
+<p align="center"><img src="assets/fig/challenges.webp" width="86%" alt="Six directions in the order of the affective loop, each with its evidence and a proposed test."><br><sub>Six directions in the order of the affective loop, each with its evidence and a proposed test.</sub></p>
 
 ### 10.1 From Labels to Mental-State Modeling
 
@@ -1261,9 +1262,9 @@ Eight directions in the order of the affective loop. Each starts from results re
 If this survey or the reading list helps your research, please cite:
 
 ```bibtex
-@misc{li2026crossmodal,
+@misc{fei2026crossmodal,
   title        = {Cross-Modal Affective Computing: A Panoramic Survey},
-  author       = {Li, Bobo and Fei, Hao},
+  author       = {Fei, Hao and Li, Bobo},
   year         = {2026},
   howpublished = {\url{https://github.com/UniCAE/Awesome-Affective-Computing}}
 }
@@ -1271,4 +1272,4 @@ If this survey or the reading list helps your research, please cite:
 
 ## Contributing
 
-Suggestions of papers, corrections, and links to official code are welcome. Please open an [issue](https://github.com/UniCAE/Awesome-Affective-Computing/issues/new/choose) or a pull request as described in [CONTRIBUTING.md](CONTRIBUTING.md). For questions about the survey, contact [Bobo Li](mailto:libobo@nus.edu.sg) or [Hao Fei](mailto:haofei7419@gmail.com).
+Suggestions of papers, corrections, and links to official code are welcome. Please open an [issue](https://github.com/UniCAE/Awesome-Affective-Computing/issues/new/choose) or a pull request as described in [CONTRIBUTING.md](CONTRIBUTING.md). For questions about the survey, contact [Hao Fei](mailto:haofei7419@gmail.com) or [Bobo Li](mailto:libobo@nus.edu.sg).
