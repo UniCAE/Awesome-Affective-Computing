@@ -14,7 +14,7 @@ The list favors works that are directly about affect, that represent a task or a
    - `data/papers.json` holds one record per paper, in the order of the sections.
    - `data/datasets.json` holds the rows of the dataset table.
    - `references.bib` holds one entry per paper. Its key is the `id` of the record.
-2. Run `python3 scripts/build.py`. It writes `README.md`, `DATASETS.md`, and `docs/assets/data.js`, and it needs only the standard library of Python 3.9 or later.
+2. Run `python3 scripts/build.py`. It writes `README.md`, `DATASETS.md`, and the files `works.json`, `datasets.json`, and `bib.json` in `docs/assets/data/`, and it needs only the standard library of Python 3.9 or later.
 3. Run `python3 scripts/build.py --check` before you commit.
 
 A record looks like this:

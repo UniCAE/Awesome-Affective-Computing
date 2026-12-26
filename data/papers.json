@@ -1154,7 +1154,7 @@
  {
   "id": "openai2024gpt",
   "title": "GPT-4o System Card",
-  "authors": ["OpenAI", ":", "Aaron Hurst", "Adam Lerer", "Adam P. Goucher", "Adam Perelman", "Aditya Ramesh", "Aidan Clark", "AJ Ostrow", "Akila Welihinda", "others"],
+  "authors": ["OpenAI", "Aaron Hurst", "Adam Lerer", "Adam P. Goucher", "Adam Perelman", "Aditya Ramesh", "Aidan Clark", "AJ Ostrow", "Akila Welihinda", "others"],
   "venue": "arXiv preprint arXiv:2410.21276",
   "label": "arXiv",
   "year": 2024,

@@ -1,0 +1,45 @@
+import { $, $$, el, seg, btn, icon, slider, check, chart, bars, rng, svg, S, calm } from "./kit.js";
+import { MODELS, data, step, predict, full } from "./nets.js";
+const N = { feature: "Feature-level", decision: "Decision-level", tensor: "Tensor", attention: "Attention" }, K = Object.keys(N), CL = ["positive", "negative", "mixed"], CC = [S[0], S[2], S[1]], STEPS = 260, MISS = { none: -1, words: 0, voice: 1, face: 2 };
+export const tasks = [
+  { t: "Train the four models, then look at the map of decision-level fusion. Which class does it never find?", a: "It never answers “mixed”. Each modality votes alone, and no single vote can see that words and voice disagree." },
+  { t: "Find a condition under which decision-level fusion beats feature-level fusion.", a: "Strong noise in the words or missing words do it. The model that ignores interactions has less to lose when one input fails." },
+  { t: "Switch on modality dropout, train again, and remove the words. What does feature-level fusion regain?", a: "About ten points. It has seen incomplete samples in training and has learned to answer from the rest, but the mixed class stays out of reach without the words." }
+];
+export const facts = [
+  { id: "4.2.1-6", t: "Decision-level fusion can still answer when a modality is absent but models no interaction between features, whereas feature-level fusion lets the predictor learn it but needs all inputs." },
+  { id: "4.2.1-7", t: "The Tensor Fusion Network takes the outer product, so that one tensor holds the unimodal, bimodal, and trimodal terms." },
+  { id: "4.2.3-19", t: "How much of the reported progress is due to fusion is unknown, because the text encoder changed at the same time." },
+  { id: "5.4.1-17", t: "Without language, the scores of many models drop and converge to one value." }
+];
+export const note = "Each sample is three numbers that we draw at random: how positive the words, the voice, and the face are. In “mixed” samples, words and voice point in opposite directions. The four models are real, have 27 to 235 parameters, and are trained on 500 samples in your browser.";
+export default function (body, api) {
+  let ms = null, cur = "feature", noise = 0, miss = "none", conf = .2, seed = 3, busy = false, dropped = false;
+  const T = data(900, 99, .2), un = rng(5), eps = Float32Array.from({ length: 900 }, () => un.n()), raw = rng(11), U = Array.from({ length: 900 }, () => raw());
+  const top = el("div", { className: "row" }), g = el("div", { className: "g2" }), L = el("div", { className: "ctl" }), R = el("div", { className: "ctl" }), low = el("div"); g.append(L, R); low.style.marginTop = "24px"; body.append(top, g, low); top.style.marginBottom = "18px";
+  const drop = check({ label: "Modality dropout in training" }), go = btn(icon("play") + "Train four models", train, "main"), st = el("span", { className: "sm", role: "status", textContent: "Untrained models guess." }); top.append(go, drop.el, st);
+  const cv = el("canvas", { width: 420, height: 420, role: "img" }), wrap = el("div", { className: "fmap" }); wrap.append(cv, el("span", { className: "fx", textContent: "words: negative to positive" }), el("span", { className: "fy", textContent: "voice: negative to positive" }));
+  const pick = seg({ label: "What this model answers", options: K.map(k => [k, N[k].replace("-level", "")]), value: cur, on: v => { cur = v; map(); if (v === "decision" && ms?.done) api.solve(1); } });
+  L.append(pick.el, wrap, el("p", { className: "lgd", html: CL.map((c, i) => `<span><i style="width:11px;height:11px;border-radius:50%;background:${CC[i]}"></i>${c}</span>`).join("") + "<span>Areas: answer. Dots: true class.</span>" }));
+  const acc = el("div"); R.append(acc, slider({ label: "Noise in the words", min: 0, max: 3, step: .25, value: 0, fmt: x => x.toFixed(2), ends: ["clean transcript", "mostly errors"], on: v => { noise = v; upd(); } }).el, seg({ label: "Missing at test time", options: Object.keys(MISS).map(k => [k, k[0].toUpperCase() + k.slice(1)]), value: "none", on: v => { miss = v; upd(); map(); } }).el, slider({ label: "Mixed samples at test time", min: 0, max: .6, step: .05, value: .2, fmt: x => Math.round(x * 100) + "%", ends: ["words and voice agree", "often disagree"], on: v => { conf = v; upd(); map(); } }).el);
+  low.append(el("h4", { textContent: "Accuracy as the words get noisier" })); const C = chart(low, { x: { min: 0, max: 3, ticks: [0, 1, 2, 3], label: "noise in the words" }, y: { min: 30, max: 100, ticks: [40, 60, 80, 100], label: "accuracy, %", fmt: v => Math.round(v) }, w: 760, h: 250, label: "Accuracy of four fusion models against noise in the words" });
+  /* re-weights the fixed test set to the chosen share of mixed samples */
+  function ev(m, no, mi, cf, N = 900) { const X = T.X.slice(0, N * 3), M = full(N); for (let i = 0; i < N; i++) { X[i * 3] += no * eps[i]; if (mi >= 0) M[i * 3 + mi] = 0; } const p = predict(m, X, M, N).y; let a = [0, 0], n = [0, 0]; p.forEach((x, i) => { const k = +(T.y[i] === 2); n[k]++; a[k] += x === T.y[i]; }); return { all: (1 - cf) * a[0] / n[0] + cf * a[1] / n[1], mix: a[1] / n[1] }; }
+  function init() { ms = Object.fromEntries(K.map((k, i) => [k, MODELS[k](rng(seed + 7))])); }
+  async function train() {
+    if (busy) return; busy = true; go.disabled = true; init(); const D = data(500, seed, .2), us = K.map((_, i) => rng(seed + 60 + i)), dr = drop.value, t0 = performance.now(); let t = 0;
+    while (t < STEPS) { const aim = calm ? STEPS : Math.min(STEPS, 4 + (performance.now() - t0) / 2600 * STEPS); while (t < aim) { t++; K.forEach((k, i) => step(ms[k], D, t, dr, us[i])); } st.textContent = `Step ${t} of ${STEPS}`; map(44); quick(); await new Promise(requestAnimationFrame); }
+    ms.done = true; dropped = dr; busy = false; go.disabled = false; go.innerHTML = icon("reset") + "Train again"; st.textContent = dr ? "Trained with modality dropout." : "Trained on complete samples."; upd(); map(); if (cur === "decision") api.solve(1);
+  }
+  function quick() { const r = K.map(k => ev(ms[k], noise, MISS[miss], conf, ms.done ? 900 : 240)), c = ms.done && K.map(k => ev(ms[k], 0, -1, .2)); acc.innerHTML = `<h4>Accuracy now, %</h4>` + bars(K.map((k, i) => ({ name: N[k], v: r[i].all, ref: ms.done ? c[i].all : null, color: S[i], on: k === cur }))) + `<p class="sm" style="margin-top:8px">${ms.done ? `The black line marks the clean condition. Mixed samples found: ${K.map((k, i) => `${N[k].replace("-level", "").toLowerCase()} ${Math.round(r[i].mix * 100)}%`).join(", ")}.` : "Training."}</p>`; return r; }
+  function upd() { if (!ms || busy) return; const r = quick(); if (ms.done) { low.hidden = false; if (r[1].all > r[0].all + .01) api.solve(2); if (dropped && miss === "words") api.solve(3); const xs = Array.from({ length: 13 }, (_, i) => i / 4); C.draw(K.map((k, i) => ({ name: N[k], color: S[i], pts: xs.map(x => [x, ev(ms[k], x, MISS[miss], conf).all * 100]) })), noise); } }
+  function map(n = 60) {
+    if (!ms) init(); const X = new Float32Array(n * n * 3), M = full(n * n), R0 = 2.7; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const o = (j * n + i) * 3, x = (i + .5) / n * 2 * R0 - R0, y = R0 - (j + .5) / n * 2 * R0; X[o] = x; X[o + 1] = y; X[o + 2] = (x + y) * .3; if (MISS[miss] >= 0) M[o + MISS[miss]] = 0; }
+    const { P } = predict(ms[cur], X, M, n * n), cs = getComputedStyle(cv), hex = CC.map(c => { const v = cs.getPropertyValue(c.slice(4, -1)).trim(); return [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); }), night = document.documentElement.dataset.theme === "night" || document.body.dataset.theme === "night", bg = night ? [28, 33, 39] : [255, 255, 255];
+    const im = new ImageData(n, n); for (let i = 0; i < n * n; i++) { const p = [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]], k = p.indexOf(Math.max(...p)), a = .1 + .38 * Math.max(0, (p[k] - .34) / .66); for (let c = 0; c < 3; c++) im.data[i * 4 + c] = bg[c] * (1 - a) + hex[k][c] * a; im.data[i * 4 + 3] = 255; }
+    const t = document.createElement("canvas"); t.width = t.height = n; t.getContext("2d").putImageData(im, 0, 0); const c = cv.getContext("2d"), Z = cv.width; c.imageSmoothingEnabled = true; c.drawImage(t, 0, 0, Z, Z); c.strokeStyle = night ? "#46515b" : "#fff"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(Z / 2, 0); c.lineTo(Z / 2, Z); c.moveTo(0, Z / 2); c.lineTo(Z, Z / 2); c.stroke();
+    let k = 0; for (let i = 0; i < 900 && k < 170; i++) { if (T.y[i] !== 2 ? U[i] > .24 * (1 - conf) / .8 : U[i] > .24 * conf / .2) continue; k++; const x = (T.X[i * 3] + noise * eps[i] + R0) / (2 * R0) * Z, y = (R0 - T.X[i * 3 + 1]) / (2 * R0) * Z; c.beginPath(); c.arc(x, y, 4.2, 0, 7); c.fillStyle = `rgb(${hex[T.y[i]]})`; c.fill(); c.strokeStyle = `rgb(${bg})`; c.lineWidth = 1.4; c.stroke(); }
+    cv.setAttribute("aria-label", `Answers of ${N[cur]} fusion over the scores of words and voice`);
+  }
+  init(); map(); acc.innerHTML = `<h4>Accuracy now, %</h4>` + bars(K.map((k, i) => ({ name: N[k], v: 0, color: S[i], text: "–" }))); C.draw([], null); low.hidden = true;
+}

@@ -17,5 +17,8 @@ jobs:
           python-version: "3.12"
       - name: Data are valid and generated files are up to date
         run: python3 scripts/build.py --check
-      - name: Script of the website has no syntax errors
-        run: node --check docs/assets/site.js
+      - name: Scripts of the website have no syntax errors
+        run: |
+          for f in docs/assets/js/*.js docs/assets/js/labs/*.js; do
+            cp "$f" "$RUNNER_TEMP/check.mjs" && node --check "$RUNNER_TEMP/check.mjs" || { echo "$f"; exit 1; }
+          done
