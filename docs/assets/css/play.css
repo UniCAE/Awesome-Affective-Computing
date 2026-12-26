@@ -64,3 +64,4 @@ input[type=range]{appearance:none;-webkit-appearance:none;flex:1;height:28px;bac
 @media (min-width:761px) and (max-width:1000px){.hd.mid{height:auto;width:46%;top:30%}.pull{z-index:3}}
 @media (min-width:761px) and (max-width:1000px){[data-st=month] .hd.lf{left:0}[data-st=month] .hd.rt{right:0}[data-st=month] .hd{height:46%}.bub.mid{width:30vw;max-width:30vw}}
 @media (min-width:761px) and (max-width:1000px){[data-st=flow] canvas.bg{top:170px!important;height:calc(100% - 330px)!important}[data-st=flow] .hd{height:200px;top:6px}[data-st=flow] .gate{top:calc(170px + (100% - 330px)/2)}.bub.l{left:27%;top:56px;width:22%}.bub.r:not(.mid){right:27%;top:56px;width:22%}.gate b,.gate span{max-width:26vw}[data-st=time] canvas.bg{top:130px!important;height:calc(100% - 266px)!important}.tnum{top:0;width:80vw}.tnum .n span{display:inline}.tnum .q{margin-top:8px}}
+@media (min-width:1001px){.gate b{bottom:calc(50% + max(50% + 14px,(var(--sh) - 90px)*.215 + 6px))}}

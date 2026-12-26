@@ -1,6 +1,6 @@
 /* A painted scene in depth: the picture and its depth map are ray-marched in a WebGL2 shader.
    Parallax, depth of field that follows the pointer, wind, petals that pass behind people, light that runs along the ribbons,
-   and a dissolve from one scene into the next that starts with what is nearest. */
+   and the next scene that opens from the middle of the last one. */
 import { base, clamp } from "../core.js";
 import { governor } from "../ui.js";
 
@@ -12,24 +12,27 @@ uniform sampler2D A,ZA,B,ZB;uniform vec2 R;uniform vec4 FA,FB;uniform vec2 P;uni
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float dep(sampler2D z,vec2 p){return texture(z,clamp(p,.001,.999)).r;}
-/* first surface that the shifted ray meets, from near to far */
-vec3 hit(sampler2D z,vec2 u,vec2 off,float push){
-  float d=1.,s=1./13.;vec2 p=u;
-  for(int i=0;i<14;i++){p=u+off*(d-.42);p=.5+(p-.5)/(1.+push*d);p.y=p.y+push*.06*d;float q=dep(z,p);if(q>=d-.012){d=min(1.,max(q,d));p=u+off*(d-.42);p=.5+(p-.5)/(1.+push*d);p.y=p.y+push*.06*d;break;}d-=s;}
-  return vec3(p,d);}
+/* first surface that the shifted ray meets, from near to far; the crossing is refined, so that edges do not break into steps */
+vec2 at(vec2 u,vec2 off,vec2 zo,float d){float k=zo.x+zo.y*d;vec2 p=u+off*(d-.42);p=.5+(p-.5)/(1.+k);p.y+=k*.06;return p;}
+vec3 hit(sampler2D z,vec2 u,vec2 off,vec2 zo){
+  float d=1.,a=1.,s=1./14.;
+  for(int i=0;i<14;i++){if(dep(z,at(u,off,zo,d))>=d-.006)break;a=d;d-=s;}
+  d=max(d,0.);
+  for(int i=0;i<5;i++){float m=(a+d)*.5;if(dep(z,at(u,off,zo,m))>=m-.006)d=m;else a=m;}
+  return vec3(at(u,off,zo,d),d);}
 float LD;
 vec3 blur(sampler2D t,vec2 p,float r,vec2 px){
   if(r<.6)return textureLod(t,p,max(0.,LD)).rgb;
   float l=max(LD,log2(max(1.,r*.62)));vec3 c=textureLod(t,p,l).rgb;float w=1.;
   for(int i=0;i<8;i++){float a=float(i)*2.39996,q=sqrt((float(i)+.5)/8.)*r;c+=textureLod(t,p+vec2(cos(a),sin(a))*q*px,l).rgb;w+=1.;}
   return c/w;}
-vec4 scene(sampler2D t,sampler2D z,vec4 f,float push,float extra){
+vec4 scene(sampler2D t,sampler2D z,vec4 f,vec2 zo,float extra){
   vec2 u=(v-f.xy)/f.zw;u.y=1.-u.y;vec2 ts=vec2(textureSize(t,0)),px=1./ts;LD=log2(ts.x/(f.z*R.x));
   if(u.y<.0)return vec4(PA,0.);
-  vec3 q=hit(z,u,P*vec2(-.030,.016),push);vec2 p=q.xy;float d=dep(z,p);
+  vec3 q=hit(z,u,P*vec2(-.030,.016),zo);vec2 p=q.xy;float d=dep(z,p);
   float w=smoothstep(.86,1.,p.y)*smoothstep(.55,.9,d)+smoothstep(.18,.0,min(p.x,1.-p.x))*smoothstep(.55,.3,p.y)*step(.03,d);
   p.x+=w*(sin(T*1.1+p.x*34.+p.y*9.)*.0011+sin(T*2.3+p.x*71.)*.0005);p.y+=w*sin(T*1.6+p.x*47.)*.0006;
-  float r=abs(d-FD)*F*step(.02,d)*13.+extra*(3.+9.*d);
+  float r=abs(d-FD)*F*step(.02,d)*13.+extra*(7.+13.*d);
   vec3 c=blur(t,clamp(p,.001,.999),r,px);
   float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),sat=mx-mn;
   float bl=smoothstep(.18,.42,c.b-c.r)*smoothstep(.62,.85,c.b),orr=smoothstep(.42,.62,c.r-c.b)*smoothstep(.86,.98,c.r)*smoothstep(.40,.62,p.y)*smoothstep(.86,.78,p.y);
@@ -42,10 +45,10 @@ vec4 scene(sampler2D t,sampler2D z,vec4 f,float push,float extra){
   float side=smoothstep(0.,.004,min(u.x,1.-u.x));c=mix(PA,c,max(side,step(1.,f.z)));
   return vec4(c,d);}
 void main(){
-  vec4 a=scene(A,ZA,FA,K+M*.55,smoothstep(0.,.9,M));vec3 c=a.rgb;
-  if(M>.001){vec4 b=scene(B,ZB,FB,(1.-M)*-.10,(1.-M)*(1.-M)*.8);
-    float e=n(v*vec2(R.x/R.y,1.)*5.)*.34+n(v*vec2(R.x/R.y,1.)*17.)*.12+(1.-a.a)*.54;
-    float m=smoothstep(e-.16,e+.10,M*1.26-.13);c=mix(c,b.rgb,m);}
+  vec4 a=scene(A,ZA,FA,vec2(M*.26,K+M*.10),smoothstep(0.,.7,M));vec3 c=a.rgb;
+  if(M>.001){vec4 b=scene(B,ZB,FB,vec2(0.,K),(1.-M)*(1.-M)*.9);
+    vec2 as=vec2(R.x/R.y,1.);float e=length((v-vec2(.5,.36))*as)/length(vec2(.5,.64)*as)*.82+n(v*as*4.)*.13+n(v*as*15.)*.05;
+    float m=smoothstep(e-.16,e+.10,M*1.36-.2);c=mix(c,b.rgb,m);}
   float bot=smoothstep(0.,G,v.y);c=mix(PA,c,G>0.?bot:1.);
   c=mix(c,PA,S);
   c+=(h(v*R+T)-.5)/255.;
