@@ -22,7 +22,7 @@ export function toast(t) {
 export async function copy(t, msg = "Copied") { try { await navigator.clipboard.writeText(t); toast(msg); } catch { toast("Copying is not allowed here"); } }
 
 const cache = {};
-export const load = n => (cache[n] ??= fetch(`${base}assets/data/${n}.json`).then(r => r.json()));
+export const load = n => (cache[n] ??= fetch(`${base}assets/data/${n}.json${new URL(import.meta.url).search}`).then(r => r.json()));
 
 /* ---- the page of the site that belongs to a section of the survey */
 const PAGE = { 2: ["emotion", "Emotion"], 3: ["emotion", "Emotion"], 4: ["emotion", "Emotion"], 5: ["understanding", "Understanding"], 6: ["generation", "Generation"], 7: ["unified", "Unified systems"], 8: ["interaction", "Interaction"], 9: ["use", "In use"], 10: ["use", "In use"] };
