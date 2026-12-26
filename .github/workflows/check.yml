@@ -19,6 +19,6 @@ jobs:
         run: python3 scripts/build.py --check
       - name: Scripts of the website have no syntax errors
         run: |
-          for f in docs/assets/js/*.js docs/assets/js/labs/*.js; do
+          for f in docs/assets/js/*.js docs/assets/js/gl/*.js; do
             cp "$f" "$RUNNER_TEMP/check.mjs" && node --check "$RUNNER_TEMP/check.mjs" || { echo "$f"; exit 1; }
           done

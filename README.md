@@ -33,11 +33,11 @@ People express affect through language, voice, face, body, and physiology. Affec
 | [**Unified systems**](#7-unified-affective-understanding-and-generation) | signals, context | affect state and response | 75 |
 | [**Interaction**](#8-affective-interaction) | the course of the exchange | responses over time | 75 |
 
-The list below contains the 726 works that the survey cites. Each work appears once, in the section that discusses it, and 335 works come with a link to code. The headings and their numbers are those of the survey. The [website](https://unicae.github.io/Awesome-Affective-Computing/) contains the full text of the survey with citations, terms, and figures that open in place, twelve experiments that run in the browser, and learning paths for newcomers. Its library offers search, filters, a citation map, and BibTeX export.
+The list below contains the 726 works that the survey cites. Each work appears once, in the section that discusses it, and 335 works come with a link to code. The headings and their numbers are those of the survey. The [website](https://unicae.github.io/Awesome-Affective-Computing/) lets you play with the subject: move a face on the plane of valence and arousal, listen to one sentence in eleven moods, redraw a melody, or take turns with a speaker.
 
 ## Updates
 
-- **2026-12-26** &nbsp; A new [website](https://unicae.github.io/Awesome-Affective-Computing/): the survey can be read online, with twelve [experiments](https://unicae.github.io/Awesome-Affective-Computing/docs/labs/), a [library](https://unicae.github.io/Awesome-Affective-Computing/docs/library.html) of all works, a [dataset finder](https://unicae.github.io/Awesome-Affective-Computing/docs/datasets.html), and [learning paths](https://unicae.github.io/Awesome-Affective-Computing/docs/paths.html).
+- **2026-12-26** &nbsp; A new interactive [website](https://unicae.github.io/Awesome-Affective-Computing/) on [emotion](https://unicae.github.io/Awesome-Affective-Computing/docs/emotion.html), [understanding](https://unicae.github.io/Awesome-Affective-Computing/docs/understanding.html), [generation](https://unicae.github.io/Awesome-Affective-Computing/docs/generation.html), [unified systems](https://unicae.github.io/Awesome-Affective-Computing/docs/unified.html), and [interaction](https://unicae.github.io/Awesome-Affective-Computing/docs/interaction.html), with all [works](https://unicae.github.io/Awesome-Affective-Computing/docs/library.html), [datasets](https://unicae.github.io/Awesome-Affective-Computing/docs/datasets.html), and [figures](https://unicae.github.io/Awesome-Affective-Computing/docs/figures.html).
 - **2026-12-25** &nbsp; A new [timeline of the field](#overview) from 1995 to 2026, and revised figures.
 - **2026-12-24** &nbsp; The list follows the new version of the survey: 726 works and 213 datasets.
 
@@ -1256,7 +1256,7 @@ Eight directions in the order of the affective loop. Each starts from results re
 
 ## Datasets and Benchmarks
 
-[DATASETS.md](DATASETS.md) lists 213 datasets and benchmarks with their year, modalities, task, size, and affect annotation, in the order of the tasks of the survey. The [website](https://unicae.github.io/Awesome-Affective-Computing/docs/datasets.html) offers the same table with search and sorting.
+[DATASETS.md](DATASETS.md) lists 213 datasets and benchmarks with their year, modalities, task, size, and affect annotation, in the order of the tasks of the survey. The [website](https://unicae.github.io/Awesome-Affective-Computing/docs/datasets.html) offers the same table with search and filters.
 
 ## Citation
 
