@@ -10,11 +10,11 @@ precision highp float;in vec2 v;out vec4 o;uniform sampler2D I[5];uniform sample
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 vec3 mixed(vec2 p){vec3 c=vec3(0.);if(W[0]>.004)c+=W[0]*texture(I[0],p).rgb;if(W[1]>.004)c+=W[1]*texture(I[1],p).rgb;if(W[2]>.004)c+=W[2]*texture(I[2],p).rgb;if(W[3]>.004)c+=W[3]*texture(I[3],p).rgb;if(W[4]>.004)c+=W[4]*texture(I[4],p).rgb;return c;}
 float rain(vec2 p,float s,float t){p*=vec2(s,s*.22);p.x+=p.y*.55;p.y+=t;vec2 i=floor(p),f=fract(p);float k=h(i);return step(.72,k)*smoothstep(.0,.04,f.x-.4)*smoothstep(.0,.04,.5-f.x)*smoothstep(0.,.5,f.y)*smoothstep(1.,.5,f.y);}
-void main(){vec2 u=(v-F.xy)/F.zw;u.y=1.-u.y;float d=texture(Z,u).r;vec2 p=u+P*vec2(-.02,.01)*(d-.4);
+void main(){vec2 u=(v-F.xy)/F.zw;u.y=1.-u.y;vec3 d=texture(Z,u).rgb;vec2 p=u+P*vec2(-.018,.009)*(d.g-.5);
 float storm=W[2],sad=W[3],ex=W[1],ok=W[4];float shore=.612,wat=smoothstep(shore,shore+.02,p.y)*(1.-step(.92,p.x)*0.);
 /* wind in the tree and the reeds, clouds that move */
-float tree=smoothstep(.62,.05,p.y)*smoothstep(.52,.30,p.x)*step(.05,d);p.x+=tree*(.0016+.010*storm)*sin(T*(1.1+2.6*storm)+p.y*7.+n(p*9.)*3.)*(1.-p.y);
-float sky=1.-smoothstep(.02,.07,d);p.x+=sky*(n(vec2(p.x*3.+T*.03,p.y*5.))-.5)*(.012+.05*storm);p.y+=sky*(n(vec2(p.x*4.,p.y*6.-T*.02))-.5)*(.008+.02*storm);
+float tree=d.b;p.x+=tree*(.0016+.010*storm)*sin(T*(1.1+2.6*storm)+p.y*7.+n(p*9.)*3.)*(1.-p.y);
+float sky=d.r;p.x+=sky*(n(vec2(p.x*3.+T*.03,p.y*5.))-.5)*(.012+.05*storm);p.y+=sky*(n(vec2(p.x*4.,p.y*6.-T*.02))-.5)*(.008+.02*storm);
 /* water: waves grow with the storm, reflections break */
 float dep=clamp((p.y-shore)/(1.-shore),0.,1.);float amp=(.0016+.0045*sad*.5+.017*storm+.0035*ex)*(.25+dep)*wat;float wv=sin(p.y*230./(1.+dep*2.4)-T*2.2+n(vec2(p.x*12.,p.y*50.)+T*.4)*6.);p.x+=amp*wv;p.y+=amp*.7*sin(p.x*26.+T*1.7+n(vec2(p.x*7.,T*.5))*5.);
 vec3 c=mixed(clamp(p,.002,.998));
@@ -29,7 +29,7 @@ float lum=max(c.r,max(c.g,c.b));c+=ex*c*smoothstep(.55,.95,lum)*(.30*sin(T*3.+u.
 c*=1.+BE*.05;
 c+=(h(v*R+T)-.5)/200.;o=vec4(c,1.);}`;
 export async function lake(cv, { onframe } = {}) {
-  const gl = cv.getContext("webgl2", { alpha: true, antialias: false }); if (!gl) return null; cv.style.opacity = 0; cv.style.transition = "opacity .7s"; const { p, u } = compile(gl, VS, FS), K = Object.keys(SKY), im = await Promise.all([...K.map(k => picture(`${base}assets/img/lake-${k}.webp`)), picture(`${base}assets/img/lake-source-z.webp`)]);
+  const gl = cv.getContext("webgl2", { alpha: true, antialias: false }); if (!gl) return null; cv.style.opacity = 0; cv.style.transition = "opacity .7s"; const { p, u } = compile(gl, VS, FS), K = Object.keys(SKY), im = await Promise.all([...K.map(k => picture(`${base}assets/img/lake-${k}.webp`)), picture(`${base}assets/img/lake-d.webp`)]);
   im.forEach((x, i) => texture(gl, x, { unit: i, mip: i < 5 })); gl.useProgram(p); gl.uniform1iv(u["I[0]"], [0, 1, 2, 3, 4]); gl.uniform1i(u.Z, 5); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
   const S = { p: [0, 0], q: [0, 0], beat: 0, w: [1, 0, 0, 0, 0], mx: 0, my: 0, tx: 0, ty: 0, flash: 0, next: 1.5 }; addEventListener("pointermove", e => { S.tx = e.clientX / innerWidth * 2 - 1; S.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   loop(cv, (t, dt) => {

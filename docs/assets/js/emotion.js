@@ -1,6 +1,6 @@
 import { $, $$, el, clamp, base, icon } from "./core.js";
 import "./hero.js";
-import { head, FEEL, auOf } from "./gl/head.js";
+import { head } from "./gl/head.js";
 import { EMO } from "./plane.js";
 import { loop, fit, pad, hue, rgb, lerp, NAME, calm, button, when, step } from "./ui.js";
 import { play, voice, level, stopAll } from "./sound.js";
@@ -8,9 +8,9 @@ const st = id => $(`[data-st="${id}"]`);
 
 /* ---- the plane: the whole stage is the space, the head stands in it */
 when(st("plane"), async S => {
-  const bg = S.appendChild(el("canvas", { className: "bg" })), cv = S.appendChild(el("canvas", { className: "hd" })), names = Object.keys(EMO).filter(k => !["neutral", "sarcasm"].includes(k)).map(k => { const e = S.appendChild(el("button", { type: "button", className: "fw", textContent: NAME[k] || k })); const [lx, ly] = { surprise: [.43, .97], fatigue: [-.6, -.86], relaxed: [.62, -.84], relief: [.6, -.16] }[k] || EMO[k]; e.style.left = 50 + lx * 46 + "%"; e.style.top = 50 - ly * 44 + "%"; e.dataset.k = k; if (Math.abs(lx) < .72 && Math.abs(ly) < .5) e.classList.add("mid"); return e; }), dot = S.appendChild(el("i", { className: "orb" }));
+  const bg = S.appendChild(el("canvas", { className: "bg" })), cv = S.appendChild(el("canvas", { className: "hd" })), names = Object.keys(EMO).filter(k => !["neutral", "sarcasm"].includes(k)).map(k => { const e = S.appendChild(el("button", { type: "button", className: "fw", textContent: NAME[k] || k })); const [lx, ly] = { surprise: [.43, .97], fatigue: [-.6, -.86], relaxed: [.62, -.84], relief: [.6, -.16] }[k] || EMO[k]; e.style.left = 50 + lx * 46 + "%"; e.style.top = 50 - ly * 44 + "%"; e.dataset.k = k; if (Math.abs(lx) < .72 && Math.abs(ly) < .5) e.classList.add("mid"); return e; }), dot = S.appendChild(el("i", { className: "pk" }));
   S.append(el("span", { className: "axl x", innerHTML: "<b>unpleasant</b><b>pleasant</b>" }), el("span", { className: "axl y", innerHTML: "<b>excited</b><b>calm</b>" }));
-  const H = await head(cv, { size: 1.02 }); let p = [.05, .05], q = [.05, .05], hold = 0, auto = 0; const g = bg.getContext("2d"), P = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random(), a: Math.random() * 6.3 }));
+  const H = await head(cv, { size: .98 }); let p = [.05, .05], q = [.05, .05], hold = 0, auto = 0; const g = bg.getContext("2d"), P = Array.from({ length: 170 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random(), a: Math.random() * 6.3 }));
   const at = e => { const r = S.getBoundingClientRect(); return [clamp(((e.clientX - r.left) / r.width - .5) / .46, -1, 1), clamp((.5 - (e.clientY - r.top) / r.height) / .44, -1, 1)]; };
   S.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) { q = at(e); hold = performance.now(); } }); S.addEventListener("pointerdown", e => { q = at(e); hold = performance.now(); }); names.forEach(n => n.addEventListener("click", () => { q = [...EMO[n.dataset.k]]; hold = performance.now(); }));
   loop(bg, (t, dt) => {
@@ -24,7 +24,7 @@ when(st("plane"), async S => {
 
 /* ---- four signals of one moment, drawn as they happen */
 when(st("signals"), async S => {
-  const V = await voice(), v = V["m-wait"], D = v.d; S.innerHTML = `<div class="sig"><canvas></canvas></div>`; const cv = $("canvas", S), g = cv.getContext("2d"), face = S.appendChild(el("canvas", { className: "hd sm" })), H = await head(face, { size: 1.05, look: .6 }), btn = button("Play the moment", "play", () => go(), "round main"), row = el("div", { className: "bar2" }, btn); S.append(row);
+  const V = await voice(), v = V["m-wait"], D = v.d; S.innerHTML = `<div class="sig"><canvas></canvas></div>`; const cv = $("canvas", S), g = cv.getContext("2d"), face = S.appendChild(el("canvas", { className: "hd sm" })), H = await head(face, { size: .98, look: .6 }), btn = button("Play the moment", "play", () => go(), "round main"), row = el("div", { className: "bar2" }, btn); S.append(row);
   /* words with their times in the clip; heart rate is drawn, not measured */
   const W = [["I", .03], ["waited", .22], ["three", 1.02], ["hours.", 1.38], ["Nobody", 2.76], ["called.", 3.42]]; let T = -1, on = [1, 1, 1, 1]; const lane = ["words", "voice", "face", "heart"], tg = el("div", { className: "lanes" }); S.prepend(tg);
   lane.forEach((n, i) => tg.append(el("button", { type: "button", textContent: n, ariaPressed: "true", onclick: e => { on[i] = 1 - on[i]; e.currentTarget.setAttribute("aria-pressed", !!on[i]); } })));
@@ -37,7 +37,7 @@ when(st("signals"), async S => {
       g.globalAlpha = (on[2] ? 1 : .08) * (pass ? 1 : .16); [[brow, "#b5561d", "brows", 0], [lips, "#c98f12", "lips", 1]].forEach(([f, c, nm, k]) => { g.strokeStyle = c; g.beginPath(); for (let i = 0; i <= 120; i++) { const s = i / 120 * D, y = L * (2.86 - f(s) * .62 * (k ? .8 : 1)); i ? g.lineTo(X(s), y) : g.moveTo(X(s), y); } g.stroke(); if (!pass) { g.restore(); g.save(); g.globalAlpha = on[2] ? .9 : .08; g.fillStyle = c; g.font = '15px "Survey Sans",sans-serif'; g.fillText(nm, X(0), L * (k ? 2.72 : 2.98)); g.beginPath(); g.rect(cut, 0, w, h); g.clip(); g.lineWidth = 3.4; g.globalAlpha = .16; } });
       g.globalAlpha = (on[3] ? 1 : .08) * (pass ? 1 : .16); g.strokeStyle = "#b8323a"; g.lineWidth = 2.6; g.beginPath(); for (let i = 0; i <= 700; i++) { const s = i / 700 * D; i ? g.lineTo(X(s), L * (3.62 - beat(phase(s)) * .4)) : g.moveTo(X(s), L * (3.62 - beat(phase(s)) * .4)); } g.stroke(); g.restore(); }
     g.globalAlpha = 1; if (T >= 0) { const gr = g.createLinearGradient(cut - 60, 0, cut, 0); gr.addColorStop(0, "rgba(253,253,252,0)"); gr.addColorStop(1, "rgba(42,98,163,.13)"); g.fillStyle = gr; g.fillRect(cut - 60, 0, 60, h); g.fillStyle = "#19222c"; g.fillRect(cut - .8, 0, 1.6, h); }
-    const s = T < 0 ? D : T; H?.feel({ 1: .95 * brow(s), 4: .75 * brow(s), 15: .85 * lips(s), 23: .4 * lips(s) });
+    const s = T < 0 ? D : T; H?.feel({ worry: brow(s) * (1 - .8 * lips(s)) * .8, sadness: lips(s) * .9 });
   });
   async function go() { T = 0; btn.disabled = true; await play("m-wait", { tick: (t, _, an) => { T = t; if (H) H.open += (level(an) * 3.2 - H.open) * .4; } }); if (H) H.open = 0; T = -1; btn.disabled = false; }
 });

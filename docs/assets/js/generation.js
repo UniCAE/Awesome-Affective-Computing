@@ -1,13 +1,13 @@
 import { $, $$, el, clamp, base, icon } from "./core.js";
 import "./hero.js";
-import { head, FEEL } from "./gl/head.js";
+import { head } from "./gl/head.js";
+import { skin } from "./gl/skin.js";
 import { lake, SKY } from "./gl/lake.js";
 import { cloud } from "./gl/cloud.js";
 import { settings, compose, render } from "./music.js";
 import { EMO } from "./plane.js";
 import { loop, fit, pad, hue, rgb, lerp, NAME, calm, button, chips, when, step, sleep } from "./ui.js";
 import { ac, play, voice, level, stopAll, buffer, psola } from "./sound.js";
-import { picture } from "./gl/scene.js";
 const st = id => $(`[data-st="${id}"]`), cap = s => s[0].toUpperCase() + s.slice(1);
 
 /* ---- lake: the point sets the sky, the water and the music */
@@ -35,14 +35,14 @@ when(st("noise"), async S => {
 
 /* ---- skin */
 when(st("skin"), async S => {
-  const cv = S.appendChild(el("canvas", { className: "hd" })), H = await head(cv, { size: 1.12, look: 0 }); if (!H) return; H.feel("contentment"); const M = [["0", "Photo"], ["2", "Points"], ["1", "Mesh"], ["3", "Gaussians"]]; let k = 0, touched = false, d = null, t0 = 0;
-  const C = chips(S, M, m => { touched = true; H.show(+m); }, "0"); const next = () => { if (touched) return; k = (k + 1) % 4; C.set(M[k][0]); H.show(+M[k][0]); }; setTimeout(next, 1800); const iv = setInterval(() => touched ? clearInterval(iv) : next(), 4200);
-  S.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; d = [e.clientX, e.clientY, H.ty, H.tp]; S.setPointerCapture(e.pointerId); }); S.addEventListener("pointermove", e => { if (d) { H.ty = clamp(d[2] + (e.clientX - d[0]) * .0022, -.42, .42); H.tp = clamp(d[3] + (e.clientY - d[1]) * .0016, -.3, .3); t0 = performance.now(); } }); S.addEventListener("pointerup", () => (d = null)); H.onframe = t => { if (!d && performance.now() - t0 > 2500 && !calm) { H.ty = .24 * Math.sin(t * .55); H.tp = .06 * Math.sin(t * .4); } };
+  const cv = S.appendChild(el("canvas", { className: "hd" })), H = await head(cv, { size: .99, look: 0, skin }); if (!H) return; const M = [["0", "Photo"], ["1", "Mesh"], ["2", "Points"], ["3", "Gaussians"]]; let k = 0, touched = false, d = null, t0 = -9e9;
+  const C = chips(S, M, m => { touched = true; H.show(+m); }, "0"), next = () => { if (touched) return; k = (k + 1) % 4; C.set(M[k][0]); H.show(+M[k][0]); }; setTimeout(next, 2200); const iv = setInterval(() => touched ? clearInterval(iv) : next(), 5200);
+  S.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; d = [e.clientX, H.ty]; S.setPointerCapture(e.pointerId); }); S.addEventListener("pointermove", e => { if (d) { H.ty = clamp(d[1] + (e.clientX - d[0]) * .0042, -1.1, 1.1); t0 = performance.now(); } }); for (const n of ["pointerup", "pointercancel"]) S.addEventListener(n, () => (d = null)); H.onframe = t => { if (!d && performance.now() - t0 > 3000 && !calm) H.ty = .92 * Math.sin(t * .5); };
 });
 
 /* ---- pitch */
 when(st("pitch"), async S => {
-  const V = await voice(), v = V["say-neutral"], n = v.f.length, LO = 90, HI = 520, box = S.appendChild(el("div", { className: "dw" })), cv = box.appendChild(el("canvas", { tabIndex: 0, role: "img", ariaLabel: "Melody of the sentence “It went well. Really.” Draw over it to change it." })), g = cv.getContext("2d"), fc = S.appendChild(el("canvas", { className: "hd sm" })), H = await head(fc, { size: 1.08, look: .7 }); let T = [...v.f], Q = [...v.f], ph = -1, last = null, dirty = 0, hand = 0; const vi = v.f.map((f, i) => f ? i : -1).filter(i => i >= 0), base0 = Math.exp(vi.reduce((s, i) => s + Math.log(v.f[i]), 0) / vi.length);
+  const V = await voice(), v = V["say-neutral"], n = v.f.length, LO = 90, HI = 520, box = S.appendChild(el("div", { className: "dw" })), cv = box.appendChild(el("canvas", { tabIndex: 0, role: "img", ariaLabel: "Melody of the sentence “It went well. Really.” Draw over it to change it." })), g = cv.getContext("2d"), fc = S.appendChild(el("canvas", { className: "hd sm" })), H = await head(fc, { size: .98, look: .7 }); let T = [...v.f], Q = [...v.f], ph = -1, last = null, dirty = 0, hand = 0; const vi = v.f.map((f, i) => f ? i : -1).filter(i => i >= 0), base0 = Math.exp(vi.reduce((s, i) => s + Math.log(v.f[i]), 0) / vi.length);
   const Y = (f, h) => h * .86 - Math.log2(f / LO) / Math.log2(HI / LO) * h * .74, inv = (y, h) => LO * 2 ** ((h * .86 - y) / (h * .74) * Math.log2(HI / LO)), WD = [["It", 0], ["went", .07], ["well.", .2], ["Really.", .785]];
   const shape = k => v.f.map((f, i) => { if (!f) return 0; const p = vi.indexOf(i) / vi.length; return clamp(k === "flat" ? base0 : k === "wide" ? base0 * (f / base0) ** 2.6 * 1.15 : k === "ask" ? (p > .6 ? f * (1 + 1.5 * ((p - .6) / .4) ** 1.4) : f) : k === "sigh" ? f * (1.12 - .55 * p) : f, LO, HI); });
   loop(cv, (t, dt) => {
@@ -58,10 +58,10 @@ when(st("pitch"), async S => {
   S.append(el("div", { className: "bar2" }, button("Say it", "play", go, "round main"), ...[["flat", "Monotone"], ["wide", "Lively"], ["ask", "As a question"], ["sigh", "With a sigh"], ["", "Original"]].map(([k, t]) => button(t, "", () => { T = shape(k); go(); }, "round small"))));
 });
 
-/* ---- dose: 0, 25, 50, 75, 100 % of three feelings */
+/* ---- dose: how strong a feeling is, on one face */
 when(st("dose"), async S => {
-  const K = ["joy", "anger", "sadness"], IM = {}; let k = "joy", x = 0, tx = .5, user = false; const box = S.appendChild(el("div", { className: "ds" })), cv = box.appendChild(el("canvas", { width: 700, height: 700, tabIndex: 0, role: "slider", ariaLabel: "Strength of the feeling" })), g = cv.getContext("2d"), wd = box.appendChild(el("canvas", { className: "wdg" })), lb = box.appendChild(el("b")); const zero = await picture(`${base}assets/img/mix-0.webp`);
-  const get = async q => (IM[q] ??= [zero, ...await Promise.all([25, 50, 75, 100].map(p => picture(`${base}assets/img/mix-${q}-${p}.webp`)))]); await get(k); K.forEach(get);
-  chips(S, K.map(q => [q, q]), async q => { await get(q); k = q; x = 0; tx = .75; user = true; }, k); const at = e => { const r = box.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width, 0, 1); user = true; }; let d = false; box.addEventListener("pointerdown", e => { d = true; box.setPointerCapture(e.pointerId); at(e); }); box.addEventListener("pointermove", e => (d || e.pointerType === "mouse") && at(e)); box.addEventListener("pointerup", () => (d = false)); cv.addEventListener("keydown", e => { if (/Arrow(L|R)/.test(e.key)) { e.preventDefault(); user = true; tx = clamp(tx + (e.key === "ArrowRight" ? .05 : -.05), 0, 1); } });
-  loop(cv, (t, dt) => { if (!user && !calm) tx = .5 - .5 * Math.cos(t * .8); x += (tx - x) * step(.14, dt); const s = x * 4, i = Math.min(3, Math.floor(s)), f = s - i, A = IM[k]; g.globalAlpha = 1; g.drawImage(A[i], 0, 0); g.globalAlpha = f * f * (3 - 2 * f); g.drawImage(A[i + 1], 0, 0); const c = hue(EMO[k]); lb.textContent = `${Math.round(x * 100)}%`; lb.style.left = x * 100 + "%"; const q = fit(wd), w = wd.width / q, h = wd.height / q, w2 = wd.getContext("2d"); w2.setTransform(q, 0, 0, q, 0, 0); w2.clearRect(0, 0, w, h); const tri = a => { w2.beginPath(); w2.moveTo(0, h * .5); w2.lineTo(a * w, h * .5 - a * h * .44); w2.lineTo(a * w, h * .5 + a * h * .44); w2.closePath(); w2.fill(); }; w2.fillStyle = "#e6eaed"; tri(1); w2.fillStyle = rgb(c); tri(x); });
+  const K = ["joy", "anger", "sadness"]; let k = "joy", x = 0, tx = .5, user = false, d = false; const box = S.appendChild(el("div", { className: "ds" })), cv = box.appendChild(el("canvas", { tabIndex: 0, role: "slider", ariaLabel: "Strength of the feeling", ariaValueMin: 0, ariaValueMax: 100 })), wd = box.appendChild(el("canvas", { className: "wdg" })), lb = box.appendChild(el("b"));
+  chips(S, K.map(q => [q, q]), q => { k = q; tx = .75; user = true; }, k); const H = await head(cv, { size: .98, look: .4 }); if (H) H.speed = .16;
+  const at = e => { const r = box.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width, 0, 1); user = true; }; box.addEventListener("pointerdown", e => { d = true; box.setPointerCapture(e.pointerId); at(e); }); box.addEventListener("pointermove", e => (d || e.pointerType === "mouse") && at(e)); for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => (d = false)); cv.addEventListener("keydown", e => { if (/Arrow(L|R)/.test(e.key)) { e.preventDefault(); user = true; tx = clamp(tx + (e.key === "ArrowRight" ? .05 : -.05), 0, 1); } });
+  loop(wd, (t, dt) => { if (!user && !calm) tx = .5 - .5 * Math.cos(t * .8); x += (tx - x) * step(.14, dt); H?.feel({ [k]: x }); const c = hue(EMO[k]), v = Math.round(x * 100); if (lb.textContent !== v + "%") { lb.textContent = v + "%"; cv.ariaValueNow = v; } lb.style.left = x * 100 + "%"; const q = fit(wd), w = wd.width / q, h = wd.height / q, w2 = wd.getContext("2d"); w2.setTransform(q, 0, 0, q, 0, 0); w2.clearRect(0, 0, w, h); const tri = a => { w2.beginPath(); w2.moveTo(0, h * .5); w2.lineTo(a * w, h * .5 - a * h * .44); w2.lineTo(a * w, h * .5 + a * h * .44); w2.closePath(); w2.fill(); }; w2.fillStyle = "#e6eaed"; tri(1); w2.fillStyle = rgb(c); tri(x); });
 });

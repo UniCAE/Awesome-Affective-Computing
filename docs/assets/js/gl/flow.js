@@ -8,13 +8,13 @@ void main(){int k=int(a.x);float fk=float(k),s=a.y,r=a.z,q=a.w;float t=fract(s+T
 float ph=x*7.2+T*.55+fk*2.0944,w=smoothstep(X.x,X.x+.16,x)*(1.-smoothstep(X.y-.16,X.y,x));float env=mix(.05,.150,w);
 vec2 p=vec2(x,sin(ph)*env*(.8+.2*sin(x*3.+T*.3)));float dz=cos(ph);float th=q*6.2832,rad=sqrt(hs(r*77.+q))*(.030+.016*w);p+=vec2(cos(th)*rad*.5,sin(th)*rad);p.y+=.012*sin(x*24.+T*2.+q*9.);
 vec3 K=k==0?K0:k==1?K1:K2;float lost=9.;if(r>=K.x)lost=G.x;else if(r>=K.y)lost=G.y;else if(r>=K.z)lost=G.z;
-al=mix(.40,.95,.5+.5*dz)*smoothstep(X.x,X.x+.04,x)*(1.-smoothstep(X.y-.05,X.y,x));float d=x-lost;float sz=.0052+.0040*hs(q*31.+r);
+al=mix(.40,.95,.5+.5*dz)*smoothstep(X.x,X.x+.055,x)*(1.-smoothstep(X.y-.055,X.y,x));float d=x-lost;float sz=.0052+.0040*hs(q*31.+r);
 if(d>0.){float e=d*5.;p.x=lost+d*.45+(hs(s*13.)-.5)*e*.05;p.y-=e*e*(.10+.10*hs(s*7.));p.y+=.03*e*(hs(r*3.)-.5);al*=exp(-e*1.25);}
-float pu=EN*exp(-pow((x-PU)*9.,2.));sz*=1.+pu*.9;c=mix(C[k],vec3(1.),.10*(1.-dz));al=min(1.,al+pu*.4);
+al*=smoothstep(-.5,-.30,p.y);float pu=EN*exp(-pow((x-PU)*9.,2.));sz*=1.+pu*.9;c=mix(C[k],vec3(1.),.10*(1.-dz));al=min(1.,al*(1.+pu*.6));
 gl_Position=vec4(p.x*2.-1.,p.y*2.,0.,1.);gl_PointSize=H*sz*(1.+.35*dz);}`;
 const FS = `#version 300 es
 precision highp float;in vec3 c;in float al;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);if(r>1.)discard;float e=al*(1.-smoothstep(.35,1.,r));vec3 q=mix(c,vec3(1.),.35*(1.-smoothstep(0.,.5,length(p-vec2(-.3,-.3)))));o=vec4(q*e,e);}`;
-export function flow(cv, { gates = [.36, .5, .64], from = .15, to = .85 } = {}) {
+export function flow(cv, { gates = [.36, .5, .64], from = .205, to = .797 } = {}) {
   const gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return null; const { p, u } = compile(gl, VS, FS), N = innerWidth < 760 ? 5000 : 13000, D = new Float32Array(N * 4); for (let i = 0; i < N; i++) D.set([i % 3, Math.random(), Math.random(), Math.random()], i * 4);
   gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray()); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, D, gl.STATIC_DRAW); const l = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 0, 0);
   const S = { keep: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], now: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], pulse: -1, en: 0, ten: 0 };

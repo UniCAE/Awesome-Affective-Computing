@@ -1,88 +1,100 @@
-/* A live head: a portrait on a relief built from its depth map. Facial action units move the skin,
-   the head turns with the pointer, and the surface can be shown as photo, mesh, points or Gaussians. */
+/* A live head made of photographs. The bank holds one synthetic person with many expressions and two turned
+   heads, and for every point of the neutral face the place where it lies in each photograph. A mixture moves
+   the points and blends the colours at the same time, so every state between two photographs is a face again. */
 import { base, clamp } from "../core.js";
 import { EMO } from "../plane.js";
 import { loop, calm, fit, step } from "../ui.js";
-import { compile, picture, texture } from "./scene.js";
+import { compile, picture, texture, small } from "./scene.js";
+import { W, H, Q, BANK, TRI, VA, HULL } from "./bank.js";
 
 export const AU = [1, 2, 4, 5, 6, 9, 12, 15, 20, 23, 26];
 export const AUN = { 1: "inner brow raiser", 2: "outer brow raiser", 4: "brow lowerer", 5: "upper lid raiser", 6: "cheek raiser", 9: "nose wrinkler", 12: "lip corner puller", 15: "lip corner depressor", 20: "lip stretcher", 23: "lip tightener", 26: "jaw drop" };
-/* x, y, dx, dy, radius in pixels of the 1024 px portrait at full strength */
-export const MOVE = {
-  1: [[487, 318, 4, -26, 32], [560, 316, -4, -26, 32]], 2: [[392, 312, 0, -22, 40], [656, 305, 0, -22, 40]], 4: [[484, 318, 13, 17, 34], [563, 316, -13, 17, 34], [430, 306, 6, 9, 34], [618, 298, -6, 9, 34]],
-  5: [[440, 343, 0, -11, 17], [612, 339, 0, -11, 17]], 6: [[415, 425, 0, -16, 46], [652, 420, 0, -16, 46], [437, 373, 0, -9, 17], [611, 370, 0, -9, 17]], 9: [[490, 462, -2, -15, 26], [572, 458, 2, -15, 26], [533, 516, 0, -8, 26]],
-  12: [[463, 543, -21, -22, 32], [602, 540, 21, -22, 32], [420, 470, -5, -8, 40], [650, 465, 5, -8, 40]], 15: [[463, 543, -3, 21, 25], [602, 540, 3, 21, 25]], 20: [[463, 543, -25, 5, 32], [602, 540, 25, 5, 32]], 23: [[533, 521, 0, 9, 34], [533, 566, 0, -9, 34], [463, 543, 8, 0, 20], [602, 540, -8, 0, 20]], 26: []
-};
-export const FEEL = {
-  neutral: {}, joy: { 6: .75, 12: .85 }, excitement: { 6: .6, 12: .95, 26: .36, 1: .35, 2: .45 }, contentment: { 12: .45, 6: .32 }, relaxed: { 12: .26, 5: -.75 }, surprise: { 1: .85, 2: .85, 5: .8, 26: .72 }, worry: { 1: .85, 4: .6, 20: .2 },
-  fear: { 1: .9, 2: .5, 4: .6, 5: .9, 20: .85, 26: .3 }, anger: { 4: 1, 5: .4, 23: .85, 9: .35 }, disappointed: { 1: .6, 4: .3, 15: .7, 5: -.3 }, sadness: { 1: .95, 4: .5, 15: .95, 5: -.4 }, fatigue: { 5: -1.1, 15: .35, 1: .2 }, sarcasm: { 12: .3, 2: .5, 4: .3 }
-};
-/* action units for any point of the plane: a soft mix of the nearest feelings */
-export function auOf([v, a]) { let W = 0; const o = {}; for (const k in FEEL) { if (k === "sarcasm") continue; const d = (EMO[k][0] - v) ** 2 + (EMO[k][1] - a) ** 2, w = Math.exp(-d / .034) + 1e-7; W += w; for (const n in FEEL[k]) o[n] = (o[n] || 0) + w * FEEL[k][n]; } for (const n in o) o[n] *= 1.18 / W; return o; }
 
-const SKIN = `uniform vec4 C[30];uniform float Q[30];uniform float O,W1,W4,W6,W9;const vec4 V=vec4(0.,0.,1024.,1024.);
-float g(float a){return exp(-a*a*.5);}float sm(float a,float b,float x){return smoothstep(a,b,x);}`;
+/* a point of the plane of valence and arousal as a mixture of the three nearest photographs around it */
+export function mix([v, a]) {
+  const P = k => VA[k], put = o => { delete o.neutral; return o; };
+  for (const [A, B, C] of TRI) { const [ax, ay] = P(A), [bx, by] = P(B), [cx, cy] = P(C), d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy), p = ((by - cy) * (v - cx) + (cx - bx) * (a - cy)) / d, q = ((cy - ay) * (v - cx) + (ax - cx) * (a - cy)) / d; if (p > -1e-6 && q > -1e-6 && p + q < 1 + 1e-6) return put({ [A]: p, [B]: q, [C]: 1 - p - q }); }
+  let best = [9]; for (const [A, B] of HULL) { const [ax, ay] = P(A), [bx, by] = P(B), t = clamp(((v - ax) * (bx - ax) + (a - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), 0, 1), d = Math.hypot(ax + (bx - ax) * t - v, ay + (by - ay) * t - a); if (d < best[0]) best = [d, A, B, t]; }
+  return put({ [best[1]]: 1 - best[3], [best[2]]: best[3] });
+}
+
+export const COMMON = `precision highp float;precision highp int;precision highp sampler2DArray;
+uniform sampler2D T;uniform sampler2DArray FX,FF,YT,YF;uniform vec4 BX,EY,MT;uniform int N;uniform float KL[8],KW[8];uniform vec4 SP;uniform float TN,ON;uniform vec2 L;
+float g2(vec2 p,vec2 c,vec2 r){vec2 e=(p-c)/r;return exp(-dot(e,e)*.5);}
+/* the mouth of the voice and the lids of a blink act only where they belong */
+vec2 part(vec2 p){return vec2(SP.x*g2(p,MT.xy,MT.zw)*step(0.,SP.z),SP.y*min(1.,1.15*(g2(p,EY.xy,vec2(44.,24.))+g2(p,EY.zw,vec2(44.,24.)))));}
+vec3 fl(vec2 p,float k){return textureLod(FF,vec3((p-BX.xy+.5)/BX.zw,k),0.).rgb;}
+vec2 yf(vec2 p){return textureLod(YF,vec3((p+.5)/1024.,TN<0.?0.:1.),0.).rg;}
+vec2 face(vec2 p){vec2 s=part(p),d=vec2(0.);float r=(1.-s.x)*(1.-s.y);for(int i=0;i<N;i++)d+=KW[i]*r*fl(p,KL[i]).xy;return d+s.x*(1.-s.y)*fl(p,SP.z).xy+s.y*fl(p,SP.w).xy;}
+float dome(vec2 p){return g2(p,vec2(533.,430.),vec2(170.,210.))*(.75+.25*g2(p,vec2(533.,455.),vec2(46.,70.)));}
+vec2 place(vec2 p){vec2 q=p+(ON>0.?face(p):vec2(0.));if(ON>1.)q+=abs(TN)*yf(p);q.y-=L.y*dome(p);
+float k=1.-smoothstep(600.,900.,p.y),c=cos(L.x*k),s=sin(L.x*k);vec2 e=q-vec2(533.,820.);return vec2(533.,820.)+mat2(c,s,-s,c)*e;}
+vec4 clip(vec2 q,vec4 V){return vec4((q.x/1024.-.5)*2.*V.x,(.5-q.y/1024.)*2.*V.y-V.z,0.,1.);}`;
+/* the photographs are averaged with their weights; what is missing to 1 comes from the neutral one */
+export const TONE = `
+vec3 tone(vec2 p,float l){vec3 c0=TEX(T,p/1024.,l).rgb,c=c0;if(ON>0.){vec2 s=part(p),h=min(p-BX.xy,BX.xy+BX.zw-p);float r=(1.-s.x)*(1.-s.y),e=smoothstep(1.,9.,min(h.x,h.y)),m=0.;vec3 v=vec3(0.);
+for(int i=0;i<N;i++){vec3 f=fl(p,KL[i]);float w=e*KW[i]*r*f.z;v+=w*TEX(FX,vec3((p+f.xy-BX.xy)/BX.zw,KL[i]),l).rgb;m+=w;}
+if(SP.x>.001){float w=e*s.x*(1.-s.y);v+=w*TEX(FX,vec3((p+fl(p,SP.z).xy-BX.xy)/BX.zw,SP.z),l).rgb;m+=w;}if(SP.y>.001){float w=e*s.y;v+=w*TEX(FX,vec3((p+fl(p,SP.w).xy-BX.xy)/BX.zw,SP.w),l).rgb;m+=w;}
+c=v/max(1.,m)+c0*max(0.,1.-m);}
+if(ON>1.)c+=min(1.,abs(TN))*(TEX(YT,vec3((p+yf(p))/1024.,TN<0.?0.:1.),l).rgb-c0);return clamp(c,0.,1.);}`;
 const VS = `#version 300 es
-precision highp float;in vec2 a;uniform sampler2D Z,T;uniform vec2 L;uniform float A,PS,MO,SZ,SW,OY,CL;out vec2 u,wq;out float d;out vec3 col;
-${SKIN}
-void main(){u=a;d=texture(Z,a).r;vec2 p=V.xy+a*V.zw,q=p;wq=p;if(MO<.5)for(int i=0;i<30;i++){vec2 e=p-C[i].xy-C[i].zw;wq-=C[i].zw*exp(-dot(e,e)/(2.*Q[i]*Q[i]));}
-if(MO>.5){for(int i=0;i<30;i++){vec2 e=p-C[i].xy;q+=C[i].zw*exp(-dot(e,e)/(2.*Q[i]*Q[i]));}float x=(p.x-533.)/66.;float b=pow(max(0.,1.-x*x),.62),j=g((p.x-533.)/105.);if(p.y>541.)q.y+=O*54.*mix(b,j*.8,sm(0.,52.,p.y-541.))*(1.-sm(640.,800.,p.y));}
-q=(q-V.xy)/V.zw;float z=(max(d,.24)-.55)*.46;vec3 r=vec3(q.x-.5,.5-q.y,z);
-float k=fract(sin(dot(a,vec2(12.9898,78.233)))*43758.5453),sl=0.;if(MO>1.5){sl=length(vec2(texture(Z,a+vec2(.007,0.)).r-texture(Z,a-vec2(.007,0.)).r,texture(Z,a+vec2(0.,.007)).r-texture(Z,a-vec2(0.,.007)).r));r.z+=(k-.5)*.006;}
-float cy=cos(L.x),sy=sin(L.x),cx=cos(L.y),sx=sin(L.y);r.z+=.10;r.xz=mat2(cy,sy,-sy,cy)*r.xz;r.y+=.10;r.yz=mat2(cx,-sx,sx,cx)*r.yz;r.y-=.10;r.z-=.10;
-float w=1.-r.z/2.6;gl_Position=vec4(r.xy*2.*SZ/vec2(A,1.)/w*min(A,1.)-vec2(0.,OY),-r.z*.5-(MO>.5&&MO<1.5&&CL<.5?.004:0.),1.);gl_PointSize=PS*(MO>2.5?(.45+1.15*k*k)*(1.+7.*sl):(.6+.75*k))/w;if(MO>1.5&&MO<2.5&&sl>.24)gl_Position=vec4(9.);
-col=texture(T,(V.xy+a*V.zw)/1024.).rgb;}`;
+${COMMON}
+in vec2 a;uniform vec4 V;out vec2 p;void main(){p=a;gl_Position=clip(place(a),V);}`;
 const FS = `#version 300 es
-precision highp float;in vec2 u,wq;in float d;in vec3 col;uniform sampler2D T,Z;uniform vec2 L;uniform float MO,SW,DIR,CL;uniform vec3 INK;out vec4 o;
-${SKIN}
-vec3 skin(){vec2 q=wq;
-float x=(q.x-533.)/66.,b=pow(max(0.,1.-x*x),.62),G=O*64.,up=G*.16*b,lo=G*.84*b,y0=541.;vec3 c;float jaw=g((q.x-533.)/105.);
-float t=q.y-y0;vec2 s=q;
-if(t<0.){s.y=q.y+G*.16*b*exp(-pow(min(0.,t+up)/26.,2.));s.y=min(s.y,y0);}else{float ys=q.y;for(int i=0;i<6;i++){float k=sm(0.,52.,ys-y0);float f=1.-sm(640.,800.,ys);ys=q.y-G*.84*mix(b,jaw*.8,k)*f;}s.y=max(ys,y0);}
-c=texture(T,s/1024.).rgb;
-if(G>.5){float ins=sm(-up-1.2,-up+1.2,t)*(1.-sm(lo-1.2,lo+1.2,t));float h=max(up+lo,1.),r=(t+up)/h;vec3 m=mix(vec3(.2,.055,.055),vec3(.62,.27,.26),sm(.62,1.05,r)*.85);float tx=abs(q.x-533.),gp=g(tx/.8)+g((tx-15.)/.8)+g((tx-27.)/.8)+g((tx-37.)/.8)+g((tx-46.)/.8),eh=min(11.,h*.42)*(1.-.35*x*x)-1.1*gp-.6*sm(13.,17.,tx)*(1.-sm(25.,29.,tx));float te=(1.-sm(.66,.92,abs(x)))*(1.-sm(eh-1.4,eh+1.2,t+up))*sm(6.,15.,h);m=mix(m,vec3(.80,.755,.69)*(1.-.66*x*x)*(.5+.5*sm(0.,6.,t+up))*(1.-.2*gp),te);c=mix(c,m,ins*sm(1.,5.,h));}
-float w=0.;for(int i=0;i<3;i++){float a=float(i),dx=q.x-524.,yy=276.-a*15.-14.*W1+3.6*cos(dx/(31.+a*5.)+a*.5)+dx*dx*.0011;w+=W1*g((q.y-yy)/3.1)*g(dx/60.)*(.62+.38*sin(dx/17.+a*2.1))*.13;}
-w+=W4*(g((q.x-511.)/2.8)+g((q.x-537.)/2.8))*g((q.y-306.)/17.)*.24;w+=W9*(g((q.y-352.)/2.4)+g((q.y-364.)/2.4))*g((q.x-524.)/17.)*.18;
-for(int i=0;i<3;i++){float a=float(i)-1.;w+=W6*(g((q.y-362.-a*11.-(382.-q.x)*a*.35)/2.2)*g((q.x-374.)/9.)+g((q.y-356.-a*11.-(q.x-668.)*a*.35)/2.2)*g((q.x-677.)/9.))*.2;}
-return c*(1.-w);}
-void main(){float e=(u.y-SW)*DIR;if(e>0.)discard;float glow=DIR==0.?0.:exp(-abs(u.y-SW)*70.);
-const float fade=1.;
-if(MO<.5){vec3 c=skin();float lum=min(c.r,min(c.g,c.b));if(d<.05&&lum>.93){o=vec4(0.);return;}c=mix(c,INK,glow*.5);o=vec4(mix(vec3(1.),c,fade),1.);return;}
-if(d<.2)discard;
-if(MO<1.5){if(CL<.5){o=vec4(INK,1.)*(.24+glow*.5);return;}
-vec3 n=vec3(0.);for(int i=1;i<4;i++){float e=.0035*float(i);n+=normalize(vec3((texture(Z,u-vec2(e,0.)).r-texture(Z,u+vec2(e,0.)).r)*.46,(texture(Z,u+vec2(0.,e)).r-texture(Z,u-vec2(0.,e)).r)*.46,2.*e));}
-vec2 q1=(u*1024.-vec2(440.,352.))/vec2(62.,38.),q2=(u*1024.-vec2(612.,347.))/vec2(62.,38.);float ey=exp(-dot(q1,q1)*.5)+exp(-dot(q2,q2)*.5);n=normalize(n);n=normalize(vec3(n.xy*.80*(1.-.72*min(1.,ey)),n.z));float cy=cos(L.x),sy=sin(L.x);n.xz=mat2(cy,sy,-sy,cy)*n.xz;float df=max(0.,dot(n,normalize(vec3(-.55,.62,.62)))),f2=max(0.,dot(n,normalize(vec3(.8,.05,.35)))),sp=pow(max(0.,dot(n,normalize(vec3(-.3,.36,.9)))),26.);
-vec3 c=mix(vec3(.60,.55,.56),vec3(1.,.975,.945),smoothstep(-.05,.95,df))+vec3(.95,.66,.42)*f2*.16+sp*.07;c*=.88+.14*d;float lu=dot(texture(T,u).rgb,vec3(.3,.6,.1));c*=mix(1.,.42+.66*sqrt(lu),clamp(.22+ey*1.1+exp(-dot((u*1024.-vec2(533.,541.))/vec2(75.,30.),(u*1024.-vec2(533.,541.))/vec2(75.,30.))*.5)*.7,0.,1.));o=vec4(mix(c,INK,glow*.6),1.);return;}
-vec2 c=gl_PointCoord*2.-1.;float r=dot(c,c);if(r>1.)discard;
-if(MO<2.5){o=vec4(mix(col,INK,.06+glow*.6),1.);return;}
-float al=.92*exp(-r*2.4)*(1.-smoothstep(.7,1.,r));if(al<.01)discard;o=vec4(mix(col,INK,glow*.5),1.)*al;}`;
-export async function head(cv, { size = 1, look = 1, ink = [.165, .384, .64], pic = "user" } = {}) {
-  const gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: true }); if (!gl) return null;
-  const { p, u } = compile(gl, VS, FS), [im, z] = await Promise.all([picture(`${base}assets/img/${pic}.webp`), picture(`${base}assets/img/${pic}-z.webp`)]); gl.useProgram(p); texture(gl, im, { unit: 0 }); texture(gl, z, { unit: 1, mip: false }); gl.uniform1i(u.T, 0); gl.uniform1i(u.Z, 1);
-  const N = 220, pos = new Float32Array((N + 1) ** 2 * 2), tri = new Uint32Array(N * N * 6), M = 92, ln = []; for (let j = 0, k = 0; j <= N; j++) for (let i = 0; i <= N; i++) { pos[k++] = i / N; pos[k++] = j / N; } for (let j = 0, k = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i; tri.set([a, a + 1, a + N + 1, a + 1, a + N + 2, a + N + 1], k); k += 6; }
-  for (let j = 0; j <= M; j++) for (let i = 0; i <= M; i++) { const x = i / M, y = j / M; if (i < M) ln.push(x, y, x + 1 / M, y); if (j < M) ln.push(x, y, x, y + 1 / M); if (i < M && j < M) ln.push(x + 1 / M, y, x, y + 1 / M); }
-  const P2 = 260, pt = []; for (let j = 0; j < P2; j++) for (let i = 0; i < P2; i++) pt.push((i + .15 + .7 * Math.random()) / P2, (j + .15 + .7 * Math.random()) / P2);
-  /* splats are drawn from back to front, so they are sorted once by the relief */
-  const zc = document.createElement("canvas"); zc.width = zc.height = 256; const zg = zc.getContext("2d", { willReadFrequently: true }); zg.drawImage(z, 0, 0, 256, 256); const zd = zg.getImageData(0, 0, 256, 256).data, zo = Array.from({ length: P2 * P2 }, (_, i) => i).map(i => [zd[((pt[i * 2 + 1] * 256 | 0) * 256 + (pt[i * 2] * 256 | 0)) * 4], i]).sort((a, b) => a[0] - b[0]), ps = zo.flatMap(([, i]) => [pt[i * 2], pt[i * 2 + 1]]); pt.splice(0, pt.length); for (const v of ps) pt.push(v);
-  const al = gl.getAttribLocation(p, "a"), va = (d, idx) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0); if (idx) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW); } return v; };
-  const grid = va(pos, tri), line = va(new Float32Array(ln)), pts = va(new Float32Array(pt)), C = new Float32Array(120), Q = new Float32Array(30);
-  const S = { au: {}, now: Object.fromEntries(AU.map(n => [n, 0])), yaw: 0, pit: 0, ty: 0, tp: 0, mode: 0, from: 0, sw: 1, open: 0, speed: .09, sway: 1, spin: null, onframe: null };
-  const paint = (mode, dir, sw, d) => { gl.uniform1f(u.MO, mode); gl.uniform1f(u.DIR, dir); gl.uniform1f(u.SW, sw); if (mode === 0) { gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.bindVertexArray(grid); gl.drawElements(gl.TRIANGLES, tri.length, gl.UNSIGNED_INT, 0); } else { mode === 3 ? gl.disable(gl.DEPTH_TEST) : gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (mode === 1) { gl.uniform1f(u.CL, 1); gl.bindVertexArray(grid); gl.drawElements(gl.TRIANGLES, tri.length, gl.UNSIGNED_INT, 0); gl.uniform1f(u.CL, 0); gl.bindVertexArray(line); gl.drawArrays(gl.LINES, 0, ln.length / 2); } else { gl.bindVertexArray(pts); gl.uniform1f(u.PS, (mode === 2 ? 3.3 : 12) * cv.height * S.zoom / 760); gl.drawArrays(gl.POINTS, 0, pt.length / 2); } } };
-  S.zoom = size * 1.13;
+${COMMON}
+#define TEX(s,c,l) texture(s,c)
+${TONE}
+in vec2 p;uniform vec2 C;out vec4 o;
+void main(){vec3 c=tone(p,0.);
+if(C.y>0.){float l=dot(c,vec3(.3,.59,.11)),w=dot(textureLod(T,p/1024.,5.).rgb,vec3(.3,.59,.11)),u=dot(textureLod(T,p/1024.,7.).rgb,vec3(.3,.59,.11)),b=smoothstep(.90,.99,l)*smoothstep(.80,.96,w);
+vec2 e=(p-vec2(533.,400.))/vec2(330.,430.);float k=.90+(l-w)*1.25+(w-u)*.34-.16*smoothstep(-.2,1.,dot(e,vec2(.62,.45)))-.10*dot(e,e);vec3 y=mix(vec3(.36,.36,.40),vec3(1.,.985,.965),clamp(k,0.,1.));c=mix(c,mix(y,vec3(1.),b),C.y);}
+o=vec4(c,1.)*C.x;}`;
+
+/* a strip of pictures, one below the other, becomes the layers of a texture */
+const slices = (img, w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true }), n = Math.round(img.height / h); for (let i = 0; i < n; i++) { x.drawImage(img, 0, i * h, w, h, 0, 0, w, h); f(c, i, x); } return n; };
+function layers(gl, unit, img, w, h) {
+  const n = Math.round(img.height / h), G = gl.TEXTURE_2D_ARRAY, m = Math.floor(Math.log2(Math.max(w, h))) + 1; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(G, gl.createTexture()); gl.texStorage3D(G, m, gl.RGBA8, w, h, n); slices(img, w, h, (c, i) => gl.texSubImage3D(G, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, c));
+  gl.generateMipmap(G); gl.texParameteri(G, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(G, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(G, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(G, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+function field(gl, unit, img, w, h, read) {
+  const n = Math.round(img.height / h), G = gl.TEXTURE_2D_ARRAY, D = new Float32Array(w * h * n * 3); slices(img, w, h, (c, i, x) => { const d = x.getImageData(0, 0, w, h).data; for (let k = 0, j = i * w * h * 3; k < d.length; k += 4, j += 3) [D[j], D[j + 1], D[j + 2]] = read(d[k], d[k + 1], d[k + 2]); });
+  gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(G, gl.createTexture()); gl.texImage3D(G, 0, gl.RGB16F, w, h, n, 0, gl.RGB, gl.FLOAT, D); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(G, a, b); return D;
+}
+const look2 = (D, w, h, k, x, y) => { x = clamp(x, 0, w - 1.001); y = clamp(y, 0, h - 1.001); const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, o = k * w * h, q = (a, b, c) => D[(o + (j + b) * w + i + a) * 3 + c]; return [0, 1].map(c => (q(0, 0, c) * (1 - u) + q(1, 0, c) * u) * (1 - v) + (q(0, 1, c) * (1 - u) + q(1, 1, c) * u) * v); };
+
+/* the strongest expressions stay a little below the photograph, as people do in company */
+const SOFT = { surprise: .78, fear: .78, anger: .88, excitement: .9 }, soft = o => Object.fromEntries(Object.entries(o).map(([k, w]) => [k, w * (SOFT[k] ?? 1)]));
+/* bank: "user" (feelings), "user-au" (single action units) or "companion" */
+export async function head(cv, { size = 1, look = 1, pic = "user", bank = pic, turn = true, skin = null } = {}) {
+  const gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: !!skin }); if (!gl) return null;
+  const B = BANK[bank], K = B.keys, img = n => picture(`${base}assets/img/${n}.webp`), first = await img(pic), { p, u } = compile(gl, VS, FS); texture(gl, first, { unit: 0 });
+  /* fine squares on the face, coarser ones around it */
+  const f = small() ? 6 : 4, o = f * 2, axis = (a, n) => { const r = []; for (let x = 0; x < a; x += o) r.push(x); for (let x = a; x < a + n; x += f) r.push(x); for (let x = a + n; x < 1024; x += o) r.push(x); r.push(1024); return r; }, X = axis(B.x, W), Y = axis(B.y, H), pos = new Float32Array(X.length * Y.length * 2), tri = new Uint32Array((X.length - 1) * (Y.length - 1) * 6);
+  { let k = 0; for (const y of Y) for (const x of X) { pos[k++] = x; pos[k++] = y; } k = 0; const n = X.length; for (let j = 0; j < Y.length - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i; tri.set([a, a + 1, a + n, a + 1, a + n + 1, a + n], k); k += 6; } }
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW); { const l = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); } gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, tri, gl.STATIC_DRAW);
+  for (const n of [1, 2, 3, 4]) { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); n % 2 ? gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, 1, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)) : gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGB16F, 1, 1, 1, 0, gl.RGB, gl.FLOAT, new Float32Array(3)); }
+  const S = { w: Object.fromEntries(K.map(k => [k, 0])), to: {}, turn: 0, ty: 0, tp: 0, pit: 0, open: 0, speak: 0, speed: .09, sway: 1, zoom: size * 1.165, mode: 0, onframe: null, on: 0, gl }, wq = W / Q, hq = H / Q; let FD = null, YD = null, roll = 0, nod = 0, blink = 0;
+  S.ready = Promise.all([img(bank + "-tex"), img(bank + "-flow")]).then(([a, b]) => { layers(gl, 1, a, W, H); FD = field(gl, 2, b, wq, hq, (r, g, b) => [(r - 128) / 2.2, (g - 128) / 2.2, b / 255]); S.on = 1; return turn ? Promise.all([img(pic + "-turn"), img(pic + "-turnflow")]) : null; }).then(q => { if (!q) return; layers(gl, 3, q[0], 1024, 1024); YD = field(gl, 4, q[1], 128, 128, (r, g, b) => [r + (b >> 4) / 16 - 128, g + (b & 15) / 16 - 128, 1]); S.on = 2; });
+  /* uniforms that every program of the head shares */
+  const A = () => cv.width / cv.height, view = () => { const a = A(), k = S.zoom * Math.min(a, 1); return [k / a, k, S.zoom * .146, cv.height]; };
+  S.live = () => { const r = K.map((k, i) => [i, S.w[k]]).filter(([i, w]) => w > .004 && K[i] !== "talk" && K[i] !== "blink").sort((a, b) => b[1] - a[1]).slice(0, 8); return r; };
+  S.bind = u => { const r = S.live(), l = new Float32Array(8), w = new Float32Array(8); r.forEach(([i, v], j) => { l[j] = i; w[j] = v; }); gl.uniform1i(u.T, 0); gl.uniform1i(u.FX, 1); gl.uniform1i(u.FF, 2); gl.uniform1i(u.YT, 3); gl.uniform1i(u.YF, 4); gl.uniform1i(u.N, r.length); gl.uniform1fv(u["KL[0]"], l); gl.uniform1fv(u["KW[0]"], w); gl.uniform4f(u.BX, B.x, B.y, W, H); gl.uniform4f(u.EY, ...B.eyes); gl.uniform4f(u.MT, ...B.mouth); gl.uniform4f(u.SP, S.speak, blink, K.indexOf("talk"), K.indexOf("blink")); gl.uniform1f(u.TN, S.now); gl.uniform1f(u.ON, S.on); gl.uniform2f(u.L, roll, nod); gl.uniform4f(u.V, ...view()); };
+  const more = skin ? await skin(gl, S, first) : null;
+  let next = 1.5 + Math.random() * 2, t0 = -9, dead = false; cv.addEventListener("webglcontextlost", () => (dead = true)); S.now = 0; S.photo = 1; S.clay = 0;
   loop(cv, (t, dt) => {
-    fit(cv, 1.6); const w = cv.width, h = cv.height; for (const n of AU) S.now[n] += ((S.au[n] || 0) - S.now[n]) * (calm ? 1 : step(S.speed, dt)); const v = S.now, sw = calm ? 0 : S.sway;
-    S.yaw += (S.ty - S.yaw) * step(.07, dt); S.pit += (S.tp - S.pit) * step(.07, dt); const yaw = S.spin ?? S.yaw + sw * .045 * Math.sin(t * .6), pit = S.pit + sw * .02 * Math.sin(t * .83 + 1);
-    let i = 0; C.fill(0); Q.fill(1); const blink = calm || pic !== "user" ? 0 : Math.max(0, 1 - Math.abs(((t * .27 + .3 * Math.sin(t * .11)) % 1) - .5) * 60) * .9;
-    for (const n of AU) for (const [x, y, dx, dy, r] of MOVE[n]) { const k = v[n] - (n === 5 ? blink * 1.25 : 0); C.set([x, y, dx * k, dy * k], i * 4); Q[i++] = r; }
-    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform4fv(u["C[0]"], C); gl.uniform1fv(u["Q[0]"], Q); gl.uniform1f(u.O, clamp(v[26] + S.open, 0, 1)); gl.uniform1f(u.W1, Math.max(0, v[1], v[2] * .8)); gl.uniform1f(u.W4, Math.max(0, v[4])); gl.uniform1f(u.W6, Math.max(0, v[6])); gl.uniform1f(u.W9, Math.max(0, v[9]));
-    gl.uniform2f(u.L, yaw, pit); gl.uniform1f(u.A, w / h); gl.uniform1f(u.SZ, S.zoom * (1 + sw * .006 * Math.sin(t * 1.4))); gl.uniform3f(u.INK, ...ink); gl.uniform1f(u.OY, S.zoom * .15);
-    if (S.sw < 1) { S.sw = Math.min(1, S.sw + dt * .95); paint(S.from, -1, S.sw, 0); paint(S.mode, 1, S.sw, 0); } else paint(S.mode, 1, 2, 0);
-    S.onframe?.(t);
+    if (dead) return; fit(cv, 1.75); const sw = calm ? 0 : S.sway; for (const k of K) if (k !== "talk" && k !== "blink") S.w[k] += ((S.to[k] || 0) - S.w[k]) * (calm ? 1 : step(S.speed, dt)); S.speak += (clamp(S.open, 0, 1) - S.speak) * step(.45, dt);
+    S.turn += (S.ty - S.turn) * step(.06, dt); S.pit += (S.tp - S.pit) * step(.07, dt); S.now = clamp(S.turn + sw * .10 * Math.sin(t * .53), -1.15, 1.15); roll = sw * .006 * Math.sin(t * .71 + 1); nod = S.pit * 60 + sw * 3 * Math.sin(t * .83);
+    /* a blink every few seconds: down fast, up slower */
+    if (!calm && t > next) { t0 = t; next = t + 2.4 + Math.random() * 4; } const b = t - t0; blink = b < .09 ? b / .09 : b < .13 ? 1 : b < .33 ? 1 - (b - .13) / .2 : 0; blink = blink * blink * (3 - 2 * blink);
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); more?.(t, dt);
+    if (S.photo > .003) { gl.useProgram(p); S.bind(u); gl.uniform2f(u.C, S.photo, S.clay); gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, tri.length, gl.UNSIGNED_INT, 0); } more?.draw(t); S.onframe?.(t);
   });
-  if (look) addEventListener("pointermove", e => { if (S.spin != null) return; const r = cv.getBoundingClientRect(); S.ty = clamp((e.clientX - r.left - r.width / 2) / innerWidth * 1.1, -.42, .42) * look; S.tp = clamp((e.clientY - r.top - r.height * .42) / innerHeight * .6, -.2, .22) * look; }, { passive: true });
-  S.feel = f => { S.au = Array.isArray(f) ? auOf(f) : FEEL[f] || f; };
-  S.show = m => { if (m === S.mode) return; S.from = S.mode; S.mode = m; S.sw = calm ? 1 : 0; };
-  /* place of a point of the portrait on the canvas, as fractions */
-  S.at = (x, y) => { const A = cv.width / cv.height, k = S.zoom * Math.min(A, 1), q = [x / 1024 - .5, .5 - y / 1024], z = .12, w = 1 - z / 2.6, yaw = S.spin ?? S.yaw; return [.5 + (q[0] * Math.cos(yaw) - z * Math.sin(yaw)) * k / A / w, .5 - q[1] * k / w + S.zoom * .075]; };
+  if (look) addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); S.ty = clamp((e.clientX - r.left - r.width / 2) / innerWidth * 2, -.85, .85) * look; S.tp = clamp((r.top + r.height * .42 - e.clientY) / innerHeight * .4, -.16, .16) * look; }, { passive: true });
+  /* a feeling by name, a point of the plane, or a mixture of the keys of the bank */
+  S.feel = q => { if (pic === "companion") { const v = Array.isArray(q) ? q[0] : typeof q === "string" ? (EMO[q]?.[0] ?? 0) : 0; S.to = v > 0 ? { smile: Math.min(1, v * 1.35) } : { care: Math.min(1, -v * 1.35) }; } else S.to = soft(Array.isArray(q) ? mix(q) : typeof q === "string" ? (q === "neutral" ? {} : { [q]: 1 }) : q); };
+  S.show = m => (S.mode = m);
+  S.set = (w, t = 0, o = 0) => { for (const k of K) S.w[k] = w[k] || 0; S.to = { ...w }; S.turn = S.ty = t; S.open = S.speak = o; next = 1e9; };
+  /* where a point of the portrait is now, as fractions of the canvas */
+  S.at = (x, y) => { let X = x, Y = y; if (FD) for (const [i, w] of S.live()) { const d = look2(FD, wq, hq, i, (x - B.x) / Q - .5, (y - B.y) / Q - .5); X += d[0] * w; Y += d[1] * w; } if (YD) { const d = look2(YD, 128, 128, S.now < 0 ? 0 : 1, x / 8 - .5, y / 8 - .5), k = Math.abs(S.now); X += d[0] * k; Y += d[1] * k; } Y -= nod * .7; const V = view(); return [.5 + (X / 1024 - .5) * V[0], .5 - ((.5 - Y / 1024) * 2 * V[1] - V[2]) / 2]; };
   return S;
 }
