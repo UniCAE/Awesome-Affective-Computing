@@ -49,6 +49,7 @@ export function workCard(k, w) {
   <p class="row">${w.u ? `<a href="${esc(w.u)}" target="_blank" rel="noopener">${icon("out")}Paper</a>` : ""}${w.c ? `<a href="${esc(w.c)}" target="_blank" rel="noopener">${icon("out")}Code</a>` : ""}<a href="${base}library.html#w=${k}">${icon("link")}Show in the body</a></p></div>`;
 }
 document.addEventListener("click", async e => {
+  const so = e.target.closest("[data-soon]"); if (so) return toast(so.dataset.soon);
   const b = e.target.closest("[data-works]");
   if (b) { if (popFor === b) return closePop(); const W = await load("works"), ks = b.dataset.works.split(" "); openPop(b, `<div class="multi wl">${ks.map(x => { const [k, n] = x.split("|"), w = W.find(y => y.id === k); return w ? `<a href="${esc(w.u || base + "library.html#w=" + k)}" target="_blank" rel="noopener"><b>${esc(n.replaceAll("_", " "))}</b><span>${esc(w.t)}</span><i>${w.y}</i></a>` : ""; }).join("")}</div>`, { wide: true }); return; }
   if (pop && !pop.contains(e.target) && !popFor?.contains?.(e.target)) closePop();

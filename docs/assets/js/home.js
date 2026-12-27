@@ -7,7 +7,7 @@ import { ease, calm, loop, step } from "./ui.js";
 const walk = $("#walk"), pin = $(".pin", walk), cv = $("canvas.sc", walk), T = $$(".ti", walk), rail = $(".rail", walk), cue = $(".cue", walk);
 const N = ["pano-home", "pano-emotion", "pano-understanding", "pano-generation", "pano-unified", "pano-interaction", "pano-use"], STEP = 1.15;
 walk.style.height = `calc(${(N.length - 1) * STEP * 100 + 100}svh)`;
-const G = stage(cv, N); if (!G) cv.remove(); else G.ready.then(() => setTimeout(() => $(".fall", walk)?.remove(), 700));
+const G = stage(cv, N, { drop: .16 }); if (!G) cv.remove(); else G.ready.then(() => setTimeout(() => $(".fall", walk)?.remove(), 700));
 ["Start", ...T.slice(1).map(t => $("h2", t).textContent)].forEach((t, i) => rail.append(el("button", { type: "button", ariaLabel: t, title: t, onclick: () => scrollTo({ top: walk.offsetTop + i * STEP * innerHeight, behavior: calm ? "auto" : "smooth" }) })));
 let talking = 0; const saying = () => $$(".say", walk);
 /* the scroll picks a scene; the change itself runs in time, so that no reader stops between two pictures */

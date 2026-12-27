@@ -4,11 +4,6 @@
 <h1 align="center">Cross-Modal Affective Computing<br><b>A Panoramic Survey</b></h1>
 
 <p align="center">
-  <a href="https://haofei.vip/"><b>Hao Fei</b></a><sup>1</sup> &nbsp;·&nbsp; <a href="mailto:libobo@nus.edu.sg"><b>Bobo Li</b></a><sup>2</sup><br>
-  <sup>1</sup> University of Oxford &nbsp;&nbsp; <sup>2</sup> National University of Singapore
-</p>
-
-<p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
   <a href="https://unicae.github.io/Awesome-Affective-Computing/"><img src="https://img.shields.io/badge/website-interactive-2A62A3?style=flat-square" alt="website: interactive"></a>
   <a href="#citation"><img src="https://img.shields.io/badge/arXiv-coming%20soon-B8323A?style=flat-square" alt="arXiv: coming soon"></a>
@@ -106,6 +101,7 @@ The list below contains the 726 works that the survey cites. Each work appears o
   - [10.7 Data and Evaluation beyond Accuracy](#107-data-and-evaluation-beyond-accuracy) `4`
   - [10.8 Safety, Privacy, and Responsible Affective AI](#108-safety-privacy-and-responsible-affective-ai) `15`
 - [Datasets and benchmarks](DATASETS.md)
+- [Authors](#authors)
 - [Citation](#citation)
 - [Contributing](#contributing)
 
@@ -1258,6 +1254,13 @@ Eight directions in the order of the affective loop. Each starts from results re
 
 [DATASETS.md](DATASETS.md) lists 213 datasets and benchmarks with their year, modalities, task, size, and affect annotation, in the order of the tasks of the survey. The [website](https://unicae.github.io/Awesome-Affective-Computing/docs/datasets.html) offers the same table with search and filters.
 
+## Authors
+
+[**Hao Fei**](https://haofei.vip/), University of Oxford<br>
+**Bobo Li**, National University of Singapore
+
+Contact: [Hao Fei](mailto:haofei7419@gmail.com), [Bobo Li](mailto:libobo@nus.edu.sg)
+
 ## Citation
 
 If this survey or the reading list helps your research, please cite:
@@ -1273,4 +1276,4 @@ If this survey or the reading list helps your research, please cite:
 
 ## Contributing
 
-Suggestions of papers, corrections, and links to official code are welcome. Please open an [issue](https://github.com/UniCAE/Awesome-Affective-Computing/issues/new/choose) or a pull request as described in [CONTRIBUTING.md](CONTRIBUTING.md). For questions about the survey, contact [Hao Fei](mailto:haofei7419@gmail.com) or [Bobo Li](mailto:libobo@nus.edu.sg).
+Suggestions of papers, corrections, and links to official code are welcome. Please open an [issue](https://github.com/UniCAE/Awesome-Affective-Computing/issues/new/choose) or a pull request as described in [CONTRIBUTING.md](CONTRIBUTING.md).

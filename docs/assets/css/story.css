@@ -2,14 +2,13 @@
 body{overflow-x:clip}
 .hero{position:relative;height:100svh;min-height:560px;margin-top:calc(-1*var(--nav));overflow:clip}
 .hero canvas.sc,.walk canvas.sc{position:absolute;inset:0;width:100%;height:100%}
-.hero .ti,.walk .ti{position:absolute;left:0;right:0;top:clamp(96px,14.5svh,170px);text-align:center;padding:0 24px;pointer-events:none;z-index:2}
+.hero .ti,.walk .ti{position:absolute;left:0;right:0;top:clamp(74px,18svh - 29px,170px);text-align:center;padding:0 24px;pointer-events:none;z-index:2}
 .hero .ti>*,.walk .ti>*{pointer-events:auto}
-.ti h1,.ti h2{font-size:clamp(40px,6.4vw,96px);line-height:1;letter-spacing:-.028em;font-weight:500}
+.ti h1,.ti h2{font-size:clamp(40px,min(6.4vw,12svh),96px);line-height:1;letter-spacing:-.028em;font-weight:500}
 .ti p{font:400 clamp(18px,1.7vw,25px)/1.4 var(--serif);color:var(--ink-2);margin-top:clamp(10px,1.6svh,20px);text-wrap:balance}
-.ti .who{font:400 16px/1.4 var(--sans);color:var(--ink-3);margin-top:10px}.ti .who a{text-decoration:none}
-.ti .go{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.ti .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(18px,2.8svh,30px)}.ti .go .btn{min-height:50px;padding:.5em 1.6em;border-radius:999px;font:600 18px/1.2 var(--sans)}.ti .go .glass{font-weight:400}.ti .go .ic{width:1.2em;height:1.2em}
 .btn.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(25,34,44,.14);border-radius:999px;padding:.55em 1.35em}.btn.glass:hover{background:#fff;border-color:var(--ink-3)}
-.fall{position:absolute;bottom:0;left:50%;width:max(100%,116svh);max-width:none;height:auto;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+.fall{position:absolute;bottom:calc(-1*clamp(0px,(50vw - 86svh)*.9,16svh));left:50%;width:max(100%,116svh);max-width:none;height:auto;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
 
 /* words that are spoken in the scene */
 .say{position:absolute;z-index:3;font:italic 500 clamp(18px,1.7vw,26px)/1.25 var(--serif);opacity:0;transform:translate(-50%,8px);transition:.5s;white-space:nowrap;text-shadow:0 0 14px #fff,0 0 5px #fff,0 0 2px #fff;pointer-events:none}.say.on{opacity:1;transform:translate(-50%,0)}.say.r{color:var(--gen)}.say.u{color:var(--und)}
@@ -56,6 +55,7 @@ body{overflow-x:clip}
 .next{display:block;position:relative;margin-top:clamp(90px,14svh,170px);height:min(58svh,560px);overflow:clip;text-decoration:none}
 .next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1);-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}.next:hover img{transform:scale(1.035)}
 .next span{position:absolute;z-index:2;left:0;right:0;top:0;text-align:center;font:500 clamp(34px,4.6vw,64px)/1.05 var(--serif);letter-spacing:-.022em}.next .ic{display:inline-block;width:.62em;height:.62em;stroke-width:1.5;margin-left:.2em;color:var(--p)}
-footer.foot{margin-top:0;padding:40px 0 48px;border-top:0}
-.foot .wrap{display:grid;grid-template-columns:auto 1fr;gap:10px 40px;align-items:start}.foot p{font-size:15.5px;max-width:52em}.foot .lk{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 22px}
-@media (max-width:760px){.hero,.walk .pin{min-height:520px}.ti h1,.ti h2{font-size:clamp(38px,11vw,56px)}.hero .ti,.walk .ti{top:96px;padding:0 18px}.rail{right:6px}.foot .wrap{grid-template-columns:1fr}.foot .lk{grid-column:1}.say{white-space:normal;width:44vw;text-align:center}.chips button{padding:8px 12px;font-size:17px}.st{min-height:0}}
+footer.foot{margin-top:0;border-top:0}
+@media (max-width:520px){.ti .go{gap:10px}.ti .go .btn{min-height:46px;padding:.5em 1.15em;font-size:16.5px}}
+@media (max-width:370px){.ti .go{gap:8px}.ti .go .btn{padding:.5em .9em;font-size:15px}}
+@media (max-width:760px){.hero,.walk .pin{min-height:520px}.ti h1,.ti h2{font-size:clamp(38px,11vw,56px)}.hero .ti,.walk .ti{top:96px;padding:0 18px}.rail{right:6px}.say{white-space:normal;width:44vw;text-align:center}.chips button{padding:8px 12px;font-size:17px}.st{min-height:0}}
