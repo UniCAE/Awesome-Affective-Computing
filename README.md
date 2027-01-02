@@ -1261,6 +1261,7 @@ Eight directions in the order of the affective loop. Each starts from results re
 **Fei Li**, Wuhan University<br>
 **Meishan Zhang**, Harbin Institute of Technology (Shenzhen)<br>
 **Björn W. Schuller**, Technical University of Munich and Imperial College London<br>
+**Erik Cambria**, Nanyang Technological University<br>
 **Min Zhang**, Harbin Institute of Technology (Shenzhen)
 
 Contact: [Hao Fei](mailto:haofei7419@gmail.com), [Bobo Li](mailto:libobo@nus.edu.sg)
@@ -1273,7 +1274,7 @@ If this survey or the reading list helps your research, please cite:
 @misc{fei2026crossmodal,
   title        = {Cross-Modal Affective Computing: A Panoramic Survey},
   author       = {Fei, Hao and Li, Bobo and Li, Fei and Zhang, Meishan and
-                  Schuller, Bj{\"o}rn W. and Zhang, Min},
+                  Schuller, Bj{\"o}rn W. and Cambria, Erik and Zhang, Min},
   year         = {2026},
   howpublished = {\url{https://github.com/UniCAE/Awesome-Affective-Computing}}
 }

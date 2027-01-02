@@ -85,7 +85,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 kbd{font:600 12.5px/1 var(--sans);border:1px solid var(--rule-2);border-radius:4px;padding:3px 5px;color:var(--ink-3);background:var(--paper)}
 .burger{display:none}
 @media (max-width:1180px){.find{min-width:0;border:0;background:none;padding:0;width:42px;justify-content:center;color:var(--ink-2)}.find span,.find kbd{display:none}.find .ic{width:21px;height:21px}}
-@media (max-width:1080px){
+@media (max-width:1230px){
   .bar nav{display:none;position:absolute;left:0;right:0;top:var(--nav);flex-direction:column;background:var(--paper);border-bottom:1px solid var(--rule);padding:10px 20px 18px;box-shadow:var(--shadow)}
   .bar nav.open{display:flex}
   .bar nav a{padding:12px 6px;font-size:18px;border-bottom:1px solid var(--rule)}

@@ -23,7 +23,7 @@ RES = ("code", "project", "data", "model", "demo")
 CITATION = """@misc{fei2026crossmodal,
   title        = {Cross-Modal Affective Computing: A Panoramic Survey},
   author       = {Fei, Hao and Li, Bobo and Li, Fei and Zhang, Meishan and
-                  Schuller, Bj{\\"o}rn W. and Zhang, Min},
+                  Schuller, Bj{\\"o}rn W. and Cambria, Erik and Zhang, Min},
   year         = {2026},
   howpublished = {\\url{https://github.com/UniCAE/Awesome-Affective-Computing}}
 }"""
@@ -190,7 +190,7 @@ def readme(papers, datasets, sections):
         w(top)
     w("## Datasets and Benchmarks\n")
     w(f"[DATASETS.md](DATASETS.md) lists {len(datasets)} datasets and benchmarks with their year, modalities, task, size, and affect annotation, in the order of the tasks of the survey. The [website]({SITE}docs/datasets.html) offers the same table with search and filters.\n")
-    w("## Authors\n\n[**Hao Fei**](https://haofei.vip/), University of Oxford<br>\n**Bobo Li**, National University of Singapore<br>\n**Fei Li**, Wuhan University<br>\n**Meishan Zhang**, Harbin Institute of Technology (Shenzhen)<br>\n**Björn W. Schuller**, Technical University of Munich and Imperial College London<br>\n**Min Zhang**, Harbin Institute of Technology (Shenzhen)\n\nContact: [Hao Fei](mailto:haofei7419@gmail.com), [Bobo Li](mailto:libobo@nus.edu.sg)\n")
+    w("## Authors\n\n[**Hao Fei**](https://haofei.vip/), University of Oxford<br>\n**Bobo Li**, National University of Singapore<br>\n**Fei Li**, Wuhan University<br>\n**Meishan Zhang**, Harbin Institute of Technology (Shenzhen)<br>\n**Björn W. Schuller**, Technical University of Munich and Imperial College London<br>\n**Erik Cambria**, Nanyang Technological University<br>\n**Min Zhang**, Harbin Institute of Technology (Shenzhen)\n\nContact: [Hao Fei](mailto:haofei7419@gmail.com), [Bobo Li](mailto:libobo@nus.edu.sg)\n")
     w("## Citation\n\nIf this survey or the reading list helps your research, please cite:\n")
     w("```bibtex\n" + CITATION + "\n```\n")
     w("## Contributing\n")
